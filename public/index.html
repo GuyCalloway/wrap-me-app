@@ -30,7 +30,7 @@
         
         
         <title>wrapMeApp</title>
-        <link rel="stylesheet" href="/css/style.css?v=1.9.2">
+        <link rel="stylesheet" href="/css/style.css?v=1.9.3">
         </head>
 <body>
     <!-- LOGO HEADER -->
@@ -79,7 +79,7 @@
                     placeholder="e.g. SW1A 1AA or London, UK"
                     aria-label="Address or postcode"
                 >
-                <button class="get-weather-btn-inline" id="getWeatherBtn">Enter</button>
+                <button class="get-weather-btn-inline" id="getWeatherBtn">Find</button>
                 <button class="location-icon-btn" id="locationBtn" title="Use my current location">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M12 2C12 2 12 2 12 2C8.13401 2 5 5.13401 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13401 15.866 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,16 +93,16 @@
             </div>
         </div>
 
+        <button class="continue-btn" id="continueBtn">Continue</button>
+
         <div class="location-divider">
-            <span class="divider-text">or set manually</span>
+            <span class="divider-text">Or set the temperature manually</span>
         </div>
 
+        <input type="range" id="tempSlider" min="-10" max="20" value="10" step="0.5" aria-label="Temperature">
         <div class="temp-display">
             <span id="tempValue">10</span><span class="temp-unit">°C</span>
         </div>
-        <input type="range" id="tempSlider" min="-10" max="20" value="10" step="0.5" aria-label="Temperature">
-
-        <button class="continue-btn" id="continueBtn">Continue</button>
     </div>
 
     <div class="screen" id="loadingScreen">
@@ -254,6 +254,6 @@
         </div>
     </div>
 
-    <script type="module" src="/js/app.js?v=1.9.2"></script>
+    <script type="module" src="/js/app.js?v=1.9.3"></script>
 </body>
 </html>

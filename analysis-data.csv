@@ -1,0 +1,673 @@
+Temperature,Age Group,Age Label,Gender,Has Recommendations,Recommendation Count,Top1 Core Items,Top1 Core Count,Top1 Base Items,Top1 Mid Items,Top1 Outer Items,Top1 Head,Top1 Hands,Top1 Neck,Top1 Feet,Top1 Total CLO,Top1 Core CLO,Top1 Practicality Score,Required Core Min,Required Core Max,Required Core Optimal,Risk Level,Alert Level
+-15,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-15,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-15,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-15,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-15,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-15,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-15,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-15,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-15,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-15,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-15,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-15,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-14,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-14,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-14,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-14,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-14,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-14,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-14,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-14,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-14,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-14,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-14,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-14,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-13,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-13,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-13,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-13,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-13,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-13,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-13,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-13,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-13,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-13,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-13,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-13,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-12,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-12,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-12,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-12,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-12,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-12,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-12,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-12,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-12,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-12,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-12,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-12,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-11,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-11,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-11,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-11,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-11,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-11,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-11,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-11,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-11,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-11,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-11,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-11,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-10,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-10,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-10,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-10,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-10,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-10,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-10,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-10,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-10,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-10,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-10,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-10,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-9,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-9,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-9,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-9,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-9,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-9,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-9,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-9,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-9,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-9,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-9,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-9,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-8,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-8,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-8,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-8,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-8,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-8,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-8,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-8,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-8,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-8,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-8,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-8,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-7,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-7,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-7,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-7,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-7,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-7,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-7,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-7,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-7,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-7,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-7,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-7,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-6,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-6,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-6,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-6,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-6,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-6,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-6,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-6,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-6,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-6,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-6,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-6,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-5,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-5,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.90,2.30,2.10,high,amber
+-5,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.60,2.00,1.80,high,amber
+-5,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.75,2.15,1.95,high,amber
+-5,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.55,1.95,1.75,high,amber
+-5,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.70,2.10,1.90,high,amber
+-5,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.50,1.90,1.70,high,amber
+-5,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-5,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.65,2.05,1.85,high,amber
+-5,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-5,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.80,2.20,2.00,high,amber
+-5,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.52,2.15,NaN,1.95,2.35,2.15,high,amber
+-4,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.71,2.10,1.90,low,green
+-4,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper;Winter coat",5,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.42,2.05,NaN,1.86,2.25,2.05,low,green
+-4,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.56,1.95,1.75,low,green
+-4,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.71,2.10,1.90,low,green
+-4,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.51,1.90,1.70,low,green
+-4,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.66,2.05,1.85,low,green
+-4,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.02,1.65,NaN,1.46,1.85,1.65,low,green
+-4,adult,"Adult (18-64)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.61,2.00,1.80,low,green
+-4,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.61,2.00,1.80,low,green
+-4,elderly,"Elderly (65-80)",female,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.76,2.15,1.95,low,green
+-4,very-elderly,"Very Elderly (80+)",male,true,5,"Vest;T-shirt;Thermal top;Thick jumper;Winter coat",5,"Vest;T-shirt;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.32,1.95,NaN,1.76,2.15,1.95,low,green
+-4,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Jumper;Thick jumper;Padded coat",6,"T-shirt;Long-sleeve top;Thermal top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.47,2.10,NaN,1.91,2.30,2.10,low,green
+-3,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.67,2.04,1.85,low,green
+-3,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.37,2.00,NaN,1.82,2.19,2.00,low,green
+-3,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.07,1.70,NaN,1.52,1.90,1.71,low,green
+-3,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.22,1.85,NaN,1.67,2.04,1.85,low,green
+-3,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.02,1.65,NaN,1.47,1.84,1.66,low,green
+-3,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.17,1.80,NaN,1.62,1.99,1.80,low,green
+-3,adult,"Adult (18-64)",male,true,5,"Vest;T-shirt;Thick jumper;Winter coat",4,"Vest;T-shirt","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",1.97,1.60,NaN,1.42,1.79,1.60,low,green
+-3,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.57,1.94,1.75,low,green
+-3,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.12,1.75,NaN,1.57,1.94,1.75,low,green
+-3,elderly,"Elderly (65-80)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.72,2.09,1.90,low,green
+-3,very-elderly,"Very Elderly (80+)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.27,1.90,NaN,1.72,2.09,1.91,low,green
+-3,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper;Winter coat",5,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Thermal socks",2.42,2.05,NaN,1.87,2.24,2.06,low,green
+-2,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.16,1.80,NaN,1.62,1.99,1.81,low,green
+-2,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Thick shirt;Winter coat",5,"T-shirt;Thermal top","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.32,1.96,NaN,1.77,2.14,1.96,low,green
+-2,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.01,1.65,NaN,1.47,1.84,1.66,low,green
+-2,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.16,1.80,NaN,1.62,1.99,1.81,low,green
+-2,teen,"Teen (13-17)",male,true,5,"T-shirt;Jumper;Thick shirt;Winter coat",4,"T-shirt","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",1.97,1.61,NaN,1.42,1.79,1.61,low,green
+-2,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top","Jumper;Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.11,1.75,NaN,1.57,1.94,1.76,low,green
+-2,adult,"Adult (18-64)",male,true,5,"Vest;T-shirt;Thermal top;Winter coat",4,"Vest;T-shirt;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",1.91,1.55,NaN,1.37,1.74,1.56,low,green
+-2,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.06,1.70,NaN,1.52,1.89,1.71,low,green
+-2,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.06,1.70,NaN,1.52,1.89,1.71,low,green
+-2,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Thick shirt;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.22,1.86,NaN,1.67,2.04,1.86,low,green
+-2,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick shirt;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.22,1.86,NaN,1.67,2.04,1.86,low,green
+-2,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece;Winter coat",5,"T-shirt;Long-sleeve top","Jumper;Fleece","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.36,2.00,NaN,1.82,2.19,2.01,low,green
+-1,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Jumper;Thick shirt;Winter coat",5,"Vest;T-shirt","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.12,1.76,NaN,1.58,1.94,1.76,low,green
+-1,infant,"Infant (0-2)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Padded coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Padded coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.28,1.92,NaN,1.73,2.09,1.91,low,green
+-1,child,"Child (3-12)",male,true,5,"T-shirt;Jumper;Thick shirt;Winter coat",4,"T-shirt","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",1.97,1.61,NaN,1.43,1.79,1.61,low,green
+-1,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Jumper;Thick shirt;Winter coat",5,"Vest;T-shirt","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.12,1.76,NaN,1.58,1.94,1.76,low,green
+-1,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",1.94,1.58,NaN,1.38,1.74,1.56,low,green
+-1,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.06,1.70,NaN,1.53,1.89,1.71,low,green
+-1,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Thick shirt;Coat",5,"T-shirt;Long-sleeve top","Jumper;Thick shirt","Coat","Warm hat","Mittens","Thick scarf","Double up on socks!",1.87,1.51,NaN,1.33,1.69,1.51,low,green
+-1,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.01,1.65,NaN,1.48,1.84,1.66,low,green
+-1,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.01,1.65,NaN,1.48,1.84,1.66,low,green
+-1,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.18,1.82,NaN,1.63,1.99,1.81,low,green
+-1,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","Padded coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.18,1.82,NaN,1.63,1.99,1.81,low,green
+-1,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Thermal top;Jumper;Thick shirt;Winter coat",5,"T-shirt;Thermal top","Jumper;Thick shirt","Winter coat","Warm hat","Mittens","Thick scarf","Double up on socks!",2.32,1.96,NaN,1.78,2.14,1.96,low,green
+0,infant,"Infant (0-2)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.97,1.65,NaN,1.45,1.80,1.65,moderate,yellow
+0,infant,"Infant (0-2)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Fleece;Coat",6,"Vest;T-shirt;Long-sleeve top","Jumper;Fleece","Coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",2.12,1.80,NaN,1.60,1.95,1.80,moderate,yellow
+0,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Padded coat",5,"Vest;T-shirt;Long-sleeve top","Jumper","Padded coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.82,1.50,NaN,1.30,1.65,1.50,moderate,yellow
+0,child,"Child (3-12)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.97,1.65,NaN,1.45,1.80,1.65,moderate,yellow
+0,teen,"Teen (13-17)",male,true,5,"T-shirt;Thick jumper;Winter coat",3,"T-shirt","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.77,1.45,NaN,1.25,1.60,1.45,moderate,yellow
+0,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Thick jumper;Winter coat",4,"Vest;T-shirt","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.92,1.60,NaN,1.40,1.75,1.60,moderate,yellow
+0,adult,"Adult (18-64)",male,true,5,"T-shirt;Thermal top;Winter coat",3,"T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.72,1.40,NaN,1.20,1.55,1.40,moderate,yellow
+0,adult,"Adult (18-64)",female,false,0,"",0,"","","","","","","",,,,,,,,
+0,elderly,"Elderly (65-80)",male,true,5,"Vest;T-shirt;Thermal top;Winter coat",4,"Vest;T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",1.87,1.55,NaN,1.35,1.70,1.55,moderate,yellow
+0,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",2.02,1.70,NaN,1.50,1.85,1.70,moderate,yellow
+0,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",2.02,1.70,NaN,1.50,1.85,1.70,moderate,yellow
+0,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thermal socks",2.17,1.85,NaN,1.65,2.00,1.85,moderate,yellow
+1,infant,"Infant (0-2)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.94,1.65,NaN,1.50,1.83,1.67,low,green
+1,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper;Padded coat",5,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",2.11,1.82,NaN,1.65,1.98,1.81,low,green
+1,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Fleece;Coat",5,"Vest;T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.81,1.52,NaN,1.35,1.69,1.52,low,green
+1,child,"Child (3-12)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.94,1.65,NaN,1.50,1.83,1.67,low,green
+1,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.76,1.47,NaN,1.30,1.64,1.47,low,green
+1,teen,"Teen (13-17)",female,true,5,"Vest;T-shirt;Fleece;Winter coat",4,"Vest;T-shirt","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.91,1.62,NaN,1.45,1.78,1.61,low,green
+1,adult,"Adult (18-64)",male,false,0,"",0,"","","","","","","",,,,,,,,
+1,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.87,1.58,NaN,1.40,1.73,1.56,low,green
+1,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",1.87,1.58,NaN,1.40,1.73,1.56,low,green
+1,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Winter coat",4,"T-shirt;Long-sleeve top","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",2.01,1.72,NaN,1.55,1.88,1.71,low,green
+1,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Fleece;Winter coat",4,"T-shirt;Long-sleeve top","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",2.01,1.72,NaN,1.55,1.89,1.72,low,green
+1,very-elderly,"Very Elderly (80+)",female,true,5,"Vest;T-shirt;Long-sleeve top;Fleece;Winter coat",5,"Vest;T-shirt;Long-sleeve top","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Double up on socks!",2.16,1.87,NaN,1.70,2.04,1.86,low,green
+2,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Padded coat",5,"Vest;T-shirt;Long-sleeve top","Jumper","Padded coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.80,1.50,NaN,1.35,1.65,1.50,moderate,yellow
+2,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Winter coat",4,"T-shirt;Long-sleeve top;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.95,1.65,NaN,1.50,1.80,1.65,moderate,yellow
+2,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Padded coat",4,"T-shirt;Long-sleeve top","Jumper","Padded coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.65,1.35,NaN,1.20,1.50,1.35,moderate,yellow
+2,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Long-sleeve top;Jumper;Padded coat",5,"Vest;T-shirt;Long-sleeve top","Jumper","Padded coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.80,1.50,NaN,1.35,1.65,1.50,moderate,yellow
+2,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Winter coat",3,"T-shirt;Long-sleeve top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.60,1.30,NaN,1.15,1.45,1.30,moderate,yellow
+2,teen,"Teen (13-17)",female,true,5,"T-shirt;Thick jumper;Winter coat",3,"T-shirt","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.75,1.45,NaN,1.30,1.60,1.45,moderate,yellow
+2,adult,"Adult (18-64)",male,true,5,"Vest;T-shirt;Jumper;Padded coat",4,"Vest;T-shirt","Jumper","Padded coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.55,1.25,NaN,1.10,1.40,1.25,moderate,yellow
+2,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Winter coat",3,"T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.70,1.40,NaN,1.25,1.55,1.40,moderate,yellow
+2,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Thermal top;Winter coat",3,"T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.70,1.40,NaN,1.25,1.55,1.40,moderate,yellow
+2,elderly,"Elderly (65-80)",female,true,5,"Vest;T-shirt;Thermal top;Winter coat",4,"Vest;T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",1.85,1.55,NaN,1.40,1.70,1.55,moderate,yellow
+2,very-elderly,"Very Elderly (80+)",male,false,0,"",0,"","","","","","","",,,,,,,,
+2,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Winter coat",4,"T-shirt;Long-sleeve top","Thick jumper","Winter coat","Warm hat","Insulated gloves","Thick scarf","Thick socks",2.00,1.70,NaN,1.55,1.85,1.70,moderate,yellow
+3,infant,"Infant (0-2)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.86,1.58,NaN,1.41,1.73,1.57,low,green
+3,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Winter coat",4,"T-shirt;Long-sleeve top","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",2.00,1.72,NaN,1.56,1.88,1.72,low,green
+3,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Padded coat",4,"T-shirt;Long-sleeve top;Thermal top","","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.70,1.42,NaN,1.26,1.58,1.42,low,green
+3,child,"Child (3-12)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.86,1.58,NaN,1.41,1.73,1.57,low,green
+3,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Fleece;Coat",4,"T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.65,1.37,NaN,1.21,1.53,1.37,low,green
+3,teen,"Teen (13-17)",female,false,0,"",0,"","","","","","","",,,,,,,,
+3,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Winter coat",3,"T-shirt;Long-sleeve top","","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.58,1.30,NaN,1.16,1.48,1.32,low,green
+3,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.75,1.47,NaN,1.31,1.63,1.47,low,green
+3,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.75,1.47,NaN,1.31,1.63,1.47,low,green
+3,elderly,"Elderly (65-80)",female,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Padded coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.90,1.62,NaN,1.46,1.78,1.62,low,green
+3,very-elderly,"Very Elderly (80+)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper;Padded coat",5,"Vest;T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.90,1.62,NaN,1.46,1.78,1.62,low,green
+3,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+4,infant,"Infant (0-2)",male,true,5,"Vest;T-shirt;Long-sleeve top;Fleece;Coat",5,"Vest;T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.80,1.52,NaN,1.37,1.68,1.52,low,green
+4,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Winter coat",4,"T-shirt;Thermal top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.96,1.68,NaN,1.52,1.83,1.67,low,green
+4,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Fleece;Coat",4,"T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.65,1.37,NaN,1.22,1.53,1.37,low,green
+4,child,"Child (3-12)",female,true,5,"Vest;T-shirt;Long-sleeve top;Fleece;Coat",5,"Vest;T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.80,1.52,NaN,1.37,1.68,1.52,low,green
+4,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Winter coat",3,"T-shirt;Long-sleeve top","","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.58,1.30,NaN,1.17,1.48,1.32,low,green
+4,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.75,1.47,NaN,1.32,1.63,1.47,low,green
+4,adult,"Adult (18-64)",male,true,5,"Vest;T-shirt;Fleece;Coat",4,"Vest;T-shirt","Fleece","Coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.55,1.27,NaN,1.12,1.43,1.27,low,green
+4,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Winter coat",3,"T-shirt;Thermal top","","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.68,1.40,NaN,1.27,1.58,1.42,low,green
+4,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Padded coat",4,"T-shirt;Long-sleeve top;Thermal top","","Padded coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.70,1.42,NaN,1.27,1.58,1.42,low,green
+4,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.86,1.58,NaN,1.42,1.73,1.57,low,green
+4,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Winter coat",4,"T-shirt;Long-sleeve top","Jumper","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",1.86,1.58,NaN,1.42,1.73,1.57,low,green
+4,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Winter coat",4,"T-shirt;Long-sleeve top","Fleece","Winter coat","Warm hat","Insulated gloves","Neck warmer","Thick socks",2.00,1.72,NaN,1.57,1.88,1.72,low,green
+5,infant,"Infant (0-2)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece",4,"T-shirt;Long-sleeve top","Jumper;Fleece","","Warm hat","Gloves","Scarf","",1.33,1.15,NaN,1.05,1.25,1.15,moderate,yellow
+5,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Winter coat",3,"T-shirt;Long-sleeve top","","Winter coat","Warm hat","Gloves","Scarf","",1.48,1.30,NaN,1.20,1.40,1.30,moderate,yellow
+5,child,"Child (3-12)",male,true,5,"Vest;T-shirt;Long-sleeve top;Thick jumper",4,"Vest;T-shirt;Long-sleeve top","Thick jumper","","Warm hat","Gloves","Scarf","",1.18,1.00,NaN,0.90,1.10,1.00,moderate,yellow
+5,child,"Child (3-12)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece",4,"T-shirt;Long-sleeve top","Jumper;Fleece","","Warm hat","Gloves","Scarf","",1.33,1.15,NaN,1.05,1.25,1.15,moderate,yellow
+5,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Warm hat","Gloves","Scarf","",1.13,0.95,NaN,0.85,1.05,0.95,moderate,yellow
+5,teen,"Teen (13-17)",female,true,5,"T-shirt;Jumper;Padded coat",3,"T-shirt","Jumper","Padded coat","Warm hat","Gloves","Scarf","",1.28,1.10,NaN,1.00,1.20,1.10,moderate,yellow
+5,adult,"Adult (18-64)",male,true,5,"T-shirt;Jumper;Fleece",3,"T-shirt","Jumper;Fleece","","Warm hat","Gloves","Scarf","",1.08,0.90,NaN,0.80,1.00,0.90,moderate,yellow
+5,adult,"Adult (18-64)",female,true,5,"T-shirt;Winter coat",2,"T-shirt","","Winter coat","Warm hat","Gloves","Scarf","",1.23,1.05,NaN,0.95,1.15,1.05,moderate,yellow
+5,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Winter coat",2,"T-shirt","","Winter coat","Warm hat","Gloves","Scarf","",1.23,1.05,NaN,0.95,1.15,1.05,moderate,yellow
+5,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper",4,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","","Warm hat","Gloves","Scarf","",1.38,1.20,NaN,1.10,1.30,1.20,moderate,yellow
+5,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Thermal top;Thick jumper",4,"T-shirt;Long-sleeve top;Thermal top","Thick jumper","","Warm hat","Gloves","Scarf","",1.38,1.20,NaN,1.10,1.30,1.20,moderate,yellow
+5,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Padded coat",4,"T-shirt;Long-sleeve top","Jumper","Padded coat","Warm hat","Gloves","Scarf","",1.53,1.35,NaN,1.25,1.45,1.35,moderate,yellow
+6,infant,"Infant (0-2)",male,false,0,"",0,"","","","","","","",,,,,,,,
+6,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Thick jumper;Padded coat",4,"T-shirt;Thermal top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.84,1.57,NaN,1.44,1.72,1.58,low,green
+6,child,"Child (3-12)",male,true,5,"Long-sleeve top;Thick jumper;Padded coat",3,"Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.54,1.27,NaN,1.14,1.42,1.28,low,green
+6,child,"Child (3-12)",female,false,0,"",0,"","","","","","","",,,,,,,,
+6,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.50,1.23,NaN,1.09,1.37,1.23,low,green
+6,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Coat",4,"T-shirt;Long-sleeve top","Fleece","Coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.64,1.37,NaN,1.24,1.52,1.38,low,green
+6,adult,"Adult (18-64)",male,true,5,"T-shirt;Thermal top;Padded coat",3,"T-shirt;Thermal top","","Padded coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.44,1.17,NaN,1.04,1.32,1.18,low,green
+6,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.60,1.33,NaN,1.19,1.47,1.33,low,green
+6,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.60,1.33,NaN,1.19,1.47,1.33,low,green
+6,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.74,1.47,NaN,1.34,1.62,1.48,low,green
+6,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper;Padded coat",4,"T-shirt;Long-sleeve top","Thick jumper","Padded coat","Warm hat","Insulated gloves","Scarf","Thick socks",1.74,1.47,NaN,1.34,1.62,1.48,low,green
+6,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+7,infant,"Infant (0-2)",male,true,5,"T-shirt;Jumper;Padded coat",3,"T-shirt","Jumper","Padded coat","Hat","","","",1.15,1.10,NaN,0.85,1.15,1.10,low,green
+7,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Fleece",4,"T-shirt;Thermal top","Jumper;Fleece","","Hat","","","",1.30,1.25,NaN,1.00,1.30,1.25,low,green
+7,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Hat","","","",1.00,0.95,NaN,0.70,1.00,0.95,low,green
+7,child,"Child (3-12)",female,true,5,"T-shirt;Jumper;Padded coat",3,"T-shirt","Jumper","Padded coat","Hat","","","",1.15,1.10,NaN,0.85,1.15,1.10,low,green
+7,teen,"Teen (13-17)",male,true,5,"T-shirt;Jumper;Fleece",3,"T-shirt","Jumper;Fleece","","Hat","","","",0.95,0.90,NaN,0.65,0.95,0.90,low,green
+7,teen,"Teen (13-17)",female,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Hat","","","",1.10,1.05,NaN,0.80,1.10,1.05,low,green
+7,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Thick jumper",3,"T-shirt;Long-sleeve top","Thick jumper","","Hat","","","",0.90,0.85,NaN,0.60,0.90,0.85,low,green
+7,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Hat","","","",1.05,1.00,NaN,0.75,1.05,1.00,low,green
+7,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Hat","","","",1.05,1.00,NaN,0.75,1.05,1.00,low,green
+7,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece",4,"T-shirt;Long-sleeve top","Jumper;Fleece","","Hat","","","",1.20,1.15,NaN,0.90,1.20,1.15,low,green
+7,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Fleece",4,"T-shirt;Long-sleeve top","Jumper;Fleece","","Hat","","","",1.20,1.15,NaN,0.90,1.20,1.15,low,green
+7,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+8,infant,"Infant (0-2)",male,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.58,1.33,NaN,1.20,1.47,1.33,low,green
+8,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Padded coat",4,"T-shirt;Long-sleeve top","Fleece","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.74,1.49,NaN,1.35,1.62,1.48,low,green
+8,child,"Child (3-12)",male,true,5,"T-shirt;Thermal top;Padded coat",3,"T-shirt;Thermal top","","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.42,1.17,NaN,1.05,1.32,1.18,low,green
+8,child,"Child (3-12)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.58,1.33,NaN,1.20,1.47,1.33,low,green
+8,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Thick shirt;Thick jumper",4,"T-shirt;Long-sleeve top","Thick shirt;Thick jumper","","Head scarf","Insulated gloves","Scarf","Thick socks",1.38,1.13,NaN,1.00,1.27,1.13,low,green
+8,teen,"Teen (13-17)",female,true,5,"Long-sleeve top;Fleece;Padded coat",3,"Long-sleeve top","Fleece","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.54,1.29,NaN,1.15,1.42,1.28,low,green
+8,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Padded coat",3,"T-shirt;Long-sleeve top","","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.32,1.07,NaN,0.95,1.22,1.08,low,green
+8,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.48,1.23,NaN,1.10,1.37,1.23,low,green
+8,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.48,1.23,NaN,1.10,1.37,1.23,low,green
+8,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Coat",4,"T-shirt;Long-sleeve top","Fleece","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.62,1.37,NaN,1.25,1.52,1.38,low,green
+8,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Fleece;Coat",4,"T-shirt;Long-sleeve top","Fleece","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.62,1.37,NaN,1.25,1.52,1.38,low,green
+8,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+9,infant,"Infant (0-2)",male,true,5,"Long-sleeve top;Fleece;Padded coat",3,"Long-sleeve top","Fleece","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.54,1.29,NaN,1.16,1.42,1.28,low,green
+9,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Padded coat",4,"T-shirt;Thermal top","Jumper","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.70,1.45,NaN,1.31,1.56,1.43,low,green
+9,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Thick shirt;Thick jumper",4,"T-shirt;Long-sleeve top","Thick shirt;Thick jumper","","Head scarf","Insulated gloves","Scarf","Thick socks",1.38,1.13,NaN,1.01,1.27,1.14,low,green
+9,child,"Child (3-12)",female,true,5,"Long-sleeve top;Fleece;Padded coat",3,"Long-sleeve top","Fleece","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.54,1.29,NaN,1.16,1.42,1.28,low,green
+9,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Padded coat",3,"T-shirt;Long-sleeve top","","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.32,1.07,NaN,0.96,1.22,1.08,low,green
+9,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.48,1.23,NaN,1.11,1.36,1.23,low,green
+9,adult,"Adult (18-64)",male,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.30,1.05,NaN,0.91,1.17,1.03,low,green
+9,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Padded coat",3,"T-shirt;Thermal top","","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.42,1.17,NaN,1.06,1.31,1.18,low,green
+9,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Thermal top;Padded coat",3,"T-shirt;Thermal top","","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.42,1.17,NaN,1.06,1.31,1.18,low,green
+9,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Padded coat",4,"T-shirt;Long-sleeve top","Jumper","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.60,1.35,NaN,1.21,1.46,1.33,low,green
+9,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Padded coat",4,"T-shirt;Long-sleeve top","Jumper","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.60,1.35,NaN,1.21,1.47,1.33,low,green
+9,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Fleece;Padded coat",4,"T-shirt;Long-sleeve top","Fleece","Padded coat","Head scarf","Insulated gloves","Scarf","Thick socks",1.74,1.49,NaN,1.36,1.61,1.48,low,green
+10,infant,"Infant (0-2)",male,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.55,0.95,0.75,low-moderate,green
+10,infant,"Infant (0-2)",female,true,5,"T-shirt;Jumper;Fleece",3,"T-shirt","Jumper;Fleece","","","","","",0.90,0.90,NaN,0.70,1.10,0.90,low-moderate,green
+10,child,"Child (3-12)",male,true,5,"T-shirt;Thick jumper",2,"T-shirt","Thick jumper","","","","","",0.60,0.60,NaN,0.40,0.80,0.60,low-moderate,green
+10,child,"Child (3-12)",female,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.55,0.95,0.75,low-moderate,green
+10,teen,"Teen (13-17)",male,true,5,"T-shirt;Thermal top",2,"T-shirt;Thermal top","","","","","","",0.55,0.55,NaN,0.35,0.75,0.55,low-moderate,green
+10,teen,"Teen (13-17)",female,true,5,"T-shirt;Coat",2,"T-shirt","","Coat","","","","",0.70,0.70,NaN,0.50,0.90,0.70,low-moderate,green
+10,adult,"Adult (18-64)",male,true,5,"T-shirt;Jumper",2,"T-shirt","Jumper","","","","","",0.48,0.48,NaN,0.30,0.70,0.50,low-moderate,green
+10,adult,"Adult (18-64)",female,true,5,"Long-sleeve top;Thick jumper",2,"Long-sleeve top","Thick jumper","","","","","",0.65,0.65,NaN,0.45,0.85,0.65,low-moderate,green
+10,elderly,"Elderly (65-80)",male,true,5,"Long-sleeve top;Thick jumper",2,"Long-sleeve top","Thick jumper","","","","","",0.65,0.65,NaN,0.45,0.85,0.65,low-moderate,green
+10,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Padded coat",2,"T-shirt","","Padded coat","","","","",0.82,0.82,NaN,0.60,1.00,0.80,low-moderate,green
+10,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Padded coat",2,"T-shirt","","Padded coat","","","","",0.82,0.82,NaN,0.60,1.00,0.80,low-moderate,green
+10,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","","","","",0.95,0.95,NaN,0.75,1.15,0.95,low-moderate,green
+11,infant,"Infant (0-2)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","Scarf","",1.38,1.23,NaN,1.07,1.31,1.19,low,green
+11,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Hat","Gloves","Scarf","",1.48,1.33,NaN,1.22,1.46,1.34,low,green
+11,child,"Child (3-12)",male,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Hat","Gloves","Scarf","",1.20,1.05,NaN,0.92,1.16,1.04,low,green
+11,child,"Child (3-12)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","Scarf","",1.38,1.23,NaN,1.07,1.31,1.19,low,green
+11,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Hat","Gloves","Scarf","",1.15,1.00,NaN,0.88,1.11,0.99,low,green
+11,teen,"Teen (13-17)",female,true,5,"T-shirt;Thermal top;Jumper;Thick shirt",4,"T-shirt;Thermal top","Jumper;Thick shirt","","Hat","Gloves","Scarf","",1.26,1.11,NaN,1.02,1.26,1.14,low,green
+11,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Hat","Gloves","Scarf","",1.10,0.95,NaN,0.82,1.06,0.94,low,green
+11,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Hat","Gloves","Scarf","",1.25,1.10,NaN,0.97,1.21,1.09,low,green
+11,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Hat","Gloves","Scarf","",1.25,1.10,NaN,0.97,1.21,1.09,low,green
+11,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","Scarf","",1.38,1.23,NaN,1.13,1.36,1.24,low,green
+11,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","Scarf","",1.38,1.23,NaN,1.13,1.36,1.24,low,green
+11,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Hat","Gloves","Scarf","",1.48,1.33,NaN,1.27,1.51,1.39,low,green
+12,infant,"Infant (0-2)",male,true,5,"T-shirt;Thermal top;Jumper;Thick shirt",4,"T-shirt;Thermal top","Jumper;Thick shirt","","Hat","Gloves","","",1.21,1.11,NaN,1.03,1.26,1.14,low,green
+12,infant,"Infant (0-2)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Hat","Gloves","","",1.43,1.33,NaN,1.18,1.41,1.29,low,green
+12,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Hat","Gloves","","",1.10,1.00,NaN,0.88,1.11,0.99,low,green
+12,child,"Child (3-12)",female,true,5,"T-shirt;Thermal top;Jumper;Thick shirt",4,"T-shirt;Thermal top","Jumper;Thick shirt","","Hat","Gloves","","",1.21,1.11,NaN,1.03,1.26,1.14,low,green
+12,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Hat","Gloves","","",1.05,0.95,NaN,0.83,1.06,0.94,low,green
+12,teen,"Teen (13-17)",female,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Hat","Gloves","","",1.20,1.10,NaN,0.98,1.21,1.09,low,green
+12,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Hat","Gloves","","",1.05,0.95,NaN,0.78,1.01,0.89,low,green
+12,adult,"Adult (18-64)",female,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Hat","Gloves","","",1.15,1.05,NaN,0.93,1.16,1.04,low,green
+12,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Hat","Gloves","","",1.15,1.05,NaN,0.93,1.16,1.04,low,green
+12,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","","",1.33,1.23,NaN,1.08,1.31,1.19,low,green
+12,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Hat","Gloves","","",1.33,1.23,NaN,1.08,1.31,1.19,low,green
+12,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Hat","Gloves","","",1.43,1.33,NaN,1.23,1.46,1.34,low,green
+13,infant,"Infant (0-2)",male,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Cap","Gloves","","",1.19,1.10,NaN,0.99,1.21,1.09,low,green
+13,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Cap","Gloves","","",1.32,1.23,NaN,1.14,1.35,1.24,low,green
+13,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Cap","Gloves","","",1.04,0.95,NaN,0.84,1.05,0.94,low,green
+13,child,"Child (3-12)",female,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Cap","Gloves","","",1.19,1.10,NaN,0.99,1.20,1.09,low,green
+13,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Cap","Gloves","","",1.04,0.95,NaN,0.79,1.00,0.90,low,green
+13,teen,"Teen (13-17)",female,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Cap","Gloves","","",1.14,1.05,NaN,0.94,1.15,1.04,low,green
+13,adult,"Adult (18-64)",male,true,5,"T-shirt;Thermal top;Jumper",3,"T-shirt;Thermal top","Jumper","","Cap","Gloves","","",0.92,0.83,NaN,0.74,0.95,0.84,low,green
+13,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.89,1.10,0.99,low,green
+13,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.89,1.10,0.99,low,green
+13,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Thermal top;Jumper;Thick shirt",4,"T-shirt;Thermal top","Jumper;Thick shirt","","Cap","Gloves","","",1.20,1.11,NaN,1.04,1.25,1.15,low,green
+13,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Thermal top;Jumper;Thick shirt",4,"T-shirt;Thermal top","Jumper;Thick shirt","","Cap","Gloves","","",1.20,1.11,NaN,1.04,1.25,1.15,low,green
+13,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Thermal top;Jumper;Coat",4,"T-shirt;Thermal top","Jumper","Coat","Cap","Gloves","","",1.42,1.33,NaN,1.19,1.40,1.29,low,green
+14,infant,"Infant (0-2)",male,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Cap","Gloves","","",1.14,1.05,NaN,0.95,1.15,1.05,low,green
+14,infant,"Infant (0-2)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Cap","Gloves","","",1.32,1.23,NaN,1.10,1.30,1.20,low,green
+14,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Cap","Gloves","","",1.04,0.95,NaN,0.80,1.00,0.90,low,green
+14,child,"Child (3-12)",female,true,5,"T-shirt;Thermal top;Coat",3,"T-shirt;Thermal top","","Coat","Cap","Gloves","","",1.14,1.05,NaN,0.95,1.15,1.05,low,green
+14,teen,"Teen (13-17)",male,true,5,"T-shirt;Thermal top;Jumper",3,"T-shirt;Thermal top","Jumper","","Cap","Gloves","","",0.92,0.83,NaN,0.75,0.95,0.85,low,green
+14,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.90,1.10,1.00,low,green
+14,adult,"Adult (18-64)",male,true,5,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",0.89,0.80,NaN,0.70,0.90,0.80,low,green
+14,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Cap","Gloves","","",1.04,0.95,NaN,0.85,1.05,0.95,low,green
+14,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Coat",3,"T-shirt;Long-sleeve top","","Coat","Cap","Gloves","","",1.04,0.95,NaN,0.85,1.05,0.95,low,green
+14,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Cap","Gloves","","",1.19,1.10,NaN,1.00,1.20,1.10,low,green
+14,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Thermal top;Jumper;Light jacket",4,"T-shirt;Thermal top","Jumper","Light jacket","Cap","Gloves","","",1.19,1.10,NaN,1.00,1.20,1.10,low,green
+14,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Long-sleeve top;Jumper;Coat",4,"T-shirt;Long-sleeve top","Jumper","Coat","Cap","Gloves","","",1.32,1.23,NaN,1.15,1.35,1.25,low,green
+15,infant,"Infant (0-2)",male,true,5,"T-shirt;Thermal top",2,"T-shirt;Thermal top","","","","","","",0.55,0.55,NaN,0.45,0.65,0.55,low,green
+15,infant,"Infant (0-2)",female,true,5,"T-shirt;Coat",2,"T-shirt","","Coat","","","","",0.70,0.70,NaN,0.60,0.80,0.70,low,green
+15,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.30,0.50,0.40,low,green
+15,child,"Child (3-12)",female,true,5,"T-shirt;Thermal top",2,"T-shirt;Thermal top","","","","","","",0.55,0.55,NaN,0.45,0.65,0.55,low,green
+15,teen,"Teen (13-17)",male,true,5,"Thermal top",1,"Thermal top","","","","","","",0.35,0.35,NaN,0.25,0.45,0.35,low,green
+15,teen,"Teen (13-17)",female,true,5,"T-shirt;Jumper",2,"T-shirt","Jumper","","","","","",0.48,0.48,NaN,0.40,0.60,0.50,low,green
+15,adult,"Adult (18-64)",male,true,5,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.20,0.40,0.30,low,green
+15,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.35,0.55,0.45,low,green
+15,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.35,0.55,0.45,low,green
+15,elderly,"Elderly (65-80)",female,true,5,"T-shirt;Thermal top",2,"T-shirt;Thermal top","","","","","","",0.55,0.55,NaN,0.50,0.70,0.60,low,green
+15,very-elderly,"Very Elderly (80+)",male,true,5,"T-shirt;Thermal top",2,"T-shirt;Thermal top","","","","","","",0.55,0.55,NaN,0.50,0.70,0.60,low,green
+15,very-elderly,"Very Elderly (80+)",female,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.65,0.85,0.75,low,green
+16,infant,"Infant (0-2)",male,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.86,1.05,0.95,low,green
+16,infant,"Infant (0-2)",female,false,0,"",0,"","","","","","","",,,,,,,,
+16,child,"Child (3-12)",male,true,5,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",0.89,0.80,NaN,0.71,0.90,0.80,low,green
+16,child,"Child (3-12)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.86,1.05,0.95,low,green
+16,teen,"Teen (13-17)",male,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","Cap","Gloves","","",0.84,0.75,NaN,0.66,0.85,0.75,low,green
+16,teen,"Teen (13-17)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.81,1.00,0.90,low,green
+16,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","Cap","Gloves","","",0.81,0.72,NaN,0.61,0.80,0.70,low,green
+16,adult,"Adult (18-64)",female,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",0.90,0.81,NaN,0.76,0.95,0.85,low,green
+16,elderly,"Elderly (65-80)",male,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",0.90,0.81,NaN,0.76,0.95,0.85,low,green
+16,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.91,1.10,1.00,low,green
+16,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.91,1.10,1.00,low,green
+16,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+17,infant,"Infant (0-2)",male,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.82,0.99,0.91,low,green
+17,infant,"Infant (0-2)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Thick shirt",4,"T-shirt;Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",1.10,1.01,NaN,0.97,1.14,1.05,low,green
+17,child,"Child (3-12)",male,true,5,"T-shirt;Jumper;Thick shirt",3,"T-shirt","Jumper;Thick shirt","","Cap","Gloves","","",0.85,0.76,NaN,0.67,0.84,0.76,low,green
+17,child,"Child (3-12)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.82,0.99,0.91,low,green
+17,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","Cap","Gloves","","",0.81,0.72,NaN,0.62,0.79,0.71,low,green
+17,teen,"Teen (13-17)",female,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",0.90,0.81,NaN,0.77,0.94,0.86,low,green
+17,adult,"Adult (18-64)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","Cap","Gloves","","",0.81,0.72,NaN,0.57,0.74,0.66,low,green
+17,adult,"Adult (18-64)",female,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",0.90,0.81,NaN,0.72,0.89,0.81,low,green
+17,elderly,"Elderly (65-80)",male,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","Cap","Gloves","","",0.90,0.81,NaN,0.72,0.89,0.81,low,green
+17,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.87,1.04,0.96,low,green
+17,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","Cap","Gloves","","",1.09,1.00,NaN,0.87,1.04,0.96,low,green
+17,very-elderly,"Very Elderly (80+)",female,false,0,"",0,"","","","","","","",,,,,,,,
+18,infant,"Infant (0-2)",male,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","","Gloves","","",0.86,0.81,NaN,0.78,0.94,0.86,low,green
+18,infant,"Infant (0-2)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Thick shirt",4,"T-shirt;Long-sleeve top","Jumper;Thick shirt","","","Gloves","","",1.06,1.01,NaN,0.93,1.09,1.01,low,green
+18,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","Gloves","","",0.77,0.72,NaN,0.63,0.79,0.71,low,green
+18,child,"Child (3-12)",female,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","","Gloves","","",0.86,0.81,NaN,0.78,0.94,0.86,low,green
+18,teen,"Teen (13-17)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","Gloves","","",0.77,0.72,NaN,0.58,0.74,0.66,low,green
+18,teen,"Teen (13-17)",female,true,5,"Long-sleeve top;Jumper;Thick shirt",3,"Long-sleeve top","Jumper;Thick shirt","","","Gloves","","",0.86,0.81,NaN,0.73,0.89,0.81,low,green
+18,adult,"Adult (18-64)",male,true,5,"Jumper;Thick shirt",2,"","Jumper;Thick shirt","","","Gloves","","",0.61,0.56,NaN,0.53,0.69,0.61,low,green
+18,adult,"Adult (18-64)",female,true,5,"T-shirt;Jumper;Thick shirt",3,"T-shirt","Jumper;Thick shirt","","","Gloves","","",0.81,0.76,NaN,0.68,0.84,0.76,low,green
+18,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Jumper;Thick shirt",3,"T-shirt","Jumper;Thick shirt","","","Gloves","","",0.81,0.76,NaN,0.68,0.84,0.76,low,green
+18,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","Gloves","","",1.05,1.00,NaN,0.83,0.99,0.91,low,green
+18,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","Gloves","","",1.05,1.00,NaN,0.83,0.99,0.91,low,green
+18,very-elderly,"Very Elderly (80+)",female,true,3,"T-shirt;Long-sleeve top;Jumper;Thick shirt",4,"T-shirt;Long-sleeve top","Jumper;Thick shirt","","","Gloves","","",1.06,1.01,NaN,0.98,1.14,1.06,low,green
+19,infant,"Infant (0-2)",male,true,3,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.74,0.89,0.81,low,green
+19,infant,"Infant (0-2)",female,true,1,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","","","",1.00,1.00,NaN,0.89,1.04,0.96,low,green
+19,child,"Child (3-12)",male,true,4,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.59,0.74,0.66,low,green
+19,child,"Child (3-12)",female,true,3,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.74,0.89,0.81,low,green
+19,teen,"Teen (13-17)",male,true,5,"Jumper;Light jacket",2,"","Jumper","Light jacket","","","","",0.55,0.55,NaN,0.54,0.69,0.61,low,green
+19,teen,"Teen (13-17)",female,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.69,0.84,0.76,low,green
+19,adult,"Adult (18-64)",male,true,5,"Long-sleeve top;Jumper",2,"Long-sleeve top","Jumper","","","","","",0.53,0.53,NaN,0.49,0.64,0.56,low,green
+19,adult,"Adult (18-64)",female,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.64,0.79,0.71,low,green
+19,elderly,"Elderly (65-80)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.64,0.79,0.71,low,green
+19,elderly,"Elderly (65-80)",female,true,2,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.79,0.94,0.86,low,green
+19,very-elderly,"Very Elderly (80+)",male,true,2,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.79,0.94,0.86,low,green
+19,very-elderly,"Very Elderly (80+)",female,true,1,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","","","",1.00,1.00,NaN,0.94,1.09,1.01,low,green
+20,infant,"Infant (0-2)",male,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.70,0.84,0.76,low,green
+20,infant,"Infant (0-2)",female,true,1,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","","","",1.00,1.00,NaN,0.85,0.99,0.91,low,green
+20,child,"Child (3-12)",male,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.55,0.69,0.61,low,green
+20,child,"Child (3-12)",female,true,5,"T-shirt;Jumper;Light jacket",3,"T-shirt","Jumper","Light jacket","","","","",0.75,0.75,NaN,0.70,0.84,0.76,low,green
+20,teen,"Teen (13-17)",male,true,5,"Long-sleeve top;Jumper",2,"Long-sleeve top","Jumper","","","","","",0.53,0.53,NaN,0.50,0.64,0.56,low,green
+20,teen,"Teen (13-17)",female,true,5,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.65,0.79,0.71,low,green
+20,adult,"Adult (18-64)",male,true,5,"T-shirt;Jumper",2,"T-shirt","Jumper","","","","","",0.48,0.48,NaN,0.45,0.59,0.51,low,green
+20,adult,"Adult (18-64)",female,true,4,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.60,0.74,0.66,low,green
+20,elderly,"Elderly (65-80)",male,true,4,"T-shirt;Long-sleeve top;Light jacket",3,"T-shirt;Long-sleeve top","","Light jacket","","","","",0.72,0.72,NaN,0.60,0.74,0.66,low,green
+20,elderly,"Elderly (65-80)",female,true,3,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.75,0.89,0.81,low,green
+20,very-elderly,"Very Elderly (80+)",male,true,3,"Long-sleeve top;Jumper;Light jacket",3,"Long-sleeve top","Jumper","Light jacket","","","","",0.80,0.80,NaN,0.75,0.89,0.81,low,green
+20,very-elderly,"Very Elderly (80+)",female,true,1,"T-shirt;Long-sleeve top;Jumper;Light jacket",4,"T-shirt;Long-sleeve top","Jumper","Light jacket","","","","",1.00,1.00,NaN,0.90,1.04,0.96,low,green
+21,infant,"Infant (0-2)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,infant,"Infant (0-2)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,child,"Child (3-12)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,child,"Child (3-12)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,teen,"Teen (13-17)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,teen,"Teen (13-17)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,adult,"Adult (18-64)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,adult,"Adult (18-64)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,elderly,"Elderly (65-80)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+21,very-elderly,"Very Elderly (80+)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.40,0.53,0.46,low,green
+22,infant,"Infant (0-2)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,infant,"Infant (0-2)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,child,"Child (3-12)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,child,"Child (3-12)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,teen,"Teen (13-17)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,teen,"Teen (13-17)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,adult,"Adult (18-64)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,adult,"Adult (18-64)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,elderly,"Elderly (65-80)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+22,very-elderly,"Very Elderly (80+)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.36,0.48,0.42,low,green
+23,infant,"Infant (0-2)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,infant,"Infant (0-2)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,child,"Child (3-12)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,child,"Child (3-12)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,teen,"Teen (13-17)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,teen,"Teen (13-17)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,adult,"Adult (18-64)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,adult,"Adult (18-64)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,elderly,"Elderly (65-80)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,elderly,"Elderly (65-80)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,very-elderly,"Very Elderly (80+)",male,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+23,very-elderly,"Very Elderly (80+)",female,true,3,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.32,0.43,0.37,low,green
+24,infant,"Infant (0-2)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,infant,"Infant (0-2)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,child,"Child (3-12)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,child,"Child (3-12)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,teen,"Teen (13-17)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,teen,"Teen (13-17)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,adult,"Adult (18-64)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,adult,"Adult (18-64)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,elderly,"Elderly (65-80)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,elderly,"Elderly (65-80)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+24,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt;Long-sleeve top",2,"T-shirt;Long-sleeve top","","","","","","",0.45,0.45,NaN,0.28,0.38,0.32,low,green
+25,infant,"Infant (0-2)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,infant,"Infant (0-2)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,child,"Child (3-12)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,child,"Child (3-12)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,teen,"Teen (13-17)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,teen,"Teen (13-17)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,adult,"Adult (18-64)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,adult,"Adult (18-64)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,elderly,"Elderly (65-80)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,elderly,"Elderly (65-80)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,very-elderly,"Very Elderly (80+)",male,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+25,very-elderly,"Very Elderly (80+)",female,true,2,"Long-sleeve top",1,"Long-sleeve top","","","","","","",0.25,0.25,NaN,0.23,0.32,0.27,low,green
+26,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+26,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.19,0.27,0.23,low,green
+27,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+27,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+28,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+29,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+30,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+31,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+32,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+33,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+34,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+35,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+36,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+37,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+38,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+39,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,infant,"Infant (0-2)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,infant,"Infant (0-2)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,child,"Child (3-12)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,child,"Child (3-12)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,teen,"Teen (13-17)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,teen,"Teen (13-17)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,adult,"Adult (18-64)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,adult,"Adult (18-64)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,elderly,"Elderly (65-80)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,elderly,"Elderly (65-80)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,very-elderly,"Very Elderly (80+)",male,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green
+40,very-elderly,"Very Elderly (80+)",female,true,2,"T-shirt",1,"T-shirt","","","","","","",0.20,0.20,NaN,0.15,0.22,0.18,low,green

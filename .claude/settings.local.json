@@ -9,7 +9,15 @@
       "Bash(node validation-tests.js:*)",
       "Bash(node temperature-comparison-test.js:*)",
       "Bash(node interpolation-verification.js:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "WebSearch",
+      "Bash(node test-generic-rules.js:*)",
+      "Bash(node test-priority.js:*)",
+      "Bash(node test-warm-hat-priority.js:*)",
+      "Bash(node:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npm test:*)"
     ],
     "deny": [],
     "ask": []

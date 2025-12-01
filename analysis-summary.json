@@ -1,0 +1,332 @@
+{
+  "totalCombinations": 672,
+  "withRecommendations": 659,
+  "withoutRecommendations": 13,
+  "successRate": "98.07%",
+  "byTemperature": {
+    "-15°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-14°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-13°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-12°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-11°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-10°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-9°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-8°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-7°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-6°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-5°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-4°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-3°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-2°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "-1°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "0°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "1°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "2°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "3°C": {
+      "total": 12,
+      "withRecs": 10,
+      "withoutRecs": 2
+    },
+    "4°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "5°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "6°C": {
+      "total": 12,
+      "withRecs": 9,
+      "withoutRecs": 3
+    },
+    "7°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "8°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "9°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "10°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "11°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "12°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "13°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "14°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "15°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "16°C": {
+      "total": 12,
+      "withRecs": 10,
+      "withoutRecs": 2
+    },
+    "17°C": {
+      "total": 12,
+      "withRecs": 11,
+      "withoutRecs": 1
+    },
+    "18°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "19°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "20°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "21°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "22°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "23°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "24°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "25°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "26°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "27°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "28°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "29°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "30°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "31°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "32°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "33°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "34°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "35°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "36°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "37°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "38°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "39°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    },
+    "40°C": {
+      "total": 12,
+      "withRecs": 12,
+      "withoutRecs": 0
+    }
+  },
+  "byAgeGroup": {
+    "Infant (0-2)": {
+      "total": 112,
+      "withRecs": 110,
+      "withoutRecs": 2
+    },
+    "Child (3-12)": {
+      "total": 112,
+      "withRecs": 111,
+      "withoutRecs": 1
+    },
+    "Teen (13-17)": {
+      "total": 112,
+      "withRecs": 111,
+      "withoutRecs": 1
+    },
+    "Adult (18-64)": {
+      "total": 112,
+      "withRecs": 110,
+      "withoutRecs": 2
+    },
+    "Elderly (65-80)": {
+      "total": 112,
+      "withRecs": 112,
+      "withoutRecs": 0
+    },
+    "Very Elderly (80+)": {
+      "total": 112,
+      "withRecs": 105,
+      "withoutRecs": 7
+    }
+  },
+  "byGender": {
+    "male": {
+      "total": 336,
+      "withRecs": 333,
+      "withoutRecs": 3
+    },
+    "female": {
+      "total": 336,
+      "withRecs": 326,
+      "withoutRecs": 10
+    }
+  }
+}

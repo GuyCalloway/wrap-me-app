@@ -2,11 +2,16 @@
   "name": "wrapmeapp",
   "version": "1.0.0",
   "description": "WrapMeApp - How to layer up and stay warm this winter!",
+  "type": "module",
   "main": "public/index.html",
   "scripts": {
     "serve": "firebase serve",
     "deploy": "firebase deploy",
-    "deploy:hosting": "firebase deploy --only hosting"
+    "deploy:hosting": "firebase deploy --only hosting",
+    "lint": "eslint public/js/**/*.js test-suite.js generate-analysis-data.js",
+    "lint:fix": "eslint public/js/**/*.js test-suite.js generate-analysis-data.js --fix",
+    "test": "node test-suite.js",
+    "test:all": "node tests/test-all-combinations.js"
   },
   "repository": {
     "type": "git",
@@ -22,6 +27,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "eslint": "^9.39.1",
     "firebase-tools": "^13.0.0"
   }
 }

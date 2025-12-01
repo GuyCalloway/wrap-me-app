@@ -17,16 +17,38 @@
  */
 
 import { getRecommendations, findSubstitutes, replaceItem } from './engine.js?v=1.8.4';
+import { UI_CONSTANTS, TEMP_CONSTANTS } from './config.js';
+
+// =======================
+// CONSTANTS (from config)
+// =======================
+
+// Use centralized constants from config.js
+const {
+    DEFAULT_TEMPERATURE,
+    DEFAULT_WARMTH_ADJUSTMENT,
+    SCREEN_TRANSITION_DELAY,
+    GEOLOCATION_TIMEOUT,
+    GEOLOCATION_MAX_AGE,
+    TEMP_SLIDER_MIN,
+    TEMP_SLIDER_MAX,
+    WARMTH_SLIDER_MIN,
+    WARMTH_SLIDER_MAX,
+    WARMTH_SLIDER_STEP,
+    WARMTH_ADJUSTMENT_MULTIPLIER
+} = UI_CONSTANTS;
+
+const { EXTREME_COLD, FREEZING } = TEMP_CONSTANTS;
 
 // Application state
 const state = {
     age: null,
     ageCategory: null,
     gender: null,
-    temperature: 10,
+    temperature: DEFAULT_TEMPERATURE,
     location: null,
     currentRecommendation: null,
-    warmthAdjustment: 0 // -1 = cooler, 0 = normal, +1 = warmer
+    warmthAdjustment: DEFAULT_WARMTH_ADJUSTMENT
 };
 
 // Initialize app
@@ -139,6 +161,10 @@ function attachEventListeners() {
 // PREFERENCES MANAGEMENT
 // =======================
 
+/**
+ * Loads user preferences from localStorage and updates app state
+ * If preferences are complete, navigates directly to temperature screen
+ */
 function loadPreferences() {
     try {
         const saved = localStorage.getItem('wrapUpPreferences');
@@ -270,7 +296,7 @@ function setAge(category, event) {
         } else {
             showScreen('genderScreen');
         }
-    }, 200);
+    }, SCREEN_TRANSITION_DELAY);
 }
 
 function setGender(gender, event) {
@@ -289,7 +315,7 @@ function setGender(gender, event) {
     setTimeout(() => {
         showScreen('tempScreen');
         updateTempScreenProfile();
-    }, 200);
+    }, SCREEN_TRANSITION_DELAY);
 }
 
 function selectButton(button) {
@@ -307,14 +333,14 @@ function restart() {
     state.age = null;
     state.ageCategory = null;
     state.gender = null;
-    state.temperature = 10;
+    state.temperature = DEFAULT_TEMPERATURE;
     state.currentRecommendation = null;
 
     const tempSlider = document.getElementById('tempSlider');
     const tempValue = document.getElementById('tempValue');
 
-    if (tempSlider) tempSlider.value = 10;
-    if (tempValue) tempValue.textContent = 10;
+    if (tempSlider) tempSlider.value = DEFAULT_TEMPERATURE;
+    if (tempValue) tempValue.textContent = DEFAULT_TEMPERATURE;
 
     showScreen('ageScreen');
 }
@@ -323,6 +349,10 @@ function restart() {
 // WEATHER & LOCATION
 // =======================
 
+/**
+ * Geocodes user-entered address and fetches weather data
+ * Uses Nominatim for geocoding and Open-Meteo for weather
+ */
 async function getWeatherFromAddress() {
     const addressInput = document.getElementById('addressInput');
     const address = addressInput.value.trim();
@@ -375,6 +405,10 @@ async function getWeatherFromAddress() {
     }
 }
 
+/**
+ * Uses browser geolocation API to get current location and weather
+ * Performs reverse geocoding to display location name
+ */
 async function useCurrentLocation() {
     if (!navigator.geolocation) {
         alert('Geolocation is not supported by your browser. Please enter your address manually.');
@@ -456,28 +490,34 @@ async function useCurrentLocation() {
 
             let message = 'Unable to get your location. ';
             switch (error.code) {
-                case error.PERMISSION_DENIED:
-                    message += 'Please allow location access in your browser settings.';
-                    break;
-                case error.POSITION_UNAVAILABLE:
-                    message += 'Location information unavailable.';
-                    break;
-                case error.TIMEOUT:
-                    message += 'Location request timed out.';
-                    break;
-                default:
-                    message += 'Please enter your address manually.';
+            case error.PERMISSION_DENIED:
+                message += 'Please allow location access in your browser settings.';
+                break;
+            case error.POSITION_UNAVAILABLE:
+                message += 'Location information unavailable.';
+                break;
+            case error.TIMEOUT:
+                message += 'Location request timed out.';
+                break;
+            default:
+                message += 'Please enter your address manually.';
             }
             alert(message);
         },
         {
             enableHighAccuracy: false,
-            timeout: 10000,
-            maximumAge: 300000 // 5 minutes
+            timeout: GEOLOCATION_TIMEOUT,
+            maximumAge: GEOLOCATION_MAX_AGE
         }
     );
 }
 
+/**
+ * Fetches weather data from coordinates using Open-Meteo API
+ * @param {number} lat - Latitude
+ * @param {number} lon - Longitude
+ * @param {string} locationName - Human-readable location name
+ */
 async function getWeatherFromCoordinates(lat, lon, locationName) {
     try {
         // Use Open-Meteo API (free, no API key required)
@@ -502,7 +542,7 @@ async function getWeatherFromCoordinates(lat, lon, locationName) {
 
         if (tempSlider) {
             // Constrain to slider range
-            const constrainedTemp = Math.max(-15, Math.min(20, feelsLike));
+            const constrainedTemp = Math.max(TEMP_SLIDER_MIN, Math.min(TEMP_SLIDER_MAX, feelsLike));
             tempSlider.value = constrainedTemp;
             tempValue.textContent = constrainedTemp;
         }
@@ -540,6 +580,10 @@ async function getWeatherFromCoordinates(lat, lon, locationName) {
 // RECOMMENDATIONS ENGINE
 // =======================
 
+/**
+ * Generates clothing recommendations based on current state
+ * Fetches recommendations from engine and displays the best option
+ */
 async function getRecommendation() {
     showScreen('loadingScreen');
 
@@ -576,153 +620,195 @@ async function getRecommendation() {
 // DISPLAY RESULTS
 // =======================
 
-function displayRecommendation(recommendation) {
-    // Update temperature and alert
-    document.getElementById('resultTemp').textContent = Math.round(state.temperature);
+// Alert configuration mapping
+const ALERT_CONFIG = {
+    'green': { text: 'Low Risk', class: 'alert-green' },
+    'yellow': { text: 'Moderate Risk', class: 'alert-yellow' },
+    'amber': { text: 'High Risk', class: 'alert-amber' },
+    'red': { text: 'Severe Risk', class: 'alert-red' }
+};
 
-    const alertLevel = document.getElementById('alertLevel');
-    const alertMap = {
-        'green': { text: 'Low Risk', class: 'alert-green' },
-        'yellow': { text: 'Moderate Risk', class: 'alert-yellow' },
-        'amber': { text: 'High Risk', class: 'alert-amber' },
-        'red': { text: 'Severe Risk', class: 'alert-red' }
+/**
+ * Generates HTML for temperature warning messages
+ * @param {number} temperature - Current temperature in Celsius
+ * @returns {string} HTML string for warning message
+ */
+function generateTemperatureWarning(temperature) {
+    if (temperature <= EXTREME_COLD) {
+        return `
+            <div class="warning warning-extreme">
+                <div class="warning-title">⚠️ Extreme Cold Warning</div>
+                <div class="warning-text"><strong>Get inside immediately!</strong> At this temperature, frostbite can occur within minutes. No amount of clothing makes extended outdoor exposure safe.</div>
+            </div>
+        `;
+    }
+
+    if (temperature < FREEZING) {
+        return `
+            <div class="warning">
+                <div class="warning-title">Cold Weather Warning</div>
+                <div class="warning-text">Minimize outdoor time. Risk of frostbite and hypothermia.</div>
+            </div>
+        `;
+    }
+
+    return '';
+}
+
+/**
+ * Groups core items by category (base, mid, outer)
+ * @param {Array} coreItems - Array of core clothing items
+ * @returns {Object} Items grouped by category
+ */
+function groupCoreItemsByCategory(coreItems) {
+    const coreByCategory = {
+        base: [],
+        mid: [],
+        outer: []
     };
 
-    const alert = alertMap[recommendation.requirements.alert] || alertMap['yellow'];
+    coreItems.forEach(item => {
+        if (coreByCategory[item.category]) {
+            coreByCategory[item.category].push(item);
+        }
+    });
+
+    return coreByCategory;
+}
+
+/**
+ * Generates HTML for a layer section
+ * @param {string} title - Section title
+ * @param {Array} items - Array of clothing items
+ * @param {boolean} showTip - Whether to show alternatives tip
+ * @returns {string} HTML string for layer section
+ */
+function generateLayerSection(title, items, showTip = false) {
+    if (items.length === 0) return '';
+
+    let html = '<div class="layer-section">';
+
+    if (showTip) {
+        html += '<div class="layer-heading-wrapper">';
+        html += `<h3 class="layer-heading">${title}</h3>`;
+        html += '<span class="alternatives-tip">💡 click item of clothing for alternatives</span>';
+        html += '</div>';
+    } else {
+        html += `<h3 class="layer-heading">${title}</h3>`;
+    }
+
+    html += '<ul class="item-list">';
+    items.forEach(item => {
+        html += generateItemWithIcon(item);
+    });
+    html += '</ul></div>';
+
+    return html;
+}
+
+/**
+ * Generates HTML for calibration slider
+ * @param {number} currentValue - Current warmth adjustment value
+ * @returns {string} HTML string for calibration slider
+ */
+function generateCalibrationSlider(currentValue) {
+    return `
+        <div class="warmth-calibration">
+            <label class="calibration-label">Not quite right for me?</label>
+            <input type="range" id="warmthSlider" class="warmth-slider" min="${WARMTH_SLIDER_MIN}" max="${WARMTH_SLIDER_MAX}" value="${currentValue}" step="${WARMTH_SLIDER_STEP}" aria-label="Warmth calibration">
+            <div class="calibration-scale">
+                <span class="scale-label">Less layers</span>
+                <span class="scale-label">More layers</span>
+            </div>
+        </div>
+    `;
+}
+
+/**
+ * Updates the alert level display
+ * @param {string} alertType - Type of alert (green, yellow, amber, red)
+ */
+function updateAlertDisplay(alertType) {
+    const alertLevel = document.getElementById('alertLevel');
+    const alert = ALERT_CONFIG[alertType] || ALERT_CONFIG['yellow'];
     alertLevel.textContent = alert.text;
     alertLevel.className = 'alert-level ' + alert.class;
+}
 
-    // Update user profile display
-    updateProfileDisplay();
+/**
+ * Builds the complete recommendations HTML
+ * @param {Object} recommendation - Recommendation object with clothing items
+ * @returns {string} Complete HTML for recommendations
+ */
+function buildRecommendationsHtml(recommendation) {
+    let html = '';
 
-    // Build recommendations by zone
-    let textHtml = '';
+    // Add temperature warnings
+    html += generateTemperatureWarning(state.temperature);
 
-    // Warning for sub-zero temperatures
-    if (state.temperature <= -10) {
-        textHtml += '<div class="warning warning-extreme">';
-        textHtml += '<div class="warning-title">⚠️ Extreme Cold Warning</div>';
-        textHtml += `<div class="warning-text"><strong>Get inside immediately!</strong> At this temperature, frostbite can occur within minutes. No amount of clothing makes extended outdoor exposure safe.</div>`;
-        textHtml += '</div>';
-    } else if (state.temperature < 0) {
-        textHtml += '<div class="warning">';
-        textHtml += '<div class="warning-title">Cold Weather Warning</div>';
-        textHtml += `<div class="warning-text">Minimize outdoor time. Risk of frostbite and hypothermia.</div>`;
-        textHtml += '</div>';
-    }
-
-    // Core layers
+    // Process core layers
     if (recommendation.core.length > 0) {
-        const coreByCategory = {
-            base: [],
-            mid: [],
-            outer: []
-        };
-
-        recommendation.core.forEach(item => {
-            if (coreByCategory[item.category]) {
-                coreByCategory[item.category].push(item);
-            }
-        });
-
-        // Base Layers
-        if (coreByCategory.base.length > 0) {
-            textHtml += '<div class="layer-section">';
-            textHtml += '<div class="layer-heading-wrapper">';
-            textHtml += '<h3 class="layer-heading">Base Layers</h3>';
-            textHtml += '<span class="alternatives-tip">💡 click item of clothing for alternatives</span>';
-            textHtml += '</div>';
-            textHtml += '<ul class="item-list">';
-            coreByCategory.base.forEach((item, index) => {
-                const isLast = index === coreByCategory.base.length - 1;
-                const isFirst = index === 0;
-                textHtml += generateItemWithIcon(item, isLast, isFirst);
-            });
-            textHtml += '</ul></div>';
-        }
-
-        // Mid Layers
-        if (coreByCategory.mid.length > 0) {
-            textHtml += '<div class="layer-section">';
-            textHtml += '<h3 class="layer-heading">Mid Layers</h3>';
-            textHtml += '<ul class="item-list">';
-            coreByCategory.mid.forEach((item, index) => {
-                const isLast = index === coreByCategory.mid.length - 1;
-                const isFirst = index === 0;
-                textHtml += generateItemWithIcon(item, isLast, isFirst);
-            });
-            textHtml += '</ul></div>';
-        }
-
-        // Outer Layer
-        if (coreByCategory.outer.length > 0) {
-            textHtml += '<div class="layer-section">';
-            textHtml += '<h3 class="layer-heading">Outer Layer</h3>';
-            textHtml += '<ul class="item-list">';
-            coreByCategory.outer.forEach((item, index) => {
-                const isLast = index === coreByCategory.outer.length - 1;
-                const isFirst = index === 0;
-                textHtml += generateItemWithIcon(item, isLast, isFirst);
-            });
-            textHtml += '</ul></div>';
-        }
+        const coreByCategory = groupCoreItemsByCategory(recommendation.core);
+        html += generateLayerSection('Base Layers', coreByCategory.base, true);
+        html += generateLayerSection('Mid Layers', coreByCategory.mid);
+        html += generateLayerSection('Outer Layer', coreByCategory.outer);
     }
 
-    // Accessories
+    // Process accessories
     const accessories = [
         ...recommendation.head,
         ...recommendation.hands,
         ...recommendation.neck,
         ...recommendation.feet
     ];
-
-    if (accessories.length > 0) {
-        textHtml += '<div class="layer-section">';
-        textHtml += '<h3 class="layer-heading">Accessories</h3>';
-        textHtml += '<ul class="item-list">';
-        accessories.forEach((item, index) => {
-            const isLast = index === accessories.length - 1;
-            const isFirst = index === 0;
-            textHtml += generateItemWithIcon(item, isLast, isFirst);
-        });
-        textHtml += '</ul>';
-        textHtml += '</div>';
-    }
+    html += generateLayerSection('Accessories', accessories);
 
     // Add calibration slider
-    textHtml += '<div class="warmth-calibration">';
-    textHtml += '<label class="calibration-label">Not quite right for me?</label>';
-    textHtml += '<input type="range" id="warmthSlider" class="warmth-slider" min="-2" max="2" value="' + state.warmthAdjustment + '" step="1" aria-label="Warmth calibration">';
-    textHtml += '<div class="calibration-scale">';
-    textHtml += '<span class="scale-label">Less layers</span>';
-    textHtml += '<span class="scale-label">More layers</span>';
-    textHtml += '</div>';
-    textHtml += '</div>';
+    html += generateCalibrationSlider(state.warmthAdjustment);
 
-    document.getElementById('recommendations').innerHTML = textHtml;
+    return html;
+}
 
-    // Attach click handlers to clickable items
+/**
+ * Displays clothing recommendation to the user
+ * @param {Object} recommendation - Recommendation object containing clothing items and requirements
+ */
+function displayRecommendation(recommendation) {
+    // Update temperature display
+    document.getElementById('resultTemp').textContent = Math.round(state.temperature);
+
+    // Update alert level
+    updateAlertDisplay(recommendation.requirements.alert);
+
+    // Update user profile display
+    updateProfileDisplay();
+
+    // Build and display recommendations
+    const recommendationsHtml = buildRecommendationsHtml(recommendation);
+    document.getElementById('recommendations').innerHTML = recommendationsHtml;
+
+    // Attach event handlers
     attachItemClickHandlers();
-
-    // Attach calibration slider handler
     attachCalibrationSlider();
 
+    // Show results screen
     showScreen('resultsScreen');
 }
 
-function generateItemWithIcon(item, isLast = false, isFirst = false) {
+/**
+ * Generates HTML for a clothing item with icon
+ * @param {Object} item - Clothing item object with name, file, and key properties
+ * @returns {string} HTML string for item with icon
+ */
+function generateItemWithIcon(item) {
     let imagePath = `/images/clothing/${item.file}`;
     if (!item.file.includes('scarf')) {
         imagePath = imagePath.replace('.png', '.svg');
     }
 
-    // Add + sign at beginning of line for all items except the first
-    const plusPrefix = isFirst ? '' : '<strong class="plus-sign">+&nbsp;&nbsp;</strong>';
-    const displayText = `${plusPrefix}${item.name}`;
-
     return `
         <li class="item-with-icon clickable-item" data-item-key="${item.key}">
-            <span class="item-text">${displayText} <span class="swap-icon">⇄</span></span>
+            <span class="item-text">${item.name} <span class="swap-icon">⇄</span></span>
             <img
                 src="${imagePath}"
                 alt="${item.name}"
@@ -732,27 +818,6 @@ function generateItemWithIcon(item, isLast = false, isFirst = false) {
             />
         </li>
     `;
-}
-
-function generateLayerImages(items) {
-    let imagesHtml = '<div class="layer-images">';
-    items.forEach(item => {
-        let imagePath = `/images/clothing/${item.file}`;
-        if (!item.file.includes('scarf')) {
-            imagePath = imagePath.replace('.png', '.svg');
-        }
-        imagesHtml += `
-            <img
-                src="${imagePath}"
-                alt="${item.name}"
-                class="layer-image"
-                title="${item.name}"
-                onerror="this.style.display='none';"
-            />
-        `;
-    });
-    imagesHtml += '</div>';
-    return imagesHtml;
 }
 
 function updateProfileDisplay() {
@@ -810,7 +875,7 @@ function attachCalibrationSlider() {
 function saveWarmthPreference() {
     try {
         localStorage.setItem('warmthAdjustment', state.warmthAdjustment.toString());
-    } catch (e) {
+    } catch {
         console.log('Could not save warmth preference');
     }
 }
@@ -821,7 +886,7 @@ function loadWarmthPreference() {
         if (saved !== null) {
             state.warmthAdjustment = parseInt(saved, 10);
         }
-    } catch (e) {
+    } catch {
         console.log('Could not load warmth preference');
     }
 }
@@ -849,6 +914,9 @@ function refreshRecommendations() {
 // ITEM SUBSTITUTION
 // =======================
 
+/**
+ * Attaches click handlers to all clothing items for substitution functionality
+ */
 function attachItemClickHandlers() {
     document.querySelectorAll('.clickable-item').forEach(element => {
         element.addEventListener('click', (e) => {
@@ -858,6 +926,10 @@ function attachItemClickHandlers() {
     });
 }
 
+/**
+ * Displays modal with substitute options for a clothing item
+ * @param {string} itemKey - Unique key of the item to replace
+ */
 function showSubstituteModal(itemKey) {
     if (!state.currentRecommendation) return;
 
@@ -911,6 +983,11 @@ function showSubstituteModal(itemKey) {
     openSubstituteModal();
 }
 
+/**
+ * Handles the substitution of one clothing item for another
+ * @param {string} oldItemKey - Key of item to replace
+ * @param {string} newItemKey - Key of replacement item
+ */
 function handleSubstitution(oldItemKey, newItemKey) {
     if (!state.currentRecommendation) return;
 

@@ -1,0 +1,200 @@
+/**
+ * Scoring and diversity utilities module
+ * Handles practicality scoring and combination diversity
+ */
+
+import { PRACTICALITY_WEIGHTS, ITEM_FREQUENCY, SCORING_CONSTANTS } from './config.js';
+
+/**
+ * Calculate layering gap penalty
+ * Penalizes combinations that skip categories in bottom-up layering order
+ *
+ * Bottom-up rule: BASE → MID → OUTER
+ * - BASE + MID: ✅ No gap
+ * - BASE + BASE + MID: ✅ No gap (doubled base)
+ * - BASE + MID + MID: ✅ No gap (doubled mid)
+ * - BASE + OUTER: ❌ Gap (skipped mid)
+ * - BASE + BASE + OUTER: ❌ Gap (skipped mid)
+ */
+function calculateLayeringGapPenalty(combination) {
+    const categories = {
+        base: 0,
+        mid: 0,
+        outer: 0
+    };
+
+    // Count items per category
+    combination.core.forEach(item => {
+        categories[item.category]++;
+    });
+
+    let penalty = 0;
+
+    // Define the natural layering order (bottom-up)
+    const layerOrder = ['base', 'mid', 'outer'];
+
+    // Find highest populated category index
+    let highestPopulated = -1;
+    layerOrder.forEach((cat, index) => {
+        if (categories[cat] > 0) {
+            highestPopulated = index;
+        }
+    });
+
+    // Check for gaps from base up to highest layer
+    if (highestPopulated !== -1) {
+        for (let i = 0; i < highestPopulated; i++) {
+            const cat = layerOrder[i];
+            if (categories[cat] === 0) {
+                // Gap found - skipped a layer in the bottom-up build
+                penalty += PRACTICALITY_WEIGHTS.layeringGap;
+            }
+        }
+    }
+
+    // Penalty for no base layer (foundation requirement)
+    if (categories.base === 0 && combination.core.length > 0) {
+        penalty += PRACTICALITY_WEIGHTS.noBaseLayer;
+    }
+
+    return penalty;
+}
+
+/**
+ * Calculate practicality score for a combination
+ * Lower is better
+ * @param {Object} combination - The combination to score
+ * @param {number} temperature - Current temperature (optional, for temperature-dependent penalties)
+ */
+export function calculatePracticalityScore(combination, temperature = 10) {
+    const allItems = [
+        ...combination.core,
+        ...combination.head,
+        ...combination.hands,
+        ...combination.neck,
+        ...combination.feet
+    ];
+
+    let score = 0;
+
+    // Temperature-dependent item count penalty
+    // Below 5°C, relax the penalty to allow more complex layering
+    let itemCountPenalty = PRACTICALITY_WEIGHTS.itemCount;
+    if (temperature <= 5) {
+        // Reduce penalty by 40% in cold weather (5 → 3)
+        itemCountPenalty *= 0.6;
+    }
+
+    score += allItems.length * itemCountPenalty;
+    score += Math.abs(combination.totalCLO - combination.targetOptimal) * PRACTICALITY_WEIGHTS.cloDeviation;
+
+    allItems.forEach(item => {
+        const frequency = ITEM_FREQUENCY[item.key] || 0.5;
+        score += (1 - frequency) * PRACTICALITY_WEIGHTS.itemFrequency;
+    });
+
+    const hasOuterLayer = combination.core.some(item => item.category === 'outer');
+    if (!hasOuterLayer && combination.core.length > 2) {
+        score += PRACTICALITY_WEIGHTS.noOuterPenalty;
+    }
+
+    const heavyItems = combination.core.filter(item =>
+        item.key === 'winter-coat' || item.key === 'fleece' || item.key === 'thick-jumper'
+    );
+    if (heavyItems.length > 0) {
+        score += PRACTICALITY_WEIGHTS.heavyItemPenalty;
+    }
+
+    // Layering gap penalty - prefer bottom-up layering without skips
+    const gapPenalty = calculateLayeringGapPenalty(combination);
+    score += gapPenalty;
+
+    return score;
+}
+
+/**
+ * Calculate diversity score between two combinations
+ */
+export function calculateDiversity(combo1, combo2) {
+    const getItemKeys = (combo) => {
+        const allItems = [
+            ...combo.core,
+            ...combo.head,
+            ...combo.hands,
+            ...combo.neck,
+            ...combo.feet
+        ];
+        return new Set(allItems.map(item => item.key));
+    };
+
+    const keys1 = getItemKeys(combo1);
+    const keys2 = getItemKeys(combo2);
+
+    const intersection = new Set([...keys1].filter(k => keys2.has(k)));
+    const union = new Set([...keys1, ...keys2]);
+
+    if (union.size === 0) return 0;
+
+    return 1 - (intersection.size / union.size);
+}
+
+/**
+ * Select diverse combinations from valid options
+ */
+export function selectDiverseCombinations(validCombinations) {
+    if (validCombinations.length <= SCORING_CONSTANTS.DIVERSITY_SELECT_ALL_THRESHOLD) {
+        return validCombinations;
+    }
+
+    const selected = [validCombinations[0]];
+    const candidates = validCombinations.slice(1);
+
+    while (selected.length < SCORING_CONSTANTS.TARGET_DIVERSE_COMBINATIONS && candidates.length > 0) {
+        let bestCandidate = null;
+        let bestDiversity = -1;
+
+        for (const candidate of candidates) {
+            const minDiversity = Math.min(
+                ...selected.map(s => calculateDiversity(candidate, s))
+            );
+
+            if (minDiversity > bestDiversity) {
+                bestDiversity = minDiversity;
+                bestCandidate = candidate;
+            }
+        }
+
+        if (bestCandidate) {
+            selected.push(bestCandidate);
+            const index = candidates.indexOf(bestCandidate);
+            candidates.splice(index, 1);
+        } else {
+            break;
+        }
+    }
+
+    return selected;
+}
+
+/**
+ * Count common items in a combination
+ */
+export function countCommonItems(combination) {
+    const allItems = [
+        ...combination.core,
+        ...combination.head,
+        ...combination.hands,
+        ...combination.neck,
+        ...combination.feet
+    ];
+
+    let commonCount = 0;
+    allItems.forEach(item => {
+        const frequency = ITEM_FREQUENCY[item.key] || 0.5;
+        if (frequency >= SCORING_CONSTANTS.COMMON_ITEM_FREQUENCY_THRESHOLD) {
+            commonCount++;
+        }
+    });
+
+    return commonCount;
+}
