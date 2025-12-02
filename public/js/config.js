@@ -749,6 +749,9 @@ export const ENGINE_CONSTANTS = {
     PRIORITY_PENALTY_BASELINE: 10,
     PRIORITY_PENALTY_SCALE: 0.01,
 
+    // Cold weather generation
+    COLD_WEATHER_OUTER_LAYER_BONUS: -50,  // Score bonus for outer layers in cold weather (< 5°C)
+
     // Substitution
     SUBSTITUTE_ITEMS_LIMIT: 5
 };

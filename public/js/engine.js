@@ -45,6 +45,12 @@ import {
     selectDiverseCombinations,
     countCommonItems
 } from './scoringUtils.js';
+import {
+    getMaxBaseLayers,
+    prioritizeOuterLayers,
+    calculateColdWeatherBonus,
+    calculateCombinationScore
+} from './generationHelpers.js';
 
 
 /**
@@ -165,13 +171,7 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
     const { min, max, optimal } = requirement;
 
     // Determine max base layers based on temperature and age
-    // Sub-zero: allow 3 base layers for everyone
-    // 0-5°C: allow 3 base layers for vulnerable populations
-    // Above 5°C: max 2 base layers
-    const isVulnerable = ['elderly', 'very-elderly', 'infant', 'child'].includes(ageCategory);
-    const isSubZero = temp < TEMP_CONSTANTS.SUBZERO;
-    const isCold = temp <= TEMP_CONSTANTS.COLD;
-    const maxBaseLayers = isSubZero ? ENGINE_CONSTANTS.MAX_BASE_LAYERS_SUBZERO : (isVulnerable && isCold) ? ENGINE_CONSTANTS.MAX_BASE_LAYERS_VULNERABLE_COLD : ENGINE_CONSTANTS.MAX_BASE_LAYERS_DEFAULT;
+    const maxBaseLayers = getMaxBaseLayers(temp, ageCategory);
 
     // If no requirement (min = max = 0), return empty combination
     if (max === 0) {
@@ -193,13 +193,7 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
     const isAccessory = items.some(item => item.category === 'accessory');
 
     // In cold weather (< 5°C), prioritize outer layers in generation
-    // Sort items so outer layers are considered first in recursion
-    if (isCore && temp < TEMP_CONSTANTS.COLD) {
-        items = [...items].sort((a, b) => {
-            const categoryOrder = { outer: 0, mid: 1, base: 2 };
-            return (categoryOrder[a.category] || 3) - (categoryOrder[b.category] || 3);
-        });
-    }
+    items = prioritizeOuterLayers(items, temp, isCore);
 
     // Generate all possible combinations using recursive approach
     function recurse(index, currentItems, currentCLO) {
@@ -261,25 +255,16 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
             }
 
             if (!hasCompanionViolation) {
-                // Calculate priority boost (higher priority = lower score = better)
+                // Calculate scoring components
                 const avgPriority = currentItems.reduce((sum, item) => sum + (item.priority || 0), 0) / Math.max(currentItems.length, 1);
-                const priorityPenalty = (ENGINE_CONSTANTS.PRIORITY_PENALTY_BASELINE - avgPriority) * ENGINE_CONSTANTS.PRIORITY_PENALTY_SCALE; // Penalty for lower priority
-
-                // In cold weather (< 5°C), boost combinations with outer layers
-                // This ensures outer-layer combinations rank higher and get generated
-                let outerLayerBonus = 0;
-                if (isCore && temp < TEMP_CONSTANTS.COLD) {
-                    const hasOuter = currentItems.some(item => item.category === 'outer');
-                    if (hasOuter) {
-                        // Lower score = better ranking, so subtract bonus for having outer
-                        outerLayerBonus = -50; // Significant boost to ensure outer combos are prioritized
-                    }
-                }
+                const priorityPenalty = (ENGINE_CONSTANTS.PRIORITY_PENALTY_BASELINE - avgPriority) * ENGINE_CONSTANTS.PRIORITY_PENALTY_SCALE;
+                const outerLayerBonus = calculateColdWeatherBonus(currentItems, temp, isCore);
+                const score = calculateCombinationScore(currentCLO, optimal, currentItems, priorityPenalty, outerLayerBonus);
 
                 combinations.push({
                     items: [...currentItems],
                     clo: currentCLO,
-                    score: Math.abs(optimal - currentCLO) + priorityPenalty + outerLayerBonus  // Distance from optimal + priority penalty + cold weather bonus
+                    score
                 });
             }
         }
