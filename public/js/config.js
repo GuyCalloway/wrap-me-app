@@ -86,7 +86,8 @@ export const CLOTHING_ITEMS = {
             file: 'mid/hoodie.png',
             category: 'mid',
             zone: 'core',
-            tempRestriction: { max: 15 }  // Too warm above 15°C
+            tempRestriction: { max: 15 },  // Too warm above 15°C
+            agePriority: { ageCategory: 'teen', priorityBonus: -20 }  // Prioritized for teens
         },
         'fleece': {
             clo: 0.42,
@@ -111,6 +112,15 @@ export const CLOTHING_ITEMS = {
             category: 'mid',
             zone: 'core',
             tempRestriction: { max: 18 }  // Too warm above 18°C
+        },
+        'tank-top': {
+            clo: 0.15,
+            name: 'Tank top',
+            file: 'mid/tank-top.svg',
+            category: 'mid',
+            zone: 'core',
+            tempRestriction: { min: 5 },  // Only for milder weather
+            ageRestriction: { min: 65, gender: 'male' }  // 65+ males only
         }
     },
 
@@ -122,7 +132,8 @@ export const CLOTHING_ITEMS = {
             file: 'outer/light-jacket.png',
             category: 'outer',
             zone: 'core',
-            tempRestriction: { min: 0, max: 25 }  // 0-25°C range
+            tempRestriction: { min: 0, max: 25 },  // 0-25°C range
+            windproof: true  // Light wind protection
         },
         'coat': {
             clo: 0.5,
@@ -130,7 +141,9 @@ export const CLOTHING_ITEMS = {
             file: 'outer/coat.png',
             category: 'outer',
             zone: 'core',
-            tempRestriction: { max: 15 }  // Too warm above 15°C
+            tempRestriction: { max: 15 },  // Too warm above 15°C
+            waterResistant: true,  // Basic water resistance
+            windproof: true
         },
         'padded-coat': {
             clo: 0.62,
@@ -138,7 +151,9 @@ export const CLOTHING_ITEMS = {
             file: 'outer/padded-coat.png',
             category: 'outer',
             zone: 'core',
-            tempRestriction: { max: 10 }  // Too warm above 10°C
+            tempRestriction: { max: 10 },  // Too warm above 10°C
+            waterResistant: true,
+            windproof: true
         },
         'winter-coat': {
             clo: 0.85,
@@ -146,7 +161,19 @@ export const CLOTHING_ITEMS = {
             file: 'outer/winter-coat.png',
             category: 'outer',
             zone: 'core',
-            tempRestriction: { max: 5 }  // Too warm above 5°C
+            tempRestriction: { max: 5 },  // Too warm above 5°C
+            waterproof: true,  // Full waterproof protection
+            windproof: true
+        },
+        'tweed-jacket': {
+            clo: 0.35,
+            name: 'Tweed jacket',
+            file: 'outer/tweed-jacket.svg',
+            category: 'outer',
+            zone: 'core',
+            tempRestriction: { min: 5, max: 18 },  // Mild weather jacket
+            ageRestriction: { min: 65, gender: 'male' },  // 65+ males only
+            windproof: true
         }
     },
 
@@ -534,9 +561,32 @@ export const ORDERING_RULES = {
     // Base layer foundation rules
     baseLayerRules: {
         maxLayers: 2,
-        maxLayersVulnerable: 3, // For elderly, very-elderly, infant, child in cold (≤5°C)
+        maxLayersSubZero: 3, // 3 base layers: very-elderly <3°C, all ages <-3°C
         multiLayerRequiresTShirt: true,
         reason: 'T-shirt provides foundation for multi-layer base'
+    },
+
+    // Weather condition recommendations
+    weatherConditionRules: {
+        rain: [
+            {
+                threshold: 'LIGHT_RAIN_THRESHOLD',
+                requiresAny: ['waterResistant', 'waterproof'],
+                message: 'Raining - consider water-resistant outer layer'
+            },
+            {
+                threshold: 'MODERATE_RAIN_THRESHOLD',
+                requires: 'waterproof',
+                message: 'Heavy rain - waterproof outer layer strongly recommended'
+            }
+        ],
+        wind: [
+            {
+                threshold: 'MODERATE_WIND_THRESHOLD',
+                requires: 'windproof',
+                message: 'Windy - windproof outer layer recommended'
+            }
+        ]
     }
 };
 
@@ -843,4 +893,28 @@ export const UI_CONSTANTS = {
     WARMTH_SLIDER_MAX: 2,
     WARMTH_SLIDER_STEP: 1,
     WARMTH_ADJUSTMENT_MULTIPLIER: 0.25
+};
+
+/**
+ * Weather condition constants and thresholds
+ */
+export const WEATHER_CONSTANTS = {
+    // Rain thresholds (mm/hour)
+    LIGHT_RAIN_THRESHOLD: 0.1,
+    MODERATE_RAIN_THRESHOLD: 2.5,
+    HEAVY_RAIN_THRESHOLD: 10,
+
+    // Wind thresholds (km/h)
+    LIGHT_WIND_THRESHOLD: 20,
+    MODERATE_WIND_THRESHOLD: 40,
+    STRONG_WIND_THRESHOLD: 60,
+
+    // WMO Weather Code ranges (https://open-meteo.com/en/docs)
+    WEATHER_CODES: {
+        CLEAR: [0, 1],
+        CLOUDY: [2, 3],
+        RAIN: [51, 53, 55, 61, 63, 65, 80, 81, 82],
+        SNOW: [71, 73, 75, 77, 85, 86],
+        FREEZING_RAIN: [56, 57, 66, 67]
+    }
 };

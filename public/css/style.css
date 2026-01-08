@@ -497,6 +497,21 @@ input[type="range"]::-moz-range-thumb {
     color: #b91c1c;
 }
 
+.weather-warning {
+    background: #e0f2fe;
+    border-left: 4px solid #0284c7;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 0.375rem;
+}
+
+.weather-warning .warning-text {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #075985;
+    font-weight: 500;
+}
+
 .layer-group {
     margin-bottom: 2rem;
 }
@@ -1431,6 +1446,15 @@ input[type="range"]::-moz-range-thumb {
     .alert-red {
         background: #3a2020;
         color: #fca5a5;
+    }
+
+    .weather-warning {
+        background: #1e293b;
+        border-left: 4px solid #38bdf8;
+    }
+
+    .weather-warning .warning-text {
+        color: #7dd3fc;
     }
 
     .status-good {

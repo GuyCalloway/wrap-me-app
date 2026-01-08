@@ -6,22 +6,25 @@
 import { ENGINE_CONSTANTS, TEMP_CONSTANTS } from './config.js';
 
 /**
- * Calculate maximum base layers allowed based on temperature and age
+ * Calculate maximum base layers allowed based on temperature
  * @param {number} temp - Temperature in Celsius
  * @param {string} ageCategory - Age group
  * @returns {number} Maximum allowed base layers
  */
 export function getMaxBaseLayers(temp, ageCategory) {
-    const isVulnerable = ['elderly', 'very-elderly', 'infant', 'child'].includes(ageCategory);
-    const isSubZero = temp < TEMP_CONSTANTS.SUBZERO;
-    const isCold = temp <= TEMP_CONSTANTS.COLD;
+    const isVeryElderly = ageCategory === 'very-elderly';
 
-    if (isSubZero) {
+    // All ages: 3 base layers allowed below -3°C
+    if (temp < -3) {
         return ENGINE_CONSTANTS.MAX_BASE_LAYERS_SUBZERO;
     }
-    if (isVulnerable && isCold) {
-        return ENGINE_CONSTANTS.MAX_BASE_LAYERS_VULNERABLE_COLD;
+
+    // Very elderly: 3 base layers allowed below 3°C
+    if (isVeryElderly && temp < 3) {
+        return ENGINE_CONSTANTS.MAX_BASE_LAYERS_SUBZERO;
     }
+
+    // Otherwise, max 2 base layers
     return ENGINE_CONSTANTS.MAX_BASE_LAYERS_DEFAULT;
 }
 

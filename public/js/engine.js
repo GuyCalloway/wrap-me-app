@@ -26,7 +26,8 @@ import {
     ENGINE_CONSTANTS,
     TEMP_CONSTANTS,
     REBALANCING_CONSTANTS,
-    VALIDATION_CONSTANTS
+    VALIDATION_CONSTANTS,
+    WEATHER_CONSTANTS
 } from './config.js';
 import { getAdjustedRequirements } from './temperatureUtils.js';
 import {
@@ -58,10 +59,23 @@ import {
  * Filters items based on temperature restrictions and generation rules
  * @param {number} temp - Temperature in Celsius
  * @param {boolean} includeExcluded - If true, includes items excluded from generation (for substitution)
+ * @param {string} ageCategory - Age category for age restrictions
+ * @param {string} gender - Gender for age restrictions
  */
-function getAllItems(temp = TEMP_CONSTANTS.DEFAULT_TEMP, includeExcluded = false) {
+function getAllItems(temp = TEMP_CONSTANTS.DEFAULT_TEMP, includeExcluded = false, ageCategory = 'adult', gender = 'male') {
     const items = [];
     const excluded = [];
+
+    // Convert age category to numeric age for comparison
+    const ageRanges = {
+        'infant': 1,
+        'child': 7,
+        'teen': 15,
+        'adult': 40,
+        'elderly': 72,
+        'very-elderly': 85
+    };
+    const numericAge = ageRanges[ageCategory] || 40;
 
     for (const zone in CLOTHING_ITEMS) {
         for (const key in CLOTHING_ITEMS[zone]) {
@@ -71,6 +85,22 @@ function getAllItems(temp = TEMP_CONSTANTS.DEFAULT_TEMP, includeExcluded = false
             if (!includeExcluded && GENERATION_RULES.excludeFromGeneration.includes(key)) {
                 excluded.push(key);
                 continue;
+            }
+
+            // Check age restrictions (only apply during generation, not substitution)
+            if (!includeExcluded && item.ageRestriction) {
+                // Check minimum age
+                if (item.ageRestriction.min !== undefined && numericAge < item.ageRestriction.min) {
+                    continue; // Skip if too young
+                }
+                // Check maximum age
+                if (item.ageRestriction.max !== undefined && numericAge > item.ageRestriction.max) {
+                    continue; // Skip if too old
+                }
+                // Check gender restriction
+                if (item.ageRestriction.gender !== undefined && gender !== item.ageRestriction.gender) {
+                    continue; // Skip if wrong gender
+                }
             }
 
             // Check generation-only temperature restrictions (only apply during generation, not substitution)
@@ -104,8 +134,8 @@ function getAllItems(temp = TEMP_CONSTANTS.DEFAULT_TEMP, includeExcluded = false
  * Find all combinations that meet CLO requirements
  * Uses dynamic programming / knapsack approach
  */
-export function findCombinations(requirements, maxCombinations = ENGINE_CONSTANTS.MAX_COMBINATIONS_DEFAULT, temp = TEMP_CONSTANTS.DEFAULT_TEMP, ageCategory = 'adult') {
-    const allItems = getAllItems(temp);
+export function findCombinations(requirements, maxCombinations = ENGINE_CONSTANTS.MAX_COMBINATIONS_DEFAULT, temp = TEMP_CONSTANTS.DEFAULT_TEMP, ageCategory = 'adult', gender = 'male') {
+    const allItems = getAllItems(temp, false, ageCategory, gender);
     const combinations = [];
 
     // Separate items by zone
@@ -259,7 +289,16 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
                 const avgPriority = currentItems.reduce((sum, item) => sum + (item.priority || 0), 0) / Math.max(currentItems.length, 1);
                 const priorityPenalty = (ENGINE_CONSTANTS.PRIORITY_PENALTY_BASELINE - avgPriority) * ENGINE_CONSTANTS.PRIORITY_PENALTY_SCALE;
                 const outerLayerBonus = calculateColdWeatherBonus(currentItems, temp, isCore);
-                const score = calculateCombinationScore(currentCLO, optimal, currentItems, priorityPenalty, outerLayerBonus);
+
+                // Calculate age priority bonus (lower score = better)
+                const agePriorityBonus = currentItems.reduce((sum, item) => {
+                    if (item.agePriority && item.agePriority.ageCategory === ageCategory) {
+                        return sum + (item.agePriority.priorityBonus || 0);
+                    }
+                    return sum;
+                }, 0);
+
+                const score = calculateCombinationScore(currentCLO, optimal, currentItems, priorityPenalty, outerLayerBonus) + agePriorityBonus;
 
                 combinations.push({
                     items: [...currentItems],
@@ -417,9 +456,59 @@ export function isValidCombination(combination, debug = false, temp = TEMP_CONST
 
 
 /**
+ * Calculate weather appropriateness score for a combination
+ * Lower score = better match for weather conditions
+ * @param {Object} combo - Clothing combination
+ * @param {Object} weatherConditions - Weather data (rain, wind, etc.)
+ * @returns {Object} { score: number, warnings: string[] }
+ */
+function calculateWeatherScore(combo, weatherConditions) {
+    if (!weatherConditions) {
+        return { score: 0, warnings: [] };
+    }
+
+    let score = 0;
+    const warnings = [];
+    const { rain, precipitation, windSpeed, windGusts } = weatherConditions;
+    const actualRain = rain || precipitation || 0;
+    const actualWind = Math.max(windSpeed, windGusts) || 0;
+
+    // Check rain protection
+    if (actualRain >= WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD) {
+        const hasWaterResistant = combo.core.some(item => item.waterResistant || item.waterproof);
+        const hasWaterproof = combo.core.some(item => item.waterproof);
+
+        if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) {
+            // Heavy rain - strongly prefer waterproof
+            if (!hasWaterproof) {
+                score += 100; // Heavy penalty for no waterproof in heavy rain
+                warnings.push('Heavy rain - waterproof outer layer strongly recommended');
+            }
+        } else {
+            // Light rain - prefer any water protection
+            if (!hasWaterResistant) {
+                score += 30; // Moderate penalty for no water resistance
+                warnings.push('Raining - consider water-resistant outer layer');
+            }
+        }
+    }
+
+    // Check wind protection
+    if (actualWind >= WEATHER_CONSTANTS.MODERATE_WIND_THRESHOLD) {
+        const hasWindproof = combo.core.some(item => item.windproof);
+        if (!hasWindproof) {
+            score += 50; // Penalty for no wind protection
+            warnings.push('Windy - windproof outer layer recommended');
+        }
+    }
+
+    return { score, warnings };
+}
+
+/**
  * Main function: Get clothing recommendations
  */
-export function getRecommendations(temp, ageCategory, gender, warmthAdjustment = 0) {
+export function getRecommendations(temp, ageCategory, gender, warmthAdjustment = 0, weatherConditions = null) {
     // 1. Get adjusted requirements
     let requirements = getAdjustedRequirements(temp, ageCategory, gender);
 
@@ -448,7 +537,7 @@ export function getRecommendations(temp, ageCategory, gender, warmthAdjustment =
     }
 
     // 2. Find all valid combinations
-    const combinations = findCombinations(requirements, ENGINE_CONSTANTS.MAX_COMBINATIONS_DEFAULT, temp, ageCategory);
+    const combinations = findCombinations(requirements, ENGINE_CONSTANTS.MAX_COMBINATIONS_DEFAULT, temp, ageCategory, gender);
 
     // Debug logging (disabled)
     if (false && combinations.length > 0) {
@@ -496,14 +585,21 @@ export function getRecommendations(temp, ageCategory, gender, warmthAdjustment =
         combo.practicalityScore = calculatePracticalityScore(combo, temp);
         combo.requirements = requirements;
 
+        // Calculate weather appropriateness
+        const weatherResult = calculateWeatherScore(combo, weatherConditions);
+        combo.weatherScore = weatherResult.score;
+        combo.weatherWarnings = weatherResult.warnings;
+
         // Calculate "common items bonus" for tie-breaking
         // Prioritize combinations with very common household items
         combo.commonItemsCount = countCommonItems(combo);
     }
 
-    // 5. Sort by practicality score (ascending - lower is better), with tie-breaker for common items
+    // 5. Sort by practicality score + weather score (ascending - lower is better), with tie-breaker for common items
     validCombinations.sort((a, b) => {
-        const scoreDiff = a.practicalityScore - b.practicalityScore;
+        const totalScoreA = a.practicalityScore + a.weatherScore;
+        const totalScoreB = b.practicalityScore + b.weatherScore;
+        const scoreDiff = totalScoreA - totalScoreB;
 
         // If scores are very close (within 5 points), prefer combination with more common items
         if (Math.abs(scoreDiff) <= 5) {
@@ -529,12 +625,12 @@ export function getRecommendations(temp, ageCategory, gender, warmthAdjustment =
  * PHASE 3: Uses SUBSTITUTION_RULES for data-driven substitution logic
  * Returns items that can replace the given item
  */
-export function findSubstitutes(currentRecommendation, itemToReplace, temp = TEMP_CONSTANTS.DEFAULT_TEMP) {
+export function findSubstitutes(currentRecommendation, itemToReplace, temp = TEMP_CONSTANTS.DEFAULT_TEMP, ageCategory = 'adult', gender = 'male') {
     const { requirements } = currentRecommendation;
     const zone = itemToReplace.zone;
 
-    // Get all items (include excluded items for substitution)
-    const allItems = getAllItems(temp, true);
+    // Get all items (include excluded items for substitution - age restrictions don't apply to substitution)
+    const allItems = getAllItems(temp, true, ageCategory, gender);
 
     // Check if item has substitution rules
     const substitutionRule = SUBSTITUTION_RULES[itemToReplace.key];

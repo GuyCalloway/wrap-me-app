@@ -48,7 +48,14 @@ const state = {
     temperature: DEFAULT_TEMPERATURE,
     location: null,
     currentRecommendation: null,
-    warmthAdjustment: DEFAULT_WARMTH_ADJUSTMENT
+    warmthAdjustment: DEFAULT_WARMTH_ADJUSTMENT,
+    weatherConditions: {
+        precipitation: 0,
+        rain: 0,
+        windSpeed: 0,
+        windGusts: 0,
+        weatherCode: 0
+    }
 };
 
 // Initialize app
@@ -521,7 +528,7 @@ async function useCurrentLocation() {
 async function getWeatherFromCoordinates(lat, lon, locationName) {
     try {
         // Use Open-Meteo API (free, no API key required)
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature&timezone=auto`;
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,rain,wind_speed_10m,wind_gusts_10m,weather_code&timezone=auto`;
 
         const weatherResponse = await fetch(weatherUrl);
 
@@ -532,10 +539,22 @@ async function getWeatherFromCoordinates(lat, lon, locationName) {
         const weatherData = await weatherResponse.json();
         const actualTemp = Math.round(weatherData.current.temperature_2m);
         const feelsLike = Math.round(weatherData.current.apparent_temperature);
+        const precipitation = weatherData.current.precipitation || 0;
+        const rain = weatherData.current.rain || 0;
+        const windSpeed = weatherData.current.wind_speed_10m || 0;
+        const windGusts = weatherData.current.wind_gusts_10m || 0;
+        const weatherCode = weatherData.current.weather_code || 0;
 
-        // Update state and UI with feels-like temperature
+        // Update state with temperature, location, and weather conditions
         state.temperature = feelsLike;
         state.location = locationName;
+        state.weatherConditions = {
+            precipitation,
+            rain,
+            windSpeed,
+            windGusts,
+            weatherCode
+        };
 
         const tempSlider = document.getElementById('tempSlider');
         const tempValue = document.getElementById('tempValue');
@@ -562,7 +581,21 @@ async function getWeatherFromCoordinates(lat, lon, locationName) {
         const changeLocationBtn = document.getElementById('changeLocationBtn');
 
         if (weatherResult && weatherText) {
-            weatherText.textContent = `${actualTemp}°C (feels like ${feelsLike}°C)`;
+            // Build weather display text
+            let weatherDisplay = `${actualTemp}°C (feels like ${feelsLike}°C)`;
+
+            // Add rain indicator if raining
+            if (rain > 0.1) {
+                weatherDisplay += ` • Rain: ${rain.toFixed(1)}mm/h`;
+            }
+
+            // Add wind indicator if windy
+            if (windSpeed > 20 || windGusts > 20) {
+                const maxWind = Math.max(windSpeed, windGusts);
+                weatherDisplay += ` • Wind: ${Math.round(maxWind)}km/h`;
+            }
+
+            weatherText.textContent = weatherDisplay;
             weatherResult.classList.remove('hidden');
 
             // Show change location button
@@ -593,7 +626,8 @@ async function getRecommendation() {
             state.temperature,
             state.ageCategory,
             state.gender,
-            state.warmthAdjustment
+            state.warmthAdjustment,
+            state.weatherConditions
         );
 
         // Check if we got any recommendations
@@ -746,6 +780,15 @@ function buildRecommendationsHtml(recommendation) {
     // Add temperature warnings
     html += generateTemperatureWarning(state.temperature);
 
+    // Add weather warnings (rain, wind)
+    if (recommendation.weatherWarnings && recommendation.weatherWarnings.length > 0) {
+        html += '<div class="weather-warning">';
+        recommendation.weatherWarnings.forEach(warning => {
+            html += `<p class="warning-text">⚠️ ${warning}</p>`;
+        });
+        html += '</div>';
+    }
+
     // Process core layers
     if (recommendation.core.length > 0) {
         const coreByCategory = groupCoreItemsByCategory(recommendation.core);
@@ -897,7 +940,8 @@ function refreshRecommendations() {
         state.temperature,
         state.ageCategory,
         state.gender,
-        state.warmthAdjustment
+        state.warmthAdjustment,
+        state.weatherConditions
     );
 
     if (recommendations && recommendations.length > 0) {
@@ -946,7 +990,7 @@ function showSubstituteModal(itemKey) {
     if (!itemToReplace) return;
 
     // Find substitutes
-    const substitutes = findSubstitutes(state.currentRecommendation, itemToReplace, state.temperature);
+    const substitutes = findSubstitutes(state.currentRecommendation, itemToReplace, state.temperature, state.ageCategory, state.gender);
 
     // Update modal title
     document.getElementById('substituteModalTitle').textContent = `Replace ${itemToReplace.name}`;
@@ -1013,7 +1057,7 @@ function handleSubstitution(oldItemKey, newItemKey) {
     }
 
     // Find new item from substitutes list
-    const substitutes = findSubstitutes(state.currentRecommendation, oldItem, state.temperature);
+    const substitutes = findSubstitutes(state.currentRecommendation, oldItem, state.temperature, state.ageCategory, state.gender);
     const newItem = substitutes.find(item => item.key === newItemKey);
     if (!newItem) return;
 

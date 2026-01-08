@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WrapMe - App Icon Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 36px;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .preview-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .preview-card h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+
+        .icon-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-large {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .icon-sizes {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .icon-size {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-size img {
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .icon-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .device-mockup {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .mockup-screen {
+            background: linear-gradient(to bottom, #4a90a4, #2c3e50);
+            border-radius: 8px;
+            padding: 30px 20px;
+            min-height: 300px;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .app-icon-mockup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-icon-mockup img {
+            width: 60px;
+            height: 60px;
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .app-name {
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+
+        .info-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            line-height: 1.8;
+        }
+
+        .info-list li {
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .info-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .platforms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .platform-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧣 WrapMe App Icon Preview</h1>
+
+        <div class="preview-grid">
+            <!-- iOS Icon -->
+            <div class="preview-card">
+                <h2>📱 iOS Icon</h2>
+                <div class="icon-display">
+                    <img src="/images/AppIcon~ios-marketing.png" alt="iOS App Icon" class="icon-large">
+                    <div class="icon-sizes">
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="60" height="60" alt="192px">
+                            <span class="icon-label">60pt @3x</span>
+                        </div>
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="80" height="80" alt="80px">
+                            <span class="icon-label">40pt @2x</span>
+                        </div>
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="120" height="120" alt="120px">
+                            <span class="icon-label">60pt @2x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Android Icon -->
+            <div class="preview-card">
+                <h2>🤖 Android Icon</h2>
+                <div class="icon-display">
+                    <img src="/images/icon-512.png" alt="Android App Icon" class="icon-large">
+                    <div class="icon-sizes">
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="48" height="48" alt="48px">
+                            <span class="icon-label">mdpi (48px)</span>
+                        </div>
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="72" height="72" alt="72px">
+                            <span class="icon-label">hdpi (72px)</span>
+                        </div>
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="96" height="96" alt="96px">
+                            <span class="icon-label">xhdpi (96px)</span>
+                        </div>
+                        <div class="icon-size">
+                            <img src="/images/icon-192.png" width="144" height="144" alt="144px">
+                            <span class="icon-label">xxhdpi (144px)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Device Mockup -->
+        <div class="preview-card">
+            <h2>📱 How it looks on device</h2>
+            <div class="device-mockup">
+                <div class="mockup-screen">
+                    <div class="app-grid">
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="WrapMe">
+                            <span class="app-name">WrapMe</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Photos</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Messages</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Settings</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Calendar</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Maps</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Weather</span>
+                        </div>
+                        <div class="app-icon-mockup">
+                            <img src="/images/icon-512.png" alt="App" style="opacity: 0.3;">
+                            <span class="app-name">Music</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>✅ Icon Setup Complete</h2>
+            <ul class="info-list">
+                <li>iOS 1024×1024 marketing icon ready</li>
+                <li>Android icons generated for all densities (mdpi to xxxhdpi)</li>
+                <li>Round icons created for Android adaptive icons</li>
+                <li>PWA icons ready (192×192 and 512×512)</li>
+                <li>Favicon configured for web browsers</li>
+            </ul>
+
+            <div class="platforms">
+                <div class="platform-badge">
+                    🍎 Ready for App Store
+                </div>
+                <div class="platform-badge">
+                    🤖 Ready for Play Store
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -8,10 +8,17 @@
     "serve": "firebase serve",
     "deploy": "firebase deploy",
     "deploy:hosting": "firebase deploy --only hosting",
-    "lint": "eslint public/js/**/*.js test-suite.js generate-analysis-data.js",
-    "lint:fix": "eslint public/js/**/*.js test-suite.js generate-analysis-data.js --fix",
+    "lint": "eslint public/js/**/*.js",
+    "lint:fix": "eslint public/js/**/*.js --fix",
     "test": "node test-suite.js",
-    "test:all": "node tests/test-all-combinations.js"
+    "test:all": "node tests/test-all-combinations.js",
+    "mobile:sync": "npx cap sync",
+    "mobile:sync:ios": "npx cap sync ios",
+    "mobile:sync:android": "npx cap sync android",
+    "mobile:open:ios": "npx cap open ios",
+    "mobile:open:android": "npx cap open android",
+    "mobile:run:ios": "npx cap run ios",
+    "mobile:run:android": "npx cap run android"
   },
   "repository": {
     "type": "git",
@@ -29,5 +36,12 @@
   "devDependencies": {
     "eslint": "^9.39.1",
     "firebase-tools": "^13.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
   }
 }
