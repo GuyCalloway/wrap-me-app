@@ -40,10 +40,14 @@
                 <img src="/images/wrap-me-app.png" alt="WrapMeApp Logo" class="app-logo">
             </div>
             <h1 class="app-brand">WrapMeApp</h1>
+            <p class="app-tagline">Beat the cold with the right layers</p>
         </div>
     </header>
 
     <div class="screen active" id="ageScreen">
+        <div class="intro-block">
+            <p class="intro-body">Wrap up for the weather — answer a few quick questions and we'll work out what you need to keep you warm today.</p>
+        </div>
         <h1 class="question">How old are you?</h1>
         <div class="options" data-selection="age">
             <button class="option" data-age="infant">0-2</button>
@@ -60,6 +64,7 @@
         <div class="options" data-selection="gender">
             <button class="option" data-gender="male">Male</button>
             <button class="option" data-gender="female">Female</button>
+            <button class="option" data-gender="prefer-not-to-say">Prefer not to say</button>
         </div>
     </div>
 
@@ -69,8 +74,17 @@
             <button class="profile-change-btn" id="changeProfileBtn" title="Change age/gender">Change</button>
         </div>
 
-        <div class="location-section">
-            <label for="addressInput" class="address-label">Enter your address or postcode</label>
+        <button type="button" class="indoor-mode-toggle" id="indoorModeToggle" aria-pressed="false">
+            <span class="indoor-toggle-icon" aria-hidden="true">🏠</span>
+            <span class="indoor-toggle-text">Cold at home with no heating, or a power cut? <strong>Switch to indoor mode</strong></span>
+        </button>
+
+        <div class="indoor-mode-banner hidden" id="indoorModeBanner">
+            <p>Tell us how cold it feels <strong>inside</strong> and we'll suggest layers, plus what else can help if you can't heat your home.</p>
+        </div>
+
+        <div class="location-section" id="locationSection">
+            <label for="addressInput" class="address-label">Enter your address</label>
             <div class="address-input-group">
                 <input
                     type="text"
@@ -79,7 +93,7 @@
                     placeholder="e.g. SW1A 1AA or London, UK"
                     aria-label="Address or postcode"
                 >
-                <button class="get-weather-btn-inline" id="getWeatherBtn">Find</button>
+                <button class="get-weather-btn-inline" id="getWeatherBtn" title="Get weather for this address">Find</button>
                 <button class="location-icon-btn" id="locationBtn" title="Use my current location">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M12 2C12 2 12 2 12 2C8.13401 2 5 5.13401 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13401 15.866 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -95,11 +109,24 @@
 
         <button class="continue-btn" id="continueBtn">Continue</button>
 
-        <div class="location-divider">
-            <span class="divider-text">Or set the temperature manually</span>
+        <div class="location-divider" id="locationDivider">
+            <span class="divider-text" id="dividerText">Or set the temperature manually</span>
         </div>
 
-        <input type="range" id="tempSlider" min="-10" max="20" value="10" step="0.5" aria-label="Temperature">
+        <div class="temp-slider-row">
+            <span class="temp-slider-endpoint" id="tempSliderMinLabel">-10°C</span>
+            <input type="range" id="tempSlider" min="-10" max="20" value="10" step="0.5" list="tempSliderTicks" aria-label="Temperature in degrees Celsius" aria-valuetext="10 degrees Celsius">
+            <span class="temp-slider-endpoint" id="tempSliderMaxLabel">20°C</span>
+        </div>
+        <datalist id="tempSliderTicks">
+            <option value="-10"></option>
+            <option value="-5"></option>
+            <option value="0"></option>
+            <option value="5"></option>
+            <option value="10"></option>
+            <option value="15"></option>
+            <option value="20"></option>
+        </datalist>
         <div class="temp-display">
             <span id="tempValue">10</span><span class="temp-unit">°C</span>
         </div>
@@ -115,14 +142,16 @@
             <div class="text-panel">
                 <div class="weather-info">
                     <div class="current-temp">
-                        <span id="resultTemp">5</span>°C
+                        <span id="resultTemp">5</span>°C<span id="contextLabel" class="context-label"></span>
                         <button class="temp-change-btn" id="changeTempBtn" title="Change temperature">Change</button>
                     </div>
                     <div class="alert-level" id="alertLevel">Yellow Alert</div>
+                    <div class="wind-display hidden" id="windDisplay"></div>
+                    <div class="rain-display hidden" id="rainDisplay"></div>
                 </div>
 
                 <div class="user-profile-display">
-                    <span id="displayGender">Adult Male</span> · <span id="displayAge">18-64</span>
+                    <span id="displayGender">Adult Male</span><span id="profileSeparator"> · </span><span id="displayAge">18-64</span>
                 </div>
 
                 <div class="warmth-indicator" id="warmthIndicator"></div>
@@ -133,7 +162,7 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
                         <path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
-                    <p>General guidance only. Not medical advice. If you have medical conditions affecting temperature regulation, consult your healthcare provider. <button class="disclaimer-link" id="disclaimerLink">Learn more</button></p>
+                    <p>Recommendations based on what you already own. General guidance only — not medical advice. <button class="disclaimer-link" id="disclaimerLink">Learn more</button></p>
                 </div>
 
                 <button class="restart-btn" id="restartBtn">Start Over</button>
@@ -161,14 +190,17 @@
                 <button class="modal-close" id="sourcesModalCloseBtn" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
+                <section class="sources-section">
+                    <h3>What is this?</h3>
+                    <p>WrapMeApp helps you layer clothing. We suggest combinations of clothes based on temperature, age, and gender.</p>
+                </section>
+
                 <div class="medical-disclaimer">
                     <div class="disclaimer-icon">⚕️</div>
                     <div class="disclaimer-content">
                         <h3>Medical Disclaimer</h3>
-                        <p><strong>This tool provides general guidance only and is not medical advice.</strong></p>
-                        <p>If you have any medical conditions affecting your ability to regulate body temperature (including but not limited to diabetes, thyroid disorders, cardiovascular disease, peripheral vascular disease, Raynaud's disease, or are taking medications that affect circulation), please consult your healthcare provider for personalized advice about cold weather protection.</p>
-                        <p>Pregnant women, individuals with reduced mobility, and those recovering from illness should also seek medical guidance.</p>
-                        <p><strong>In case of cold-related emergencies (hypothermia, frostbite), seek immediate medical attention.</strong></p>
+                        <p>General guidance only — not medical advice. If you have medical conditions affecting temperature regulation, consult your healthcare provider.</p>
+                        <p>For cold-related emergencies (hypothermia, frostbite), seek immediate medical attention.</p>
                     </div>
                 </div>
 
@@ -226,7 +258,7 @@
                     <h3>Age & Gender Adjustments</h3>
                     <div class="source-item">
                         <strong>Gender Differences</strong>
-                        <p>Women typically feel cold at temperatures ~3°C warmer than men due to differences in metabolic rate and body composition.</p>
+                        <p>Women typically feel cold at temperatures ~3°C warmer than men due to differences in metabolic rate and body composition. If you'd rather not say, we use this same warmer adjustment as a deliberately cautious default - not an assumption about you - so recommendations err on the side of keeping you warm enough.</p>
                         <cite>Karjalainen, S. (2012). Thermal comfort and gender: a literature review. Indoor Air, 22(2), 96-109.</cite>
                     </div>
                     <div class="source-item">
@@ -249,10 +281,15 @@
                 <div class="sources-footer">
                     <p><strong>Last Updated:</strong> November 2024</p>
                     <p><strong>Important:</strong> All recommendations are approximate guides only. CLO values are simplified and may not reflect exact scientific measurements. Individual comfort varies based on activity level, metabolism, wind exposure, humidity, and personal preference.</p>
+                    <p style="margin-top: 20px;"><a href="/privacy-policy.html" target="_blank" rel="noopener" style="color: #3498db; text-decoration: underline;">Privacy Policy</a></p>
                 </div>
             </div>
         </div>
     </div>
+
+    <footer style="text-align: center; padding: 20px; color: #666; font-size: 14px;">
+        <p><a href="/privacy-policy.html" target="_blank" rel="noopener" style="color: #666; text-decoration: underline;">Privacy Policy</a></p>
+    </footer>
 
     <script type="module" src="/js/app.js?v=1.9.3"></script>
 </body>

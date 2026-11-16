@@ -198,3 +198,62 @@ export function countCommonItems(combination) {
 
     return commonCount;
 }
+
+/**
+ * Normalize practicality score to 0-100 range
+ *
+ * Mathematical basis:
+ * - Measured by sweeping getRecommendations() across every age category,
+ *   gender, temperature (-10 to 27°C) and warmth adjustment (-2 to +2):
+ *   raw practicality scores actually range from 0-136 points, not the
+ *   previously-assumed 50-200 (that range clamped most real scores - including
+ *   every "simplest, closest-to-optimal" combination - to the same flattened 0,
+ *   losing exactly the discrimination needed to rank the best results).
+ * - MIN_EXPECTED: 0 (a single-item combination exactly at optimal CLO)
+ * - MAX_EXPECTED: 140 (small headroom above the measured 136 max)
+ * - Formula: ((score - MIN) / (MAX - MIN)) × 100
+ *
+ * Rationale: Normalizing allows fair combination with weather scores
+ * and prevents arbitrary dominance of one scoring dimension over another.
+ *
+ * @param {number} rawScore - Raw practicality score
+ * @returns {number} Normalized score (0-100, lower is better)
+ */
+export function normalizePracticalityScore(rawScore) {
+    const MIN_EXPECTED = 0;
+    const MAX_EXPECTED = 140;
+
+    // Clamp to expected range
+    const clampedScore = Math.max(MIN_EXPECTED, Math.min(rawScore, MAX_EXPECTED));
+
+    // Normalize to 0-100
+    return ((clampedScore - MIN_EXPECTED) / (MAX_EXPECTED - MIN_EXPECTED)) * 100;
+}
+
+/**
+ * Normalize weather score to 0-100 range
+ *
+ * Mathematical basis:
+ * - Raw weather scores range from 0-150 points
+ *   - No protection: 0 points (perfect)
+ *   - Light rain, no resistance: +30 points
+ *   - Heavy rain, no waterproofing: +100 points
+ *   - Wind, no wind protection: +50 points
+ * - MAX_PENALTY: 150 (worst case: heavy rain + wind, no protection)
+ *
+ * Rationale: Weather appropriateness is critical for safety but should
+ * not completely override practicality. Normalization ensures balanced
+ * consideration of both factors.
+ *
+ * @param {number} rawScore - Raw weather penalty score
+ * @returns {number} Normalized score (0-100, lower is better)
+ */
+export function normalizeWeatherScore(rawScore) {
+    const MAX_PENALTY = 150;
+
+    // Clamp to max
+    const clampedScore = Math.min(rawScore, MAX_PENALTY);
+
+    // Normalize to 0-100
+    return (clampedScore / MAX_PENALTY) * 100;
+}

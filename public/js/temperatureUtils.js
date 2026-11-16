@@ -18,7 +18,8 @@ export function getTemperatureBand(temp) {
         { temp: TEMP_CONSTANTS.COLD, key: 5 },
         { temp: 2, key: 2 },
         { temp: TEMP_CONSTANTS.FREEZING, key: 0 },
-        { temp: TEMP_CONSTANTS.FLOOR, key: '-5' }
+        { temp: -5, key: '-5' },
+        { temp: TEMP_CONSTANTS.FLOOR, key: '-10' }
     ];
 
     if (temp >= TEMP_CONSTANTS.CEILING) {
@@ -26,7 +27,7 @@ export function getTemperatureBand(temp) {
     }
 
     if (temp <= TEMP_CONSTANTS.FLOOR) {
-        return TEMP_REQUIREMENTS['-5'];
+        return TEMP_REQUIREMENTS['-10'];
     }
 
     // Find exact match
@@ -79,17 +80,44 @@ function interpolateRequirements(lowerReq, upperReq, lowerTemp, upperTemp, actua
 }
 
 /**
+ * Calculate adjustment factor based on temperature
+ * Uses gradual fade instead of hard cutoff for realistic thermoregulation
+ *
+ * Mathematical basis:
+ * - Below 10°C: Full adjustment (factor = 1.0)
+ * - Above 25°C: No adjustment (factor = 0.0)
+ * - Between 10-25°C: Linear fade
+ *
+ * Rationale: Thermoregulation doesn't have hard cutoffs. Age and gender differences
+ * in thermal comfort persist into moderate temperatures but gradually diminish.
+ * Gradual fade provides more realistic and smoother recommendations.
+ */
+function getAdjustmentFactor(temp) {
+    const FULL_ADJUSTMENT_TEMP = 10;  // Full adjustment below this
+    const NO_ADJUSTMENT_TEMP = TEMP_CONSTANTS.ADJUSTMENT_CUTOFF;  // No adjustment above this
+
+    if (temp <= FULL_ADJUSTMENT_TEMP) return 1.0;
+    if (temp >= NO_ADJUSTMENT_TEMP) return 0.0;
+
+    // Linear fade between FULL_ADJUSTMENT_TEMP and NO_ADJUSTMENT_TEMP
+    return 1.0 - ((temp - FULL_ADJUSTMENT_TEMP) / (NO_ADJUSTMENT_TEMP - FULL_ADJUSTMENT_TEMP));
+}
+
+/**
  * Apply age and gender adjustments to requirements
- * Only applies in cold/moderate weather (≤20°C)
+ * Uses gradual temperature-dependent factor for smooth transitions
  */
 export function getAdjustedRequirements(temp, ageCategory, gender) {
     const baseReqs = getTemperatureBand(temp);
     const adjusted = JSON.parse(JSON.stringify(baseReqs));
 
-    // Only apply adjustments in cold/moderate weather
-    if (temp <= TEMP_CONSTANTS.ADJUSTMENT_CUTOFF) {
-        applyAgeAdjustment(adjusted, ageCategory);
-        applyGenderAdjustment(adjusted, gender);
+    // Calculate adjustment factor based on temperature (gradual fade)
+    const factor = getAdjustmentFactor(temp);
+
+    // Apply scaled adjustments
+    if (factor > 0) {
+        applyAgeAdjustment(adjusted, ageCategory, factor);
+        applyGenderAdjustment(adjusted, gender, factor);
     }
 
     if (ageCategory === 'elderly' && adjusted.maxExposure) {
@@ -99,16 +127,18 @@ export function getAdjustedRequirements(temp, ageCategory, gender) {
     return adjusted;
 }
 
-function applyAgeAdjustment(requirements, ageCategory) {
+function applyAgeAdjustment(requirements, ageCategory, factor = 1.0) {
     const adjustment = ADJUSTMENTS.age[ageCategory] || { core: 0 };
-    requirements.core.min += adjustment.core;
-    requirements.core.max += adjustment.core;
-    requirements.core.optimal += adjustment.core;
+    // Scale adjustment by temperature factor
+    requirements.core.min += adjustment.core * factor;
+    requirements.core.max += adjustment.core * factor;
+    requirements.core.optimal += adjustment.core * factor;
 }
 
-function applyGenderAdjustment(requirements, gender) {
+function applyGenderAdjustment(requirements, gender, factor = 1.0) {
     const adjustment = ADJUSTMENTS.gender[gender] || { core: 0 };
-    requirements.core.min += adjustment.core;
-    requirements.core.max += adjustment.core;
-    requirements.core.optimal += adjustment.core;
+    // Scale adjustment by temperature factor
+    requirements.core.min += adjustment.core * factor;
+    requirements.core.max += adjustment.core * factor;
+    requirements.core.optimal += adjustment.core * factor;
 }

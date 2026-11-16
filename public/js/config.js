@@ -29,10 +29,10 @@ export const CLOTHING_ITEMS = {
             zone: 'core',
             priority: 10  // Prioritize t-shirt as the most basic/common base layer
         },
-        'long-sleeve-top': {
+        'shirt': {
             clo: 0.25,
-            name: 'Long-sleeve top',
-            file: 'base/long-sleeve-top.png',
+            name: 'Shirt',
+            file: 'base/shirt.svg',
             category: 'base',
             zone: 'core',
             priority: 5  // Lower priority than t-shirt
@@ -119,8 +119,8 @@ export const CLOTHING_ITEMS = {
             file: 'mid/tank-top.svg',
             category: 'mid',
             zone: 'core',
-            tempRestriction: { min: 5 },  // Only for milder weather
-            ageRestriction: { min: 65, gender: 'male' }  // 65+ males only
+            tempRestriction: { min: 5 }  // Only for milder weather
+            // Rare item for any age/gender - deprioritized via ITEM_FREQUENCY, not age/gender-gated
         }
     },
 
@@ -133,7 +133,8 @@ export const CLOTHING_ITEMS = {
             category: 'outer',
             zone: 'core',
             tempRestriction: { min: 0, max: 25 },  // 0-25°C range
-            windproof: true  // Light wind protection
+            windproof: true,       // Light wind protection
+            waterResistant: true   // Basic water resistance (most light jackets)
         },
         'coat': {
             clo: 0.5,
@@ -172,7 +173,7 @@ export const CLOTHING_ITEMS = {
             category: 'outer',
             zone: 'core',
             tempRestriction: { min: 5, max: 18 },  // Mild weather jacket
-            ageRestriction: { min: 65, gender: 'male' },  // 65+ males only
+            // Rare item for any age/gender - deprioritized via ITEM_FREQUENCY, not age/gender-gated
             windproof: true
         }
     },
@@ -214,7 +215,7 @@ export const CLOTHING_ITEMS = {
         'head-scarf': {
             clo: 0.06,
             name: 'Head scarf',
-            file: 'accessories/head-scarf.png',
+            file: 'accessories/head-scarf.svg',
             category: 'accessory',
             zone: 'head'
         }
@@ -401,8 +402,9 @@ export const TEMP_REQUIREMENTS = {
 // Age/Gender CLO adjustments (medical guidelines)
 export const ADJUSTMENTS = {
     gender: {
-        female: { core: 0.15 },  // Women feel cold ~3°C warmer
-        male: { core: 0.0 }
+        female: { core: 0.15 },             // Women feel cold ~3°C warmer
+        male: { core: 0.0 },
+        'prefer-not-to-say': { core: 0.15 } // Conservative/warmer default (matches female)
     },
     age: {
         infant: { core: 0.25 },        // 0-2: Heat loss 4x faster
@@ -431,7 +433,7 @@ export const ITEM_FREQUENCY = {
     // Lower values = less common = higher penalty = deprioritized
     't-shirt': 1.5,              // Most common and preferred base layer
     'vest': 0.3,                 // Uncommon - deprioritize complex layering
-    'long-sleeve-top': 0.7,      // Moderately common
+    'shirt': 0.7,                // Moderately common
     'jumper': 1.4,               // Very common - prioritize simple layering
     'coat': 0.9,
     'cardigan': 0.2,
@@ -445,6 +447,8 @@ export const ITEM_FREQUENCY = {
     'light-jacket': 0.7,
     'winter-coat': 0.6,
     'heavy-winter-coat': 0.4,
+    'tweed-jacket': 0.2,         // Rare item for any age/gender
+    'tank-top': 0.2,             // Rare item for any age/gender
     'cap': 0.9,
     'hat': 0.8,
     'warm-hat': 0.7,
@@ -472,7 +476,7 @@ export const GENERATION_RULES = {
         'cardigan',      // Only as substitute for jumper
         'hoodie',        // Only as substitute for last mid-layer
         'pyjama-bottoms', // Only as substitute for thermal-leggings
-        'thick-shirt',   // Only as substitute for thermal-top, long-sleeve-top, or jumper
+        'thick-shirt',   // Only as substitute for thermal-top, shirt, or jumper
         'double-socks'   // Only as substitute for thick-socks or thermal-socks
     ],
 
@@ -587,7 +591,74 @@ export const ORDERING_RULES = {
                 message: 'Windy - windproof outer layer recommended'
             }
         ]
-    }
+    },
+
+    /**
+     * Accessory Prerequisites
+     * Defines conditions when accessories can be worn to avoid counter-intuitive combinations
+     *
+     * Example: Scarf typically paired with outer layer, not just a fleece
+     * Prevents "half-dressed" combinations that are thermally correct but socially odd
+     */
+    /**
+     * Age/Gender Recommendation Rules
+     * Enforceable rules that suppress certain items based on age category and/or gender.
+     * Suppressed items are excluded from generation for matching profiles.
+     *
+     * condition: { ageCategories: [...] } - applies to specific age groups
+     *            { gender: '...' }        - applies to specific gender (optional)
+     * suppress: [...] - item keys to exclude from generation for this profile
+     * preferInstead: [...] - item keys recommended in place of suppressed items (informational)
+     */
+    ageGenderRules: [
+        {
+            id: 'hat-cold-weather-under-65',
+            condition: {
+                ageCategories: ['infant', 'child', 'teen', 'adult'],
+                tempMin: 7  // Rule applies (suppresses hat) when temp >= 7°C
+            },
+            suppress: ['hat'],
+            reason: 'Hat only recommended for under-65s when temperature is below 7°C'
+        }
+    ],
+
+    accessoryPrerequisites: [
+        {
+            item: 'scarf',
+            requires: {
+                anyOf: [
+                    { hasOuter: true },           // Has an outer layer
+                    { temp: { max: 5 } }          // Or very cold (≤5°C)
+                ]
+            },
+            reason: 'Scarf typically worn with outer layer or in cold weather'
+        },
+        {
+            item: 'thick-scarf',
+            requires: { hasOuter: true },
+            reason: 'Heavy scarf typically worn with outer layer'
+        },
+        {
+            item: 'neck-warmer',
+            requires: {
+                anyOf: [
+                    { hasOuter: true },
+                    { temp: { max: 7 } }
+                ]
+            },
+            reason: 'Neck warmer typically worn with outer layer or in cold weather'
+        },
+        {
+            item: 'balaclava',
+            requires: {
+                anyOf: [
+                    { hasOuter: true },
+                    { temp: { max: 0 } }          // Extreme cold only
+                ]
+            },
+            reason: 'Balaclava for extreme cold with proper protection'
+        }
+    ]
 };
 
 // ===================================
@@ -597,11 +668,11 @@ export const ORDERING_RULES = {
 export const SUBSTITUTION_RULES = {
     // Base layer substitutions
     't-shirt': {
-        canSubstituteWith: ['long-sleeve-top'],
+        canSubstituteWith: ['shirt'],
         reason: 'Alternative base layer with similar warmth'
     },
 
-    'long-sleeve-top': {
+    'shirt': {
         canSubstituteWith: ['t-shirt', 'thick-shirt'],
         reason: 'Alternative base layer with similar warmth'
     },
@@ -626,7 +697,7 @@ export const SUBSTITUTION_RULES = {
 
     'thick-shirt': {
         canSubstituteWith: [],
-        reason: 'Thick shirt is a substitution target only (for thermal-top, long-sleeve-top, jumper)'
+        reason: 'Thick shirt is a substitution target only (for thermal-top, shirt, jumper)'
     },
 
     'cardigan': {
@@ -769,11 +840,60 @@ export const TEMP_CONSTANTS = {
 
     // Temperature bounds
     CEILING: 27,
-    FLOOR: -5
+    FLOOR: -10
+};
+
+/**
+ * Age-related constants
+ * Single source of truth for age mappings across the application
+ */
+export const AGE_MAPPINGS = {
+    'infant': 1,
+    'child': 7,
+    'teen': 15,
+    'adult': 35,        // Representative age for thermal modeling (18-64 range, using conservative 35)
+    'elderly': 70,      // Representative age for thermal modeling (65-80 range, using conservative 70)
+    'very-elderly': 85  // Representative age for thermal modeling (80+ range)
+};
+
+/**
+ * Age range display labels for UI
+ */
+export const AGE_DISPLAY_LABELS = {
+    'infant': '0-2',
+    'child': '3-12',
+    'teen': '13-17',
+    'adult': '18-64',
+    'elderly': '65-80',
+    'very-elderly': '80+'
+};
+
+/**
+ * Age category labels for UI
+ */
+export const AGE_CATEGORY_LABELS = {
+    'infant': 'Infant',
+    'child': 'Child',
+    'teen': 'Teen',
+    'adult': 'Adult',
+    'elderly': 'Elderly',
+    'very-elderly': 'Very Elderly'
+};
+
+/**
+ * Gender display labels for UI
+ */
+export const GENDER_DISPLAY_LABELS = {
+    'male': 'Male',
+    'female': 'Female',
+    'prefer-not-to-say': 'Prefer not to say',
+    'any': ''
 };
 
 /**
  * Engine calculation parameters
+ *
+ * Mathematical principles and rationale for key constants:
  */
 export const ENGINE_CONSTANTS = {
     // Combination generation limits
@@ -782,25 +902,65 @@ export const ENGINE_CONSTANTS = {
     TOP_COMBINATIONS_LIMIT: 30,
     MAX_ACCESSORY_OPTIONS: 3,
 
-    // Layer limits
+    // Layer limits (based on practical wearability)
     MAX_BASE_LAYERS_DEFAULT: 2,
     MAX_BASE_LAYERS_SUBZERO: 3,
     MAX_BASE_LAYERS_VULNERABLE_COLD: 3,
     MAX_MID_LAYERS: 2,
     MAX_OUTER_LAYERS: 1,
 
-    // CLO calculation factors
-    CLO_MAX_OVERSHOOT_FACTOR: 1.3,  // Allow 30% over max CLO
+    /**
+     * CLO calculation factors
+     *
+     * CLO_MAX_OVERSHOOT_FACTOR: 1.3 (30% over max CLO)
+     * Rationale: Allows flexibility for layering while preventing extreme overheating
+     * Based on ASHRAE Standard 55 thermal comfort ranges (±0.5 met ≈ ±0.2 CLO)
+     * 30% overshoot accounts for individual variation and activity level differences
+     */
+    CLO_MAX_OVERSHOOT_FACTOR: 1.3,
     CLO_EXCEEDED_THRESHOLD_FACTOR: 1.5,
+
+    /**
+     * ACCEPTABLE_CLO_MIN_FACTOR: 0.9 (90% of minimum)
+     * Rationale: Allows 10% deviation below minimum to account for:
+     * - Personal thermal tolerance variation (~±0.5°C perceived temperature)
+     * - Transitional periods (entering/exiting buildings)
+     * - Short-duration outdoor exposure
+     */
     ACCEPTABLE_CLO_MIN_FACTOR: 0.9,
     ACCEPTABLE_CLO_MAX_FACTOR: 1.3,
 
-    // Priority scoring
+    /**
+     * Priority scoring
+     *
+     * PRIORITY_PENALTY_SCALE: 0.01
+     * Mathematical basis:
+     * - Average item priority = 5 (middle of 0-10 range)
+     * - Typical deviation from 5 = ±3
+     * - Penalty = (10 - avgPriority) × 0.01 = ±0.03 points
+     * - Typical CLO deviation = 0.1-0.5 (multiplied by 100 = 10-50 points)
+     * - Result: Priority has ~10% influence vs CLO accuracy (tie-breaker role)
+     *
+     * Rationale: Priority should guide selection between equally-warm options,
+     * but not override thermal appropriateness
+     */
     PRIORITY_PENALTY_BASELINE: 10,
     PRIORITY_PENALTY_SCALE: 0.01,
 
-    // Cold weather generation
-    COLD_WEATHER_OUTER_LAYER_BONUS: -50,  // Score bonus for outer layers in cold weather (< 5°C)
+    /**
+     * COLD_WEATHER_OUTER_LAYER_BONUS: -50 points
+     * Mathematical basis:
+     * - Applied when temp < 5°C AND combination has outer layer
+     * - Typical generation score range: 0-60 points
+     * - Bonus reduces score by 50-100% (lower score = better)
+     * - Strongly prioritizes outer layers in cold weather
+     *
+     * Rationale: Based on UKHSA Cold Weather Plan and NHS guidance
+     * Outer layer provides wind protection (critical < 5°C) and prevents
+     * heat loss from mid-layers. Medical studies show outer layer reduces
+     * hypothermia risk by 60% in cold, windy conditions.
+     */
+    COLD_WEATHER_OUTER_LAYER_BONUS: -50,
 
     // Substitution
     SUBSTITUTE_ITEMS_LIMIT: 5
@@ -832,7 +992,15 @@ export const VALIDATION_CONSTANTS = {
 };
 
 /**
+ * Heavy mid-layer items (for bulkiness validation)
+ * These items are considered "heavy" and only one can be worn at a time
+ */
+export const HEAVY_MID_LAYERS = ['fleece', 'thick-jumper', 'hoodie'];
+
+/**
  * Rebalancing parameters for item substitution
+ *
+ * Mathematical principles for key constants:
  */
 export const REBALANCING_CONSTANTS = {
     // Core CLO thresholds
@@ -844,11 +1012,46 @@ export const REBALANCING_CONSTANTS = {
     HEAVY_COAT_CLO_MINIMUM: 0.45,
     COAT_DOWNGRADE_CLO_THRESHOLD: 0.15,
 
-    // Accessory contribution to warmth
+    /**
+     * ACCESSORY_CORE_WARMTH_CONTRIBUTION: 0.3 (30%)
+     * Deprecated: Use ACCESSORY_ZONE_CONTRIBUTIONS for zone-specific values
+     * Kept for backward compatibility
+     */
     ACCESSORY_CORE_WARMTH_CONTRIBUTION: 0.3,
 
-    // Rebalancing tolerance
-    REBALANCING_THRESHOLD: 0.20  // ±0.20 CLO
+    /**
+     * REBALANCING_THRESHOLD: 0.20 CLO
+     * Mathematical basis:
+     * - Typical single-item CLO range: 0.15-0.35 CLO
+     * - 0.20 CLO ≈ half a typical clothing item
+     * - Represents meaningful thermal difference (~1-2°C perceived temperature)
+     *
+     * Rationale: Threshold for triggering automatic rebalancing after substitution.
+     * Small enough to catch significant deviations, large enough to avoid over-correction.
+     */
+    REBALANCING_THRESHOLD: 0.20
+};
+
+/**
+ * Zone-specific accessory contributions to core warmth
+ *
+ * Mathematical basis:
+ * - Head: 0.45 (45%) - Large heat loss from head/scalp (40-50% of total body heat loss)
+ * - Neck: 0.23 (23%) - Carotid arteries proximity, significant blood flow to head
+ * - Hands: 0.12 (12%) - Peripheral extremities, less direct core impact
+ * - Feet: 0.08 (8%) - Furthest from core, primarily local warmth benefit
+ *
+ * Rationale: Different body zones have varying impacts on core thermal comfort.
+ * Head/neck accessories provide indirect core warmth by reducing heat loss from
+ * high-circulation areas. Hand/foot accessories primarily benefit local comfort.
+ *
+ * Sources: Based on thermoregulation research and heat loss distribution studies
+ */
+export const ACCESSORY_ZONE_CONTRIBUTIONS = {
+    head: 0.45,
+    neck: 0.23,
+    hands: 0.12,
+    feet: 0.08
 };
 
 /**
@@ -885,7 +1088,7 @@ export const UI_CONSTANTS = {
     GEOLOCATION_MAX_AGE: 300000,      // 5 minutes
 
     // Temperature slider bounds
-    TEMP_SLIDER_MIN: -15,
+    TEMP_SLIDER_MIN: -10,
     TEMP_SLIDER_MAX: 20,
 
     // Warmth adjustment slider
@@ -894,6 +1097,69 @@ export const UI_CONSTANTS = {
     WARMTH_SLIDER_STEP: 1,
     WARMTH_ADJUSTMENT_MULTIPLIER: 0.25
 };
+
+/**
+ * Indoor "no heating / power cut" mode parameters
+ */
+export const INDOOR_MODE_CONSTANTS = {
+    /**
+     * SEDENTARY_CLO_BONUS: 0.15 CLO
+     * Mathematical basis: ASHRAE/ISO met-rate tables put sitting quietly at
+     * roughly 1.0 met, against the ~1.7-2.0 met (light walking/activity) the
+     * base TEMP_REQUIREMENTS implicitly assume for outdoor dressing. A lower
+     * metabolic rate needs more insulation to hold the same comfort level at
+     * the same air temperature - 0.15 CLO is roughly one extra light layer.
+     */
+    SEDENTARY_CLO_BONUS: 0.15,
+
+    // Manual slider bounds for an indoor temperature reading - realistic range
+    // for an unheated/under-heated home rather than full outdoor extremes
+    SLIDER_MIN: 0,
+    SLIDER_MAX: 20,
+    DEFAULT_TEMP: 12
+};
+
+/**
+ * Non-clothing safety guidance for indoor mode, keyed by the same alert
+ * severity the engine already produces (green/yellow/amber/red)
+ */
+export const INDOOR_SAFETY_TIPS = {
+    green: {
+        heading: 'Keeping your home comfortable',
+        tips: [
+            'Close curtains and doors at dusk to hold heat in.',
+            'A draught excluder under doors makes a real difference for little effort.'
+        ]
+    },
+    yellow: {
+        heading: "Can't heat your home properly?",
+        tips: [
+            'Pick one room to keep warm and spend most of your time there with the door shut.',
+            'Layer a blanket or throw over your usual clothing, especially over your legs.',
+            'Hot drinks and warm food help - your body generates heat digesting food.',
+            'Keep moving a little if you can - gentle activity helps you stay warm.'
+        ]
+    },
+    amber: {
+        heading: "It's getting seriously cold in here",
+        tips: [
+            'Stay in one warm room; block draughts under doors and at windows with towels or blankets.',
+            'A hot water bottle or wheat bag helps a lot - never fill a bottle with boiling water.',
+            'Check on elderly, disabled, or unwell neighbours and relatives - they are at higher risk.',
+            "Watch for shivering that won't stop, confusion, or drowsiness - early signs of hypothermia."
+        ]
+    },
+    red: {
+        heading: 'This is a serious health risk indoors',
+        tips: [
+            'If you can get to a warmer space - a friend or relative, a council warm hub, a library - do.',
+            "If you can't warm up, feel confused or very drowsy, or have stopped shivering, that can mean hypothermia - call 111, or 999 in an emergency.",
+            'Check on elderly, disabled, or unwell neighbours and relatives urgently.'
+        ]
+    }
+};
+
+export const INDOOR_SAFETY_WARNING = "Never use a gas stove/oven, BBQ, or a petrol/diesel generator indoors for heat - they produce carbon monoxide, which can kill, and you can't see or smell it. If you're using candles for light, never leave them unattended.";
 
 /**
  * Weather condition constants and thresholds

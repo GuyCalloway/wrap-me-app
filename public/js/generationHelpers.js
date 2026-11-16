@@ -5,6 +5,11 @@
 
 import { ENGINE_CONSTANTS, TEMP_CONSTANTS } from './config.js';
 
+// Populations with reduced/less-developed thermoregulation (matches isVulnerable
+// list used by isValidCombination in engine.js - kept in sync so generation
+// actually produces the combinations validation is willing to accept)
+const VULNERABLE_AGE_CATEGORIES = ['infant', 'child', 'elderly', 'very-elderly'];
+
 /**
  * Calculate maximum base layers allowed based on temperature
  * @param {number} temp - Temperature in Celsius
@@ -12,16 +17,15 @@ import { ENGINE_CONSTANTS, TEMP_CONSTANTS } from './config.js';
  * @returns {number} Maximum allowed base layers
  */
 export function getMaxBaseLayers(temp, ageCategory) {
-    const isVeryElderly = ageCategory === 'very-elderly';
-
     // All ages: 3 base layers allowed below -3°C
     if (temp < -3) {
         return ENGINE_CONSTANTS.MAX_BASE_LAYERS_SUBZERO;
     }
 
-    // Very elderly: 3 base layers allowed below 3°C
-    if (isVeryElderly && temp < 3) {
-        return ENGINE_CONSTANTS.MAX_BASE_LAYERS_SUBZERO;
+    // Vulnerable populations: 3 base layers allowed at/below the UKHSA cold
+    // threshold (5°C), matching the cap isValidCombination enforces at validation time
+    if (VULNERABLE_AGE_CATEGORIES.includes(ageCategory) && temp <= TEMP_CONSTANTS.COLD) {
+        return ENGINE_CONSTANTS.MAX_BASE_LAYERS_VULNERABLE_COLD;
     }
 
     // Otherwise, max 2 base layers

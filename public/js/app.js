@@ -16,8 +16,19 @@
  * v1.7.0: Address input, geocoding, weather API integration
  */
 
-import { getRecommendations, findSubstitutes, replaceItem } from './engine.js?v=1.8.4';
-import { UI_CONSTANTS, TEMP_CONSTANTS } from './config.js';
+import { getRecommendations, findSubstitutes, replaceItem } from './engine.js?v=1.9.3';
+import {
+    UI_CONSTANTS,
+    TEMP_CONSTANTS,
+    WEATHER_CONSTANTS,
+    AGE_MAPPINGS,
+    AGE_DISPLAY_LABELS,
+    AGE_CATEGORY_LABELS,
+    GENDER_DISPLAY_LABELS,
+    INDOOR_MODE_CONSTANTS,
+    INDOOR_SAFETY_TIPS,
+    INDOOR_SAFETY_WARNING
+} from './config.js';
 
 // =======================
 // CONSTANTS (from config)
@@ -46,6 +57,7 @@ const state = {
     ageCategory: null,
     gender: null,
     temperature: DEFAULT_TEMPERATURE,
+    context: 'outdoor', // 'outdoor' | 'indoor' - indoor mode is for no heating / a power cut
     location: null,
     currentRecommendation: null,
     warmthAdjustment: DEFAULT_WARMTH_ADJUSTMENT,
@@ -69,9 +81,12 @@ function initializeApp() {
     const tempValue = document.getElementById('tempValue');
 
     if (tempSlider) {
+        tempSlider.min = TEMP_SLIDER_MIN;
+        tempSlider.max = TEMP_SLIDER_MAX;
         tempSlider.addEventListener('input', (e) => {
             state.temperature = parseFloat(e.target.value);
             tempValue.textContent = state.temperature;
+            tempSlider.setAttribute('aria-valuetext', `${state.temperature} degrees Celsius`);
         });
     }
 
@@ -120,6 +135,11 @@ function attachEventListeners() {
 
     // Change temperature button
     document.getElementById('changeTempBtn')?.addEventListener('click', changeTemperature);
+
+    // Indoor mode toggle (no heating / power cut)
+    document.getElementById('indoorModeToggle')?.addEventListener('click', () => {
+        setIndoorMode(state.context !== 'indoor');
+    });
 
     // Change location button
     document.getElementById('changeLocationBtn')?.addEventListener('click', changeLocation);
@@ -214,23 +234,9 @@ function updateTempScreenProfile() {
         return;
     }
 
-    const ageRanges = {
-        'infant': '0-2',
-        'child': '3-12',
-        'teen': '13-17',
-        'adult': '18-64',
-        'elderly': '65-80',
-        'very-elderly': '80+'
-    };
-
-    const genderDisplay = {
-        'male': 'Male',
-        'female': 'Female',
-        'any': ''
-    };
-
-    const ageRange = ageRanges[state.ageCategory] || '18-64';
-    const gender = genderDisplay[state.gender] || '';
+    // Use centralized constants from config.js
+    const ageRange = AGE_DISPLAY_LABELS[state.ageCategory] || '18-64';
+    const gender = state.gender === 'prefer-not-to-say' ? '' : (GENDER_DISPLAY_LABELS[state.gender] || '');
 
     const displayText = gender ? `${gender}, ${ageRange}` : ageRange;
     profileText.textContent = displayText;
@@ -246,6 +252,59 @@ function changeProfile() {
 
 function changeTemperature() {
     showScreen('tempScreen');
+}
+
+/**
+ * Switches between outdoor-weather mode and indoor "no heating / power cut" mode.
+ * Indoor mode hides the address/weather lookup (irrelevant for an indoor reading),
+ * re-ranges the manual slider to realistic indoor temperatures, and tells the
+ * engine to apply the sedentary CLO buffer and skip rain/wind scoring.
+ */
+function setIndoorMode(isIndoor) {
+    state.context = isIndoor ? 'indoor' : 'outdoor';
+
+    const toggleBtn = document.getElementById('indoorModeToggle');
+    const banner = document.getElementById('indoorModeBanner');
+    const locationSection = document.getElementById('locationSection');
+    const dividerText = document.getElementById('dividerText');
+    const tempSlider = document.getElementById('tempSlider');
+    const tempValue = document.getElementById('tempValue');
+
+    if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(isIndoor));
+        toggleBtn.querySelector('.indoor-toggle-text').innerHTML = isIndoor
+            ? 'Back to normal outdoor weather? <strong>Switch back</strong>'
+            : 'Cold at home with no heating, or a power cut? <strong>Switch to indoor mode</strong>';
+    }
+
+    banner?.classList.toggle('hidden', !isIndoor);
+    locationSection?.classList.toggle('hidden', isIndoor);
+    // NOTE: the divider stays visible (text swapped below) even in indoor
+    // mode - its margin is the only vertical gap between the Continue button
+    // and the slider below it. Hiding it collapses that gap, and the two
+    // visually merge since both use the same accent colour.
+
+    if (dividerText) {
+        dividerText.textContent = isIndoor ? 'How cold does it feel inside?' : 'Or set the temperature manually';
+    }
+
+    if (tempSlider) {
+        const min = isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MIN : TEMP_SLIDER_MIN;
+        const max = isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MAX : TEMP_SLIDER_MAX;
+        const defaultTemp = isIndoor ? INDOOR_MODE_CONSTANTS.DEFAULT_TEMP : DEFAULT_TEMPERATURE;
+
+        tempSlider.min = min;
+        tempSlider.max = max;
+        tempSlider.value = defaultTemp;
+        tempSlider.setAttribute('aria-valuetext', `${defaultTemp} degrees Celsius`);
+        state.temperature = defaultTemp;
+        if (tempValue) tempValue.textContent = defaultTemp;
+    }
+
+    const minLabel = document.getElementById('tempSliderMinLabel');
+    const maxLabel = document.getElementById('tempSliderMaxLabel');
+    if (minLabel) minLabel.textContent = `${isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MIN : TEMP_SLIDER_MIN}°C`;
+    if (maxLabel) maxLabel.textContent = `${isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MAX : TEMP_SLIDER_MAX}°C`;
 }
 
 function changeLocation() {
@@ -274,15 +333,9 @@ function changeLocation() {
 // =======================
 
 function setAge(category, event) {
-    const ages = {
-        'infant': 1,
-        'child': 7,
-        'teen': 15,
-        'adult': 35,
-        'elderly': 70
-    };
+    // Use centralized constants from config.js
     state.ageCategory = category;
-    state.age = ages[category];
+    state.age = AGE_MAPPINGS[category];
 
     // Reset warmth adjustment when changing age
     state.warmthAdjustment = 0;
@@ -340,14 +393,9 @@ function restart() {
     state.age = null;
     state.ageCategory = null;
     state.gender = null;
-    state.temperature = DEFAULT_TEMPERATURE;
     state.currentRecommendation = null;
 
-    const tempSlider = document.getElementById('tempSlider');
-    const tempValue = document.getElementById('tempValue');
-
-    if (tempSlider) tempSlider.value = DEFAULT_TEMPERATURE;
-    if (tempValue) tempValue.textContent = DEFAULT_TEMPERATURE;
+    setIndoorMode(false); // also resets state.temperature and slider bounds/value
 
     showScreen('ageScreen');
 }
@@ -418,7 +466,7 @@ async function getWeatherFromAddress() {
  */
 async function useCurrentLocation() {
     if (!navigator.geolocation) {
-        alert('Geolocation is not supported by your browser. Please enter your address manually.');
+        alert('Location is not available on this device. Please enter your address manually.');
         return;
     }
 
@@ -495,10 +543,13 @@ async function useCurrentLocation() {
             btn.style.opacity = '1';
             addressInput.placeholder = originalPlaceholder;
 
+            const isNative = !!(window.Capacitor && window.Capacitor.isNative);
             let message = 'Unable to get your location. ';
             switch (error.code) {
             case error.PERMISSION_DENIED:
-                message += 'Please allow location access in your browser settings.';
+                message += isNative
+                    ? 'Please allow location access in your device settings.'
+                    : 'Please allow location access in your browser settings.';
                 break;
             case error.POSITION_UNAVAILABLE:
                 message += 'Location information unavailable.';
@@ -627,12 +678,14 @@ async function getRecommendation() {
             state.ageCategory,
             state.gender,
             state.warmthAdjustment,
-            state.weatherConditions
+            state.weatherConditions,
+            state.context === 'indoor'
         );
 
         // Check if we got any recommendations
         if (!recommendations || recommendations.length === 0) {
             console.error('No valid recommendations found');
+            console.error('Temperature:', state.temperature, 'Age:', state.ageCategory, 'Gender:', state.gender);
             alert('Unable to generate recommendations for these conditions. Please try a different temperature.');
             showScreen('tempScreen');
             return;
@@ -724,8 +777,10 @@ function generateLayerSection(title, items, showTip = false) {
 
     if (showTip) {
         html += '<div class="layer-heading-wrapper">';
+        html += '<div class="layer-top-bar">';
+        html += '<span class="alternatives-tip"><span aria-hidden="true">💡</span> select an item of clothing for alternatives</span>';
+        html += '</div>';
         html += `<h3 class="layer-heading">${title}</h3>`;
-        html += '<span class="alternatives-tip">💡 click item of clothing for alternatives</span>';
         html += '</div>';
     } else {
         html += `<h3 class="layer-heading">${title}</h3>`;
@@ -745,13 +800,25 @@ function generateLayerSection(title, items, showTip = false) {
  * @param {number} currentValue - Current warmth adjustment value
  * @returns {string} HTML string for calibration slider
  */
+/**
+ * Plain-language description of a warmth calibration value, used for both
+ * the visible live readout and the slider's aria-valuetext
+ */
+function warmthValueText(value) {
+    if (value === 0) return 'No change';
+    const layers = Math.abs(value);
+    const plural = layers === 1 ? 'layer' : 'layers';
+    return value > 0 ? `+${layers} ${plural}` : `-${layers} ${plural}`;
+}
+
 function generateCalibrationSlider(currentValue) {
     return `
         <div class="warmth-calibration">
             <label class="calibration-label">Not quite right for me?</label>
-            <input type="range" id="warmthSlider" class="warmth-slider" min="${WARMTH_SLIDER_MIN}" max="${WARMTH_SLIDER_MAX}" value="${currentValue}" step="${WARMTH_SLIDER_STEP}" aria-label="Warmth calibration">
+            <input type="range" id="warmthSlider" class="warmth-slider" min="${WARMTH_SLIDER_MIN}" max="${WARMTH_SLIDER_MAX}" value="${currentValue}" step="${WARMTH_SLIDER_STEP}" aria-label="Warmth calibration" aria-valuetext="${warmthValueText(currentValue)}">
             <div class="calibration-scale">
                 <span class="scale-label">Less layers</span>
+                <span class="warmth-current-value" id="warmthCurrentValue">${warmthValueText(currentValue)}</span>
                 <span class="scale-label">More layers</span>
             </div>
         </div>
@@ -777,8 +844,11 @@ function updateAlertDisplay(alertType) {
 function buildRecommendationsHtml(recommendation) {
     let html = '';
 
-    // Add temperature warnings
-    html += generateTemperatureWarning(state.temperature);
+    // Add temperature warnings (indoor mode has its own safety panel instead -
+    // "get inside immediately" makes no sense when the user is already inside)
+    if (state.context !== 'indoor') {
+        html += generateTemperatureWarning(state.temperature);
+    }
 
     // Add weather warnings (rain, wind)
     if (recommendation.weatherWarnings && recommendation.weatherWarnings.length > 0) {
@@ -806,8 +876,35 @@ function buildRecommendationsHtml(recommendation) {
     ];
     html += generateLayerSection('Accessories', accessories);
 
+    // Indoor mode: non-clothing safety guidance (no heating / power cut)
+    if (state.context === 'indoor') {
+        html += generateIndoorSafetyPanel(recommendation.requirements.alert);
+    }
+
     // Add calibration slider
     html += generateCalibrationSlider(state.warmthAdjustment);
+
+    return html;
+}
+
+/**
+ * Generates the indoor "can't heat your home?" safety panel, keyed by the
+ * same alert severity (green/yellow/amber/red) the engine already produces
+ * @param {string} alertLevel - Alert severity key
+ * @returns {string} HTML string for the safety panel
+ */
+function generateIndoorSafetyPanel(alertLevel) {
+    const content = INDOOR_SAFETY_TIPS[alertLevel] || INDOOR_SAFETY_TIPS.yellow;
+
+    let html = `<div class="indoor-safety-panel indoor-safety-${alertLevel}">`;
+    html += `<h3 class="indoor-safety-heading">🏠 ${content.heading}</h3>`;
+    html += '<ul class="indoor-safety-tips">';
+    content.tips.forEach(tip => {
+        html += `<li>${tip}</li>`;
+    });
+    html += '</ul>';
+    html += `<p class="indoor-safety-danger">⚠️ ${INDOOR_SAFETY_WARNING}</p>`;
+    html += '</div>';
 
     return html;
 }
@@ -819,9 +916,44 @@ function buildRecommendationsHtml(recommendation) {
 function displayRecommendation(recommendation) {
     // Update temperature display
     document.getElementById('resultTemp').textContent = Math.round(state.temperature);
+    const contextLabel = document.getElementById('contextLabel');
+    if (contextLabel) contextLabel.textContent = state.context === 'indoor' ? ' indoors' : '';
 
     // Update alert level
     updateAlertDisplay(recommendation.requirements.alert);
+
+    // Update rain display (irrelevant indoors - never show, even if stale
+    // outdoor weather data is still sitting in state from before switching modes)
+    const rainDisplay = document.getElementById('rainDisplay');
+    if (rainDisplay) {
+        const { rain = 0, precipitation = 0 } = state.context === 'indoor' ? {} : (state.weatherConditions || {});
+        const actualRain = rain || precipitation;
+        if (actualRain >= WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD) {
+            let rainLabel = 'Rain';
+            if (actualRain >= WEATHER_CONSTANTS.HEAVY_RAIN_THRESHOLD) rainLabel = 'Heavy rain';
+            else if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) rainLabel = 'Moderate rain';
+            rainDisplay.textContent = `🌧️ ${rainLabel}: ${actualRain.toFixed(1)} mm/h`;
+            rainDisplay.classList.remove('hidden');
+        } else {
+            rainDisplay.classList.add('hidden');
+        }
+    }
+
+    // Update wind display (irrelevant indoors)
+    const windDisplay = document.getElementById('windDisplay');
+    if (windDisplay) {
+        const { windSpeed = 0, windGusts = 0 } = state.context === 'indoor' ? {} : (state.weatherConditions || {});
+        const maxWind = Math.max(windSpeed, windGusts);
+        if (maxWind >= WEATHER_CONSTANTS.LIGHT_WIND_THRESHOLD) {
+            let windLabel = 'Wind';
+            if (maxWind >= WEATHER_CONSTANTS.STRONG_WIND_THRESHOLD) windLabel = 'Strong wind';
+            else if (maxWind >= WEATHER_CONSTANTS.MODERATE_WIND_THRESHOLD) windLabel = 'Moderate wind';
+            windDisplay.textContent = `💨 ${windLabel}: ${Math.round(maxWind)} km/h`;
+            windDisplay.classList.remove('hidden');
+        } else {
+            windDisplay.classList.add('hidden');
+        }
+    }
 
     // Update user profile display
     updateProfileDisplay();
@@ -851,7 +983,7 @@ function generateItemWithIcon(item) {
 
     return `
         <li class="item-with-icon clickable-item" data-item-key="${item.key}">
-            <span class="item-text">${item.name} <span class="swap-icon">⇄</span></span>
+            <span class="item-text">${item.name} <span class="swap-icon" aria-hidden="true">⇄</span></span>
             <img
                 src="${imagePath}"
                 alt="${item.name}"
@@ -864,37 +996,24 @@ function generateItemWithIcon(item) {
 }
 
 function updateProfileDisplay() {
-    const ageRanges = {
-        'infant': '0-2',
-        'child': '3-12',
-        'teen': '13-17',
-        'adult': '18-64',
-        'elderly': '65-80',
-        'very-elderly': '80+'
-    };
-
-    const ageCategoryLabels = {
-        'infant': 'Infant',
-        'child': 'Child',
-        'teen': 'Teen',
-        'adult': 'Adult',
-        'elderly': 'Elderly',
-        'very-elderly': 'Very Elderly'
-    };
-
-    const genderDisplay = {
-        'male': 'Male',
-        'female': 'Female',
-        'any': ''
-    };
-
-    const ageRange = ageRanges[state.ageCategory] || '18-64';
-    const ageCategoryLabel = ageCategoryLabels[state.ageCategory] || 'Adult';
-    const gender = genderDisplay[state.gender] || '';
+    // Use centralized constants from config.js
+    const ageRange = AGE_DISPLAY_LABELS[state.ageCategory] || '18-64';
+    const ageCategoryLabel = AGE_CATEGORY_LABELS[state.ageCategory] || 'Adult';
+    const gender = GENDER_DISPLAY_LABELS[state.gender] || '';
+    const preferNotToSay = state.gender === 'prefer-not-to-say';
 
     document.getElementById('displayAge').textContent = ageRange;
-    // If we have gender (male/female), show that; otherwise show age category label
-    document.getElementById('displayGender').textContent = gender || ageCategoryLabel;
+
+    const genderEl = document.getElementById('displayGender');
+    const separatorEl = document.getElementById('profileSeparator');
+
+    if (preferNotToSay) {
+        genderEl.textContent = '';
+        if (separatorEl) separatorEl.style.display = 'none';
+    } else {
+        genderEl.textContent = gender || ageCategoryLabel;
+        if (separatorEl) separatorEl.style.display = '';
+    }
 }
 
 // =======================
@@ -905,9 +1024,17 @@ function attachCalibrationSlider() {
     const slider = document.getElementById('warmthSlider');
     if (!slider) return;
 
-    // Refresh recommendations when user releases slider
+    // Live readout while dragging (cheap - just updates text)
+    slider.addEventListener('input', (e) => {
+        const text = warmthValueText(parseInt(e.target.value, 10));
+        slider.setAttribute('aria-valuetext', text);
+        const readout = document.getElementById('warmthCurrentValue');
+        if (readout) readout.textContent = text;
+    });
+
+    // Refresh recommendations when user releases slider (expensive - only on release)
     slider.addEventListener('change', (e) => {
-        const newValue = parseInt(e.target.value);
+        const newValue = parseInt(e.target.value, 10);
 
         state.warmthAdjustment = newValue;
         saveWarmthPreference();
@@ -941,7 +1068,8 @@ function refreshRecommendations() {
         state.ageCategory,
         state.gender,
         state.warmthAdjustment,
-        state.weatherConditions
+        state.weatherConditions,
+        state.context === 'indoor'
     );
 
     if (recommendations && recommendations.length > 0) {
