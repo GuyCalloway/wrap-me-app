@@ -326,13 +326,18 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
                 }, 0);
 
                 // Rain protection bonus during generation (ensures waterproof items enter candidate pool)
+                // Three tiers matching calculateWeatherScore below: light rain only needs water
+                // resistance, moderate/heavy rain specifically rewards full waterproofing
                 let rainBonus = 0;
                 if (isCore && weatherConditions) {
                     const actualRain = weatherConditions.rain || weatherConditions.precipitation || 0;
                     if (actualRain >= WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD) {
                         const hasWaterproof = currentItems.some(i => i.waterproof);
                         const hasWaterResistant = currentItems.some(i => i.waterResistant || i.waterproof);
-                        if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) {
+                        if (actualRain >= WEATHER_CONSTANTS.HEAVY_RAIN_THRESHOLD) {
+                            if (hasWaterproof) rainBonus = -50;
+                            else if (hasWaterResistant) rainBonus = -10;
+                        } else if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) {
                             if (hasWaterproof) rainBonus = -40;
                             else if (hasWaterResistant) rainBonus = -15;
                         } else {
@@ -414,14 +419,33 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
  * Returns true if valid, false if not (or {isValid, reason} if debug=true)
  * PHASE 2: Uses ORDERING_RULES for data-driven validation
  */
-export function isValidCombination(combination, debug = false, temp = TEMP_CONSTANTS.DEFAULT_TEMP, ageCategory = 'adult') {
+export function isValidCombination(combination, debug = false, temp = TEMP_CONSTANTS.DEFAULT_TEMP, ageCategory = 'adult', requirements = null) {
     const reject = (reason) => debug ? { isValid: false, reason } : false;
     const accept = () => debug ? { isValid: true } : true;
+
+    // An empty core is never a realistic recommendation, however well it
+    // scores or however "diverse" it looks against other combinations - this
+    // can otherwise slip through at mild temperatures combined with an
+    // aggressive "fewer layers" warmth calibration, where 0 CLO can satisfy
+    // the acceptance window even after the optimal-CLO floor is applied
+    if (combination.core.length === 0) {
+        return reject('Must wear at least one core layer - an empty core is never a realistic recommendation');
+    }
 
     // Extract items by category
     const baseItems = combination.core.filter(item => item.category === 'base');
     const midItems = combination.core.filter(item => item.category === 'mid');
     const outerItems = combination.core.filter(item => item.category === 'outer');
+
+    // A mid/outer item with no base layer underneath (e.g. "just a raincoat",
+    // nothing else) is just as unrealistic as an empty core - nobody wears a
+    // coat with literally nothing on underneath. This was previously only a
+    // soft practicality-score penalty (noBaseLayer), which meant it could
+    // still win on score, or get surfaced by diversity selection, exactly
+    // like the empty-core case before that was hardened.
+    if (baseItems.length === 0) {
+        return reject('Must have a base layer underneath any mid/outer item - cannot recommend a coat or jumper with nothing underneath');
+    }
 
     // Calculate CLO values
     const midCLO = midItems.reduce((sum, item) => sum + item.clo, 0);
@@ -502,7 +526,7 @@ export function isValidCombination(combination, debug = false, temp = TEMP_CONST
         ...combination.neck,
         ...combination.feet
     ];
-    const accessoryCheck = hasAccessoryPrerequisites(allItems, temp);
+    const accessoryCheck = hasAccessoryPrerequisites(allItems, temp, requirements);
     if (!accessoryCheck.valid) return reject(accessoryCheck.reason);
 
     return accept();
@@ -527,22 +551,31 @@ function calculateWeatherScore(combo, weatherConditions) {
     const actualRain = rain || precipitation || 0;
     const actualWind = Math.max(windSpeed, windGusts) || 0;
 
-    // Check rain protection
+    // Check rain protection - three tiers (UK Met Office-style mm/h bands):
+    // light rain only needs water resistance, moderate rain needs genuine
+    // waterproofing (not just resistance), heavy rain makes that essential
+    // and adds a practical tip since a coat alone may not be enough
     if (actualRain >= WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD) {
         const hasWaterResistant = combo.core.some(item => item.waterResistant || item.waterproof);
         const hasWaterproof = combo.core.some(item => item.waterproof);
 
-        if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) {
-            // Heavy rain - strongly prefer waterproof
+        if (actualRain >= WEATHER_CONSTANTS.HEAVY_RAIN_THRESHOLD) {
+            // Heavy rain - waterproof is essential, plain resistance isn't enough
             if (!hasWaterproof) {
-                score += 100; // Heavy penalty for no waterproof in heavy rain
-                warnings.push('Heavy rain - waterproof outer layer strongly recommended');
+                score += 120;
+                warnings.push('Heavy rain - a fully waterproof coat is essential. Consider taking an umbrella too.');
+            }
+        } else if (actualRain >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD) {
+            // Moderate rain - water resistance alone won't hold up; needs waterproof
+            if (!hasWaterproof) {
+                score += 80;
+                warnings.push('Moderate rain - a waterproof (not just water-resistant) coat is recommended.');
             }
         } else {
-            // Light rain - prefer any water protection
+            // Light rain - water resistance is sufficient
             if (!hasWaterResistant) {
-                score += 30; // Moderate penalty for no water resistance
-                warnings.push('Raining - consider water-resistant outer layer');
+                score += 30;
+                warnings.push('Light rain - a water-resistant layer will help.');
             }
         }
     }
@@ -578,11 +611,28 @@ export function getRecommendations(temp, ageCategory, gender, warmthAdjustment =
     // ±2 = ±0.5 CLO (major item like coat), ±1 = ±0.25 CLO (minor item like t-shirt/jumper)
     if (warmthAdjustment !== 0) {
         const adjustment = warmthAdjustment * 0.25;
+        // Floor the calibrated optimal so a large "fewer layers" adjustment can
+        // never drive it below what's actually safe for THIS temperature - the
+        // slider is personal-preference calibration, not a safety override.
+        // requirements.core.min at this point is still the original,
+        // temperature/age/gender-driven minimum (we haven't reassigned
+        // `requirements` yet), so this floors to "this temperature's real
+        // minimum" rather than one flat constant: at 3°C that's ~1 CLO, not
+        // 0.2 (a t-shirt) - otherwise "-2" at a genuinely cold temperature
+        // could still produce a t-shirt-only recommendation (nonsensical,
+        // regardless of accessories like a scarf layered on top of it).
+        // MIN_REALISTIC_CORE_OPTIMAL_CLO remains as a backstop for the mildest
+        // bands, where the temperature-driven min can dip below one t-shirt.
+        const calibratedOptimal = Math.max(
+            ENGINE_CONSTANTS.MIN_REALISTIC_CORE_OPTIMAL_CLO,
+            requirements.core.min,
+            requirements.core.optimal + adjustment
+        );
         requirements = {
             core: {
-                min: Math.max(0, requirements.core.min + adjustment),
-                max: requirements.core.max + adjustment,
-                optimal: requirements.core.optimal + adjustment
+                min: Math.max(0, Math.min(requirements.core.min + adjustment, calibratedOptimal)),
+                max: Math.max(requirements.core.max + adjustment, calibratedOptimal),
+                optimal: calibratedOptimal
             },
             head: requirements.head,
             hands: requirements.hands,
@@ -634,7 +684,7 @@ export function getRecommendations(temp, ageCategory, gender, warmthAdjustment =
     const rejectionReasons = {};
     const validCombinations = combinations.filter(combo => {
         // Pass debug flag, temperature, and age
-        const validationResult = isValidCombination(combo, true, temp, ageCategory);
+        const validationResult = isValidCombination(combo, true, temp, ageCategory, requirements);
         if (!validationResult.isValid) {
             rejectionReasons[validationResult.reason] = (rejectionReasons[validationResult.reason] || 0) + 1;
         }

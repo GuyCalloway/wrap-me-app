@@ -10,6 +10,14 @@
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="/images/wrap-me-app.png">
 
+        <!-- PWA: installable "little app" on a phone's home screen -->
+        <link rel="manifest" href="/manifest.json">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="WrapMe">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
         <!-- Open Graph -->
         <meta property="og:title" content="WrapMeApp">
         <meta property="og:description" content="How to layer up and stay warm this winter!">
@@ -41,6 +49,9 @@
             </div>
             <h1 class="app-brand">WrapMeApp</h1>
             <p class="app-tagline">Beat the cold with the right layers</p>
+            <button type="button" class="install-app-btn hidden" id="installAppBtn">
+                <span aria-hidden="true">📲</span> Add to Home Screen
+            </button>
         </div>
     </header>
 
@@ -130,6 +141,16 @@
         <div class="temp-display">
             <span id="tempValue">10</span><span class="temp-unit">°C</span>
         </div>
+
+        <div class="rain-select" id="rainSection">
+            <span class="rain-select-label">Is it raining?</span>
+            <div class="rain-options" role="group" aria-label="Rain level">
+                <button type="button" class="rain-option selected" data-rain="none" aria-pressed="true">☀️ No</button>
+                <button type="button" class="rain-option" data-rain="light" aria-pressed="false">🌦️ Light</button>
+                <button type="button" class="rain-option" data-rain="moderate" aria-pressed="false">🌧️ Moderate</button>
+                <button type="button" class="rain-option" data-rain="heavy" aria-pressed="false">⛈️ Heavy</button>
+            </div>
+        </div>
     </div>
 
     <div class="screen" id="loadingScreen">
@@ -179,6 +200,23 @@
             </div>
             <div class="substitute-modal-body" id="substituteModalBody">
                 <!-- Substitute options will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="installInstructionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add to Home Screen</h2>
+                <button class="modal-close" id="installInstructionsCloseBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-intro">Add WrapMeApp to your home screen and it'll open full-screen, just like an installed app - no App Store needed.</p>
+                <ol class="install-steps">
+                    <li>Tap the <strong>Share</strong> button <span aria-hidden="true">⬆️</span> in Safari's toolbar.</li>
+                    <li>Scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+                    <li>Tap <strong>"Add"</strong> in the top right.</li>
+                </ol>
             </div>
         </div>
     </div>

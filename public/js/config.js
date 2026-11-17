@@ -31,7 +31,10 @@ export const CLOTHING_ITEMS = {
         },
         'shirt': {
             clo: 0.25,
-            name: 'Shirt',
+            name: 'Long-sleeve shirt',  // "Shirt" alone didn't convey why this is
+                                        // warmer than a t-shirt - the long sleeves
+                                        // are the whole reason it's recommended
+                                        // over a t-shirt in cooler weather
             file: 'base/shirt.svg',
             category: 'base',
             zone: 'core',
@@ -165,6 +168,33 @@ export const CLOTHING_ITEMS = {
             tempRestriction: { max: 5 },  // Too warm above 5°C
             waterproof: true,  // Full waterproof protection
             windproof: true
+        },
+        'raincoat': {
+            clo: 0.22,
+            name: 'Raincoat',
+            file: 'outer/raincoat.svg',
+            category: 'outer',
+            zone: 'core',
+            tempRestriction: { min: 0, max: 25 },  // Rain gear, not cold-weather gear
+            waterproof: true,  // Full waterproof protection without winter-coat's bulk/warmth
+            windproof: true
+        },
+        'light-raincoat': {
+            clo: 0.05,  // Realistic for a thin packable shell/poncho - it's
+                        // basically a layer of plastic with negligible
+                        // insulation. 0.12 was too warm to ever fit alongside
+                        // even a bare t-shirt within the core CLO ceiling at
+                        // genuinely hot temperatures (where it matters most)
+            name: 'Light raincoat',
+            file: 'outer/waterproof-jacket.svg',
+            category: 'outer',
+            zone: 'core',
+            tempRestriction: { min: 18 },  // No upper bound - the regular raincoat caps at
+                                            // 25°C, leaving genuinely hot + rainy weather with
+                                            // no waterproof option at all; this is the thin,
+                                            // packable alternative for that range
+            waterproof: true,
+            windproof: false  // A thin packable shell/poncho doesn't block wind the way a proper raincoat does
         },
         'tweed-jacket': {
             clo: 0.35,
@@ -423,8 +453,7 @@ export const PRACTICALITY_WEIGHTS = {
     itemFrequency: 10,        // Scale of frequency penalty
     noOuterPenalty: 10,       // Penalty for no coat in complex layering
     heavyItemPenalty: 3,      // Slight penalty for bulky items
-    layeringGap: 25,          // Penalty for skipping a layer category (e.g., BASE + OUTER)
-    noBaseLayer: 20           // Penalty for missing base foundation
+    layeringGap: 25           // Penalty for skipping a layer category (e.g., BASE + OUTER)
 };
 
 // Common item frequency (likelihood of items being in people's homes)
@@ -447,6 +476,8 @@ export const ITEM_FREQUENCY = {
     'light-jacket': 0.7,
     'winter-coat': 0.6,
     'heavy-winter-coat': 0.4,
+    'raincoat': 0.6,
+    'light-raincoat': 0.4,
     'tweed-jacket': 0.2,         // Rare item for any age/gender
     'tank-top': 0.2,             // Rare item for any age/gender
     'cap': 0.9,
@@ -615,48 +646,40 @@ export const ORDERING_RULES = {
             id: 'hat-cold-weather-under-65',
             condition: {
                 ageCategories: ['infant', 'child', 'teen', 'adult'],
-                tempMin: 7  // Rule applies (suppresses hat) when temp >= 7°C
+                tempMin: 15  // Rule applies (suppresses hat) when temp >= 15°C - matches
+                             // 'cap' taking over at 15°C (generationRestriction min: 15).
+                             // Previously this was 7°C, leaving a 7-15°C gap with neither
+                             // hat nor cap available, forcing head-scarf/warm-hat to win
+                             // on CLO-closeness alone even though a hat is the more
+                             // ordinary, common-sense choice in that range.
             },
             suppress: ['hat'],
-            reason: 'Hat only recommended for under-65s when temperature is below 7°C'
+            reason: 'Hat only recommended for under-65s when temperature is below 15°C (cap takes over above that)'
         }
     ],
 
+    // Every head/neck accessory (hat, warm-hat, head-scarf, cap, scarf,
+    // thick-scarf, neck-warmer, ...) is covered by ONE general rule, applied
+    // uniformly in hasAccessoryPrerequisites() in validationRules.js: it's
+    // only coherent paired with bare base layers if it's genuinely cold
+    // enough for this exact profile (requirements[zone].min > 0, already
+    // age/gender-adjusted) - otherwise it needs a real mid or outer layer.
+    // No per-item config entry is needed for the common case.
+    //
+    // This array exists only for items that need to be STRICTER than that
+    // general default.
     accessoryPrerequisites: [
-        {
-            item: 'scarf',
-            requires: {
-                anyOf: [
-                    { hasOuter: true },           // Has an outer layer
-                    { temp: { max: 5 } }          // Or very cold (≤5°C)
-                ]
-            },
-            reason: 'Scarf typically worn with outer layer or in cold weather'
-        },
-        {
-            item: 'thick-scarf',
-            requires: { hasOuter: true },
-            reason: 'Heavy scarf typically worn with outer layer'
-        },
-        {
-            item: 'neck-warmer',
-            requires: {
-                anyOf: [
-                    { hasOuter: true },
-                    { temp: { max: 7 } }
-                ]
-            },
-            reason: 'Neck warmer typically worn with outer layer or in cold weather'
-        },
         {
             item: 'balaclava',
             requires: {
                 anyOf: [
                     { hasOuter: true },
-                    { temp: { max: 0 } }          // Extreme cold only
+                    { temp: { max: 0 } }  // Deliberately stricter than the general default
+                               // (which would allow it from 5°C) - a full face
+                               // covering warrants a higher bar than an ordinary hat
                 ]
             },
-            reason: 'Balaclava for extreme cold with proper protection'
+            reason: 'Balaclava is for extreme cold with proper protection, not just a bare base layer'
         }
     ]
 };
@@ -701,9 +724,14 @@ export const SUBSTITUTION_RULES = {
     },
 
     'cardigan': {
-        canSubstituteWith: ['jumper'],
+        canSubstituteWith: ['jumper', 'tank-top'],
         ifLastLayer: ['fleece', 'thick-jumper'],
         reason: 'Can swap with other light mid-layers'
+    },
+
+    'tank-top': {
+        canSubstituteWith: ['cardigan', 'thick-shirt'],
+        reason: 'Similar lightweight mid-layer alternative for mild-to-warm weather'
     },
 
     'fleece': {
@@ -741,8 +769,18 @@ export const SUBSTITUTION_RULES = {
     },
 
     'light-jacket': {
-        canSubstituteWith: ['coat'],
+        canSubstituteWith: ['coat', 'raincoat'],
         reason: 'Lighter outer layer alternative'
+    },
+
+    'raincoat': {
+        canSubstituteWith: ['light-jacket', 'light-raincoat'],
+        reason: "Fully waterproof alternative - best for rain without winter-coat's bulk/warmth"
+    },
+
+    'light-raincoat': {
+        canSubstituteWith: ['raincoat', 'light-jacket'],
+        reason: 'Thinner, more breathable waterproof option for hot weather'
     },
 
     // Accessory substitutions - grouped by zone
@@ -897,7 +935,21 @@ export const GENDER_DISPLAY_LABELS = {
  */
 export const ENGINE_CONSTANTS = {
     // Combination generation limits
-    MAX_COMBINATIONS_DEFAULT: 50,
+    /**
+     * MAX_COMBINATIONS_DEFAULT: 250
+     * Mathematical basis: findCombinations() nests 4 accessory zones inside
+     * the core-combo loop, each capped at MAX_ACCESSORY_OPTIONS (3), so a
+     * single core combo alone produces 3^4 = 81 raw combinations. The old
+     * value of 50 was below that - meaning the early-return cap always fired
+     * partway through the FIRST core combo's accessory loop, so MAX_CORE_
+     * COMBOS_TO_PROCESS (20) was never actually honoured: every recommendation
+     * was built from exactly one core combo, however it happened to rank.
+     * 250 covers at least 3 full core combos (3 x 81 = 243) before the cap
+     * fires, so core-combo diversity (and therefore accessory diversity -
+     * e.g. which hat/scarf options survive) isn't decided by a single combo's
+     * luck of the draw.
+     */
+    MAX_COMBINATIONS_DEFAULT: 250,
     MAX_CORE_COMBOS_TO_PROCESS: 20,
     TOP_COMBINATIONS_LIMIT: 30,
     MAX_ACCESSORY_OPTIONS: 3,
@@ -946,6 +998,23 @@ export const ENGINE_CONSTANTS = {
      */
     PRIORITY_PENALTY_BASELINE: 10,
     PRIORITY_PENALTY_SCALE: 0.01,
+
+    /**
+     * MIN_REALISTIC_CORE_OPTIMAL_CLO: 0.2 CLO (one t-shirt)
+     * Mathematical basis: the warmth calibration slider applies a flat ±0.5
+     * CLO adjustment at its extremes. At mild temperatures the baseline core
+     * optimal can be as low as ~0.5 CLO, so a -2 ("fewer layers") adjustment
+     * can drive optimal to 0 or below - at which point "wear nothing" scores
+     * as the mathematically perfect match.
+     *
+     * Rationale: the app should never recommend going shirtless regardless of
+     * how far "fewer layers" is pushed - 0.2 CLO (a single t-shirt) is the
+     * lightest realistic floor for human decency and the lightest base layer
+     * in the catalog. Clamping only the calibrated optimal (not the uncalibrated
+     * temperature-driven one) means this never affects normal recommendations -
+     * it only stops the slider from overriding its way into an absurd result.
+     */
+    MIN_REALISTIC_CORE_OPTIMAL_CLO: 0.2,
 
     /**
      * COLD_WEATHER_OUTER_LAYER_BONUS: -50 points
@@ -1157,6 +1226,19 @@ export const INDOOR_SAFETY_TIPS = {
             'Check on elderly, disabled, or unwell neighbours and relatives urgently.'
         ]
     }
+};
+
+/**
+ * Manual rain-level picker (for when the user sets temperature manually
+ * instead of using the address/weather lookup - the only path that updates
+ * state.weatherConditions.rain). Representative mm/h values chosen to sit
+ * clearly within each WEATHER_CONSTANTS band.
+ */
+export const RAIN_LEVELS = {
+    none: { value: 0, label: 'No rain' },
+    light: { value: 1, label: 'Light rain' },
+    moderate: { value: 5, label: 'Moderate rain' },
+    heavy: { value: 15, label: 'Heavy rain' }
 };
 
 export const INDOOR_SAFETY_WARNING = "Never use a gas stove/oven, BBQ, or a petrol/diesel generator indoors for heat - they produce carbon monoxide, which can kill, and you can't see or smell it. If you're using candles for light, never leave them unattended.";

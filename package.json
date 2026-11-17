@@ -10,7 +10,7 @@
     "deploy:hosting": "firebase deploy --only hosting",
     "lint": "eslint public/js/**/*.js",
     "lint:fix": "eslint public/js/**/*.js --fix",
-    "test": "node test-suite.js",
+    "test": "node tests/test-suite.js",
     "test:all": "node tests/test-all-combinations.js",
     "mobile:sync": "npx cap sync",
     "mobile:sync:ios": "npx cap sync ios",

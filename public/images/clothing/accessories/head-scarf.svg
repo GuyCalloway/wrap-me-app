@@ -1,0 +1,10 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lower head/face (visible below scarf) -->
+  <path d="M15 30 Q14 42 24 42 Q34 42 33 30" stroke="black" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scarf draped over head -->
+  <path d="M11 28 Q10 6 24 6 Q38 6 37 28 Q30 34 24 34 Q18 34 11 28Z" fill="#9C27B0" stroke="black" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scarf fabric folds -->
+  <path d="M14 20 Q18 16 24 16 Q30 16 34 20" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Scarf tail hanging to the side -->
+  <path d="M37 28 Q42 30 40 40 Q38 44 36 42" stroke="black" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

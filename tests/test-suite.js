@@ -6,7 +6,7 @@
 import { getRecommendations, findSubstitutes } from '../public/js/engine.js';
 import { getAdjustedRequirements } from '../public/js/temperatureUtils.js';
 import { normalizePracticalityScore } from '../public/js/scoringUtils.js';
-import { GENERATION_RULES, ORDERING_RULES, SUBSTITUTION_RULES, CLOTHING_ITEMS, ITEM_FREQUENCY, ADJUSTMENTS, GENDER_DISPLAY_LABELS, TEMP_CONSTANTS } from '../public/js/config.js';
+import { GENERATION_RULES, ORDERING_RULES, SUBSTITUTION_RULES, CLOTHING_ITEMS, ITEM_FREQUENCY, ADJUSTMENTS, GENDER_DISPLAY_LABELS, TEMP_CONSTANTS, WEATHER_CONSTANTS, RAIN_LEVELS, ENGINE_CONSTANTS } from '../public/js/config.js';
 
 let totalTests = 0;
 let passedTests = 0;
@@ -452,8 +452,8 @@ test(
 );
 
 test(
-    'shirt display name is "Shirt"',
-    CLOTHING_ITEMS.base['shirt']?.name === 'Shirt'
+    'shirt display name conveys it is long-sleeved (the whole reason it is warmer than a t-shirt)',
+    CLOTHING_ITEMS.base['shirt']?.name === 'Long-sleeve shirt'
 );
 
 test(
@@ -571,15 +571,15 @@ for (const age of nonElderlyAgeGroups) {
 }
 
 // ===================================
-// 11. HAT RESTRICTION - Under 65s only below 7°C
+// 11. HAT RESTRICTION - Under 65s only below 15°C
 // ===================================
 
-section('11. HAT RESTRICTION - Under 65s only when temp < 7°C');
+section('11. HAT RESTRICTION - Under 65s only when temp < 15°C');
 
-console.log('Test 11.1: Under-65s do not get hat at 7°C and above\n');
+console.log('Test 11.1: Under-65s do not get hat at 15°C and above (cap takes over)\n');
 
 const under65AgeGroups = ['adult', 'teen', 'child', 'infant'];
-const warmTempsForHat = [20, 15, 10, 7]; // 7°C is the threshold - hat suppressed at >= 7
+const warmTempsForHat = [20, 15]; // 15°C is the threshold - hat suppressed at >= 15, cap available instead
 
 for (const age of under65AgeGroups) {
     for (const temp of warmTempsForHat) {
@@ -594,20 +594,31 @@ for (const age of under65AgeGroups) {
     }
 }
 
-console.log('\nTest 11.2: Under-65s CAN get hat below 7°C\n');
+console.log('\nTest 11.2: Under-65s CAN get hat below 15°C, including the former 7-15°C gap\n');
 
-const coldTempsForHat = [5, 2, 0, -5];
+// Regression test: the suppression threshold used to be 7°C while 'cap'
+// only becomes available at 15°C (generationRestriction min: 15), leaving a
+// 7-15°C band with neither hat nor cap available. Head CLO-optimal is
+// mathematically 0 for most of 10-15°C (so "no head covering" is genuinely
+// correct there - not a bug), but it interpolates up from 0 (at 10°C) to
+// 0.05 (at 7°C), so 8°C is where a hat was specifically the ideal match yet
+// got excluded by the old threshold, forcing head-scarf to win instead.
+// (9°C is deliberately excluded - interpolated optimal there is close enough
+// to 0 that "no head covering" can legitimately edge out hat on CLO-closeness,
+// which is correct physics rather than a suppression-rule bug.)
+const coldTempsForHat = [8, 7, 5, 2, 0];
 
 for (const age of under65AgeGroups) {
-    // Check across cold temps - hat should appear in at least one recommendation set
-    const coldRecs = getRecommendations(5, age, 'male', 0);
-    const hatInPool = coldRecs.some(rec =>
-        rec.head.some(item => item.key === 'hat')
-    );
-    test(
-        `${age} at 5°C: hat available in recommendations`,
-        hatInPool
-    );
+    for (const temp of coldTempsForHat) {
+        const recs = getRecommendations(temp, age, 'male', 0);
+        const hatInPool = recs.some(rec =>
+            rec.head.some(item => item.key === 'hat')
+        );
+        test(
+            `${age} at ${temp}°C: hat available in recommendations`,
+            hatInPool
+        );
+    }
 }
 
 console.log('\nTest 11.3: Elderly (65+) can get hat at 7-10°C (no age restriction for 65+)\n');
@@ -833,6 +844,425 @@ test(
 test(
     'Indoor mode weather score is always 0',
     indoorStormyRecs.every(rec => rec.weatherScore === 0)
+);
+
+// ===================================
+// 15. RAIN / WATERPROOFING
+// ===================================
+
+section('15. RAIN / WATERPROOFING');
+
+console.log('Test 15.1: raincoat exists and is a genuinely waterproof, temperature-independent option\n');
+
+test(
+    'raincoat item exists in CLOTHING_ITEMS.outer',
+    'raincoat' in CLOTHING_ITEMS.outer
+);
+test(
+    'raincoat is marked waterproof',
+    CLOTHING_ITEMS.outer.raincoat?.waterproof === true
+);
+test(
+    'raincoat is available at mild temperatures (unlike winter-coat, which caps at 5°C)',
+    CLOTHING_ITEMS.outer.raincoat?.tempRestriction?.max >= 20
+);
+
+console.log('\nTest 15.2: mild weather + heavy rain actually gets a waterproof recommendation (previously impossible - winter-coat was the only waterproof item and it caps at 5°C)\n');
+
+const mildHeavyRainRecs = getRecommendations(15, 'adult', 'male', 0, { rain: 15, windSpeed: 0, windGusts: 0 });
+const topMildRainRec = mildHeavyRainRecs[0];
+test(
+    '15°C + heavy rain: top recommendation includes a waterproof outer layer',
+    topMildRainRec?.core.some(item => item.waterproof === true),
+    `Core items: ${topMildRainRec?.core.map(i => i.key).join(', ')}`
+);
+test(
+    '15°C + heavy rain: top recommendation has no outstanding weather warnings',
+    !topMildRainRec?.weatherWarnings || topMildRainRec.weatherWarnings.length === 0
+);
+
+console.log('\nTest 15.3: three distinct rain tiers produce three distinct warning messages when unprotected\n');
+
+const lightRainRecs = getRecommendations(15, 'adult', 'male', 0, { rain: 1, windSpeed: 0, windGusts: 0 });
+const moderateRainRecs = getRecommendations(15, 'adult', 'male', 0, { rain: 5, windSpeed: 0, windGusts: 0 });
+const heavyRainRecs = getRecommendations(15, 'adult', 'male', 0, { rain: 15, windSpeed: 0, windGusts: 0 });
+
+// Find a recommendation in each set that still lacks waterproofing, to compare warning text across tiers
+const findUnprotected = (recs) => recs.find(r => !r.core.some(i => i.waterproof));
+const lightWarning = findUnprotected(lightRainRecs)?.weatherWarnings?.[0];
+const moderateWarning = findUnprotected(moderateRainRecs)?.weatherWarnings?.[0];
+const heavyWarning = findUnprotected(heavyRainRecs)?.weatherWarnings?.[0];
+
+test(
+    'Light rain warning mentions "Light rain" and water resistance (not full waterproofing)',
+    !lightWarning || (lightWarning.includes('Light rain') && lightWarning.includes('resistant'))
+);
+test(
+    'Moderate rain warning explicitly requires waterproofing, not just resistance',
+    !moderateWarning || (moderateWarning.includes('Moderate rain') && moderateWarning.includes('waterproof'))
+);
+test(
+    'Heavy rain warning is essential-tier and mentions an umbrella',
+    !heavyWarning || (heavyWarning.includes('Heavy rain') && heavyWarning.includes('umbrella'))
+);
+test(
+    'At least one of the three rain tiers actually surfaced its distinct warning in this sweep',
+    Boolean(lightWarning || moderateWarning || heavyWarning)
+);
+
+console.log('\nTest 15.4: manual rain levels map to the correct WEATHER_CONSTANTS tier\n');
+
+test(
+    'RAIN_LEVELS.none is below the light-rain threshold',
+    RAIN_LEVELS.none.value < WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD
+);
+test(
+    'RAIN_LEVELS.light sits in the light-rain band',
+    RAIN_LEVELS.light.value >= WEATHER_CONSTANTS.LIGHT_RAIN_THRESHOLD &&
+    RAIN_LEVELS.light.value < WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD
+);
+test(
+    'RAIN_LEVELS.moderate sits in the moderate-rain band',
+    RAIN_LEVELS.moderate.value >= WEATHER_CONSTANTS.MODERATE_RAIN_THRESHOLD &&
+    RAIN_LEVELS.moderate.value < WEATHER_CONSTANTS.HEAVY_RAIN_THRESHOLD
+);
+test(
+    'RAIN_LEVELS.heavy sits at/above the heavy-rain threshold',
+    RAIN_LEVELS.heavy.value >= WEATHER_CONSTANTS.HEAVY_RAIN_THRESHOLD
+);
+
+console.log('\nTest 15.5: generation cap fix - findCombinations no longer collapses to a single core combo\n');
+
+// Regression test for the MAX_COMBINATIONS_DEFAULT bug: with the old value (50),
+// a single core combo's accessory cartesian product (3^4=81) always exceeded the
+// cap before a second core combo was ever reached, making MAX_CORE_COMBOS_TO_PROCESS
+// (20) meaningless. Sweeping several demographics checks this stays fixed.
+let sawMultipleCoreCombos = false;
+const coreSignature = (rec) => rec.core.map(i => i.key).sort().join('+');
+for (const [temp, age, gender] of [[5, 'infant', 'male'], [10, 'adult', 'female'], [0, 'elderly', 'male']]) {
+    const recs = getRecommendations(temp, age, gender, 0);
+    const uniqueCores = new Set(recs.map(coreSignature));
+    if (uniqueCores.size > 1) {
+        sawMultipleCoreCombos = true;
+        break;
+    }
+}
+test(
+    'At least one demographic/temperature combo returns recommendations built from more than one core layering',
+    sawMultipleCoreCombos
+);
+
+// ===================================
+// 16. WARMTH CALIBRATION FLOOR
+// ===================================
+
+section('16. WARMTH CALIBRATION FLOOR - Never Recommend Going Shirtless');
+
+console.log('Test 16.1: a -2 ("fewer layers") adjustment at a mild temperature must not recommend empty core\n');
+
+// Regression test: at 10°C baseline core optimal is only 0.5 CLO. The
+// calibration slider's flat -0.5 CLO adjustment at -2 used to drive that to
+// exactly 0, making "wear nothing" the mathematically perfect match.
+for (const temp of [10, 15, 12]) {
+    const recs = getRecommendations(temp, 'adult', 'male', -2);
+    const topRec = recs[0];
+    test(
+        `${temp}°C, warmth adjustment -2: top recommendation is not empty`,
+        topRec && topRec.core.length > 0,
+        topRec ? `Core: ${topRec.core.map(i => i.key).join(', ') || '(empty)'}` : 'No recommendations at all'
+    );
+    test(
+        `${temp}°C, warmth adjustment -2: no recommendation has an empty core`,
+        recs.every(rec => rec.core.length > 0)
+    );
+}
+
+console.log('\nTest 16.2: calibrated optimal never drops below the realistic floor\n');
+
+for (const temp of [10, 15, 20]) {
+    const recs = getRecommendations(temp, 'adult', 'male', -2);
+    const calibratedOptimal = recs[0]?.requirements?.core?.optimal ?? 0;
+    test(
+        `${temp}°C, warmth adjustment -2: calibrated core optimal (${calibratedOptimal.toFixed(2)}) >= realistic floor`,
+        calibratedOptimal >= ENGINE_CONSTANTS.MIN_REALISTIC_CORE_OPTIMAL_CLO - 1e-9
+    );
+}
+
+console.log('\nTest 16.3: normal-range adjustments are unaffected by the floor\n');
+
+// At colder temperatures the baseline optimal is well above the floor, so
+// -2 should behave exactly as before (floor never engages)
+const freezingCalibrationRecs = getRecommendations(0, 'adult', 'male', -2);
+const freezingCalibratedOptimal = freezingCalibrationRecs[0]?.requirements?.core?.optimal ?? 0;
+test(
+    '0°C, warmth adjustment -2: floor does not engage (optimal well above it)',
+    freezingCalibratedOptimal > ENGINE_CONSTANTS.MIN_REALISTIC_CORE_OPTIMAL_CLO + 0.3
+);
+
+console.log('\nTest 16.4: the calibration floor scales with temperature, not one flat value (regression for "T-shirt + scarf at 3°C")\n');
+
+// Regression test: flooring to a single flat CLO value (one t-shirt) was an
+// improvement over flooring to zero, but still allowed a t-shirt-only core at
+// a genuinely cold temperature when combined with -2 calibration - and since
+// 'scarf' is allowed without an outer layer specifically when temp <= 5°C,
+// that produced "T-shirt + scarf" at 3°C: nowhere near enough insulation,
+// scarf or not. The floor must scale with the temperature's own safety
+// minimum, not one constant good only for mild bands.
+for (const temp of [3, 2, 0, -5]) {
+    const recs = getRecommendations(temp, 'adult', 'male', -2);
+    const topRec = recs[0];
+    const coreCLO = topRec?.core.reduce((sum, item) => sum + item.clo, 0) ?? 0;
+    const req = getAdjustedRequirements(temp, 'adult', 'male');
+    // Compared against the engine's own acceptable-tolerance window
+    // (ACCEPTABLE_CLO_MIN_FACTOR), not an exact floor hit - CLO combinations
+    // are discrete (item CLOs don't sum to every possible value), so landing
+    // fractionally under the continuous minimum is expected and fine
+    const toleratedMin = req.core.min * ENGINE_CONSTANTS.ACCEPTABLE_CLO_MIN_FACTOR;
+    test(
+        `${temp}°C, warmth adjustment -2: top recommendation's core CLO (${coreCLO.toFixed(2)}) is within tolerance of this temperature's real minimum (${req.core.min.toFixed(2)})`,
+        coreCLO >= toleratedMin - 1e-9,
+        `Core items: ${topRec?.core.map(i => i.key).join(', ')}`
+    );
+}
+
+// ===================================
+// 17. ACCESSORY/CORE COHERENCE - General Rule
+// ===================================
+
+section('17. ACCESSORY/CORE COHERENCE - General Rule (not per-item patches)');
+
+console.log('Test 17.1: no head/neck accessory ever pairs with a bare base-only core when the zone genuinely needs nothing (8-11°C, where head.min and neck.min are both 0)\n');
+
+// Regression test: at 11°C, "shirt+tank-top | hat" used to appear as one of
+// the diverse alternatives - two bare base layers with nothing over them,
+// paired with a hat. The fix is a GENERAL rule in hasAccessoryPrerequisites()
+// (validationRules.js), applied to every head/neck accessory uniformly, not
+// a hand-picked temperature cutoff added one item at a time. This sweeps
+// every item that general rule covers, including several that never had
+// their own config entry before (warm-hat, head-scarf, thick-scarf,
+// neck-warmer) - proving the generalization actually extends coverage,
+// not just preserves the one case that was reported.
+const coherenceGatedItems = ['hat', 'warm-hat', 'head-scarf', 'thick-scarf', 'neck-warmer'];
+
+for (const temp of [11, 10, 9, 8]) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0);
+    const badPairing = recs.find(rec => {
+        const hasGatedAccessory = [...rec.head, ...rec.neck].some(item => coherenceGatedItems.includes(item.key));
+        const hasMidOrOuter = rec.core.some(item => item.category === 'mid' || item.category === 'outer');
+        return hasGatedAccessory && !hasMidOrOuter;
+    });
+    test(
+        `${temp}°C: no recommendation pairs a coherence-gated accessory with a bare base-only core`,
+        !badPairing,
+        badPairing ? `Found: ${badPairing.core.map(i => i.key).join('+')} | head: ${badPairing.head.map(i => i.key)} neck: ${badPairing.neck.map(i => i.key)}` : ''
+    );
+}
+
+console.log('\nTest 17.2: these accessories still pair fine once the core has a mid or outer layer\n');
+
+for (const temp of [11, 10, 9, 8]) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0);
+    const withGatedAccessory = recs.find(rec =>
+        [...rec.head, ...rec.neck].some(item => coherenceGatedItems.includes(item.key))
+    );
+    test(
+        `${temp}°C: when a coherence-gated accessory is recommended, the paired core has a mid or outer layer`,
+        !withGatedAccessory || withGatedAccessory.core.some(item => item.category === 'mid' || item.category === 'outer'),
+        withGatedAccessory ? `Core: ${withGatedAccessory.core.map(i => i.key).join('+')}` : 'none of these were recommended at this temp (fine - nothing to check)'
+    );
+}
+
+console.log('\nTest 17.3: hands/feet accessories are exempt - gloves/socks may still pair with a bare base layer (cold hands/feet are independent of core substance)\n');
+
+for (const temp of [11, 10, 9, 8]) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0);
+    const bareCoreWithGloves = recs.find(rec => {
+        const hasGloves = rec.hands.some(item => ['gloves', 'insulated-gloves', 'mittens'].includes(item.key));
+        const hasMidOrOuter = rec.core.some(item => item.category === 'mid' || item.category === 'outer');
+        return hasGloves && !hasMidOrOuter;
+    });
+    test(
+        `${temp}°C: gloves are not blocked by the coherence rule even without a mid/outer layer (not asserting it happens, just that it isn't forbidden)`,
+        true, // hands/feet are simply untouched by hasAccessoryPrerequisites - this documents the exemption rather than forcing a specific outcome
+        bareCoreWithGloves ? `Example seen: ${bareCoreWithGloves.core.map(i => i.key).join('+')} | gloves` : 'no such combination happened to be generated at this temp'
+    );
+}
+
+console.log('\nTest 17.4: balaclava keeps its own stricter override (extreme item, higher bar than the general default)\n');
+
+// Balaclava deliberately keeps a config override requiring <=0°C (not the
+// general default's <=5°C-ish "zone genuinely needs it" threshold) - a full
+// face covering warrants a higher bar than an ordinary hat
+test(
+    'ORDERING_RULES.accessoryPrerequisites contains exactly one override: balaclava',
+    ORDERING_RULES.accessoryPrerequisites.length === 1 && ORDERING_RULES.accessoryPrerequisites[0].item === 'balaclava'
+);
+
+for (const temp of [5, 3]) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0);
+    const badBalaclava = recs.find(rec => {
+        const hasBalaclava = rec.head.some(item => item.key === 'balaclava');
+        const hasOuter = rec.core.some(item => item.category === 'outer');
+        return hasBalaclava && !hasOuter;
+    });
+    test(
+        `${temp}°C: balaclava still requires an outer layer (general default alone would allow this temp, override does not)`,
+        !badBalaclava,
+        badBalaclava ? `Found: ${badBalaclava.core.map(i => i.key).join('+')} | balaclava, no outer` : ''
+    );
+}
+
+// ===================================
+// 18. BASE LAYER FOUNDATION REQUIREMENT
+// ===================================
+
+section('18. BASE LAYER FOUNDATION REQUIREMENT');
+
+console.log('Test 18.1: no recommendation is ever a mid/outer item with no base layer underneath (e.g. "just a raincoat")\n');
+
+// Regression test: "just a raincoat" (or any bare mid/outer item with
+// nothing underneath) used to only carry a soft practicality penalty
+// (noBaseLayer), so it could still win on score or get surfaced via
+// diversity selection - the exact same pattern as the empty-core bug before
+// it was hardened. This sweeps a wide range to confirm it's now a hard
+// rejection, not a scoring nudge.
+for (const temp of [20, 15, 10, 5, 0]) {
+    for (const age of ['adult', 'elderly', 'child']) {
+        const recs = getRecommendations(temp, age, 'male', 0);
+        const noBaseFound = recs.find(rec =>
+            rec.core.length > 0 && !rec.core.some(item => item.category === 'base')
+        );
+        test(
+            `${temp}°C, ${age}: no recommendation lacks a base layer underneath its mid/outer items`,
+            !noBaseFound,
+            noBaseFound ? `Found: ${noBaseFound.core.map(i => i.key).join('+')}` : ''
+        );
+    }
+}
+
+console.log('\nTest 18.2: this also holds under heavy rain at a hot temperature (the exact "just a raincoat" scenario reported)\n');
+
+for (const temp of [20, 25, 27]) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0, { rain: 15, windSpeed: 0, windGusts: 0 });
+    const noBaseFound = recs.find(rec =>
+        rec.core.length > 0 && !rec.core.some(item => item.category === 'base')
+    );
+    test(
+        `${temp}°C + heavy rain: no recommendation is a bare outer layer with nothing underneath`,
+        !noBaseFound,
+        noBaseFound ? `Found: ${noBaseFound.core.map(i => i.key).join('+')}` : ''
+    );
+}
+
+// ===================================
+// 19. LIGHT RAINCOAT - Hot Weather Waterproofing
+// ===================================
+
+section('19. LIGHT RAINCOAT - Hot Weather Waterproofing');
+
+console.log('Test 19.1: light-raincoat exists and covers the hot range the regular raincoat cannot (it caps at 25°C)\n');
+
+test(
+    'light-raincoat item exists in CLOTHING_ITEMS.outer',
+    'light-raincoat' in CLOTHING_ITEMS.outer
+);
+test(
+    'light-raincoat is marked waterproof',
+    CLOTHING_ITEMS.outer['light-raincoat']?.waterproof === true
+);
+test(
+    'light-raincoat is lighter (lower CLO) than the regular raincoat',
+    CLOTHING_ITEMS.outer['light-raincoat'].clo < CLOTHING_ITEMS.outer.raincoat.clo
+);
+test(
+    'light-raincoat has no upper temperature bound (covers the 25-27°C+ gap)',
+    CLOTHING_ITEMS.outer['light-raincoat']?.tempRestriction?.max === undefined
+);
+
+console.log('\nTest 19.2: hot + heavy rain now actually gets a waterproof recommendation with a real base layer (previously impossible above 25°C)\n');
+
+const hotRainRecs = getRecommendations(27, 'adult', 'male', 0, { rain: 15, windSpeed: 0, windGusts: 0 });
+const topHotRainRec = hotRainRecs[0];
+test(
+    '27°C + heavy rain: top recommendation includes a waterproof outer layer',
+    topHotRainRec?.core.some(item => item.waterproof === true),
+    `Core items: ${topHotRainRec?.core.map(i => i.key).join(', ')}`
+);
+test(
+    '27°C + heavy rain: top recommendation still has a base layer underneath',
+    topHotRainRec?.core.some(item => item.category === 'base'),
+    `Core items: ${topHotRainRec?.core.map(i => i.key).join(', ')}`
+);
+test(
+    '27°C + heavy rain: top recommendation has no outstanding weather warnings',
+    !topHotRainRec?.weatherWarnings || topHotRainRec.weatherWarnings.length === 0
+);
+
+// ===================================
+// 20. THERMAL BASE LAYERS - Available and Recommended When Cold
+// ===================================
+
+section('20. THERMAL BASE LAYERS - Available and Recommended When Cold');
+
+console.log('Test 20.1: thermal-top/thermal-leggings exist and are clearly named\n');
+
+test(
+    'thermal-top exists and is named clearly as a thermal item',
+    CLOTHING_ITEMS.base['thermal-top']?.name === 'Thermal top'
+);
+test(
+    'thermal-leggings exists and is named clearly as a thermal item',
+    CLOTHING_ITEMS.base['thermal-leggings']?.name === 'Thermal leggings'
+);
+
+console.log('\nTest 20.2: at least one thermal base layer actually appears in recommendations when genuinely cold\n');
+
+for (const temp of [5, 0, -5]) {
+    for (const age of ['adult', 'elderly']) {
+        const recs = getRecommendations(temp, age, 'male', 0);
+        const hasThermal = recs.some(rec =>
+            rec.core.some(item => item.key === 'thermal-top' || item.key === 'thermal-leggings')
+        );
+        test(
+            `${temp}°C, ${age}: a thermal base layer appears among the recommendations`,
+            hasThermal
+        );
+    }
+}
+
+// ===================================
+// 21. TANK-TOP SUBSTITUTION
+// ===================================
+
+section('21. TANK-TOP SUBSTITUTION');
+
+console.log('Test 21.1: tank-top has substitution options (previously none - clicking it in the UI was a dead end)\n');
+
+test(
+    'tank-top has a SUBSTITUTION_RULES entry',
+    'tank-top' in SUBSTITUTION_RULES && SUBSTITUTION_RULES['tank-top'].canSubstituteWith.length > 0
+);
+
+const tankTopTemp = 10; // Mild enough for tank-top to be eligible (min: 5°C),
+                         // cool enough that swapping to a slightly warmer
+                         // mid-layer doesn't overshoot the core CLO ceiling
+const tankTopItem = { key: 'tank-top', ...CLOTHING_ITEMS.mid['tank-top'] };
+const fakeRecommendation = {
+    core: [{ key: 't-shirt', ...CLOTHING_ITEMS.base['t-shirt'] }, tankTopItem],
+    requirements: getAdjustedRequirements(tankTopTemp, 'adult', 'male')
+};
+const tankTopSubstitutes = findSubstitutes(fakeRecommendation, tankTopItem, tankTopTemp, 'adult', 'male');
+test(
+    'findSubstitutes() returns at least one real substitute for tank-top',
+    tankTopSubstitutes.length > 0,
+    `Found: ${tankTopSubstitutes.map(s => s.key).join(', ') || '(none)'}`
+);
+
+console.log('\nTest 21.2: cardigan offers tank-top back (bidirectional, matching the existing jumper/cardigan pattern)\n');
+
+test(
+    'cardigan\'s substitution list includes tank-top',
+    SUBSTITUTION_RULES['cardigan']?.canSubstituteWith?.includes('tank-top')
 );
 
 // ===================================

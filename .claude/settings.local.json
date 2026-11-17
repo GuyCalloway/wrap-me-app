@@ -27,7 +27,9 @@
       "Bash(npx cap run android)",
       "Bash(npx cap:*)",
       "Bash(wc:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(./gradlew bundleRelease:*)",
+      "Bash(/usr/libexec/java_home:*)"
     ],
     "deny": [],
     "ask": []

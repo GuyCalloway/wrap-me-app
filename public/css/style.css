@@ -71,8 +71,40 @@
     font-weight: 400;
     color: var(--text-secondary);
     margin: 0;
-    margin-left: auto;
     white-space: nowrap;
+}
+
+.install-app-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 400;
+    border-radius: 1rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.install-app-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+    .install-app-btn {
+        font-size: 0;
+        padding: 0.5rem 0.625rem;
+    }
+
+    .install-app-btn span {
+        font-size: 1.1rem;
+    }
 }
 
 @media (max-width: 640px) {
@@ -220,6 +252,50 @@ a:focus-visible,
 .temp-unit {
     font-size: 2rem;
     opacity: 0.4;
+}
+
+.rain-select {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.rain-select-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.rain-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.rain-option {
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border);
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-family: inherit;
+    padding: 0.5rem 0.875rem;
+    cursor: pointer;
+    border-radius: 1rem;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.rain-option:hover {
+    border-color: var(--accent);
+}
+
+.rain-option[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
 }
 
 .temp-slider-row {
@@ -2169,6 +2245,37 @@ a,
     margin-top: 0.5rem;
 }
 
+.install-steps {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: install-step;
+}
+
+.install-steps li {
+    padding: 0.5rem 0 0.5rem 2.25rem;
+    position: relative;
+    color: var(--text-primary);
+    line-height: 1.6;
+    counter-increment: install-step;
+}
+
+.install-steps li::before {
+    content: counter(install-step);
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .sources-list {
     list-style: none;
     padding-left: 0;
@@ -2286,10 +2393,14 @@ a,
     opacity: 0.7;
 }
 
-.warmth-current-value {
+/* Sits on its own line below the track and the Less/More labels, well clear
+   of the thumb at any position, so it never gets covered while dragging */
+.warmth-custom-note {
+    margin-top: 0.75rem;
+    text-align: center;
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--text-primary);
+    color: var(--accent);
 }
 
 /* Dark mode */

@@ -3,7 +3,7 @@
  * Contains all validation logic for clothing combinations
  */
 
-import { ORDERING_RULES, VALIDATION_CONSTANTS, TEMP_CONSTANTS, GENERATION_RULES } from './config.js';
+import { ORDERING_RULES, VALIDATION_CONSTANTS, TEMP_CONSTANTS, GENERATION_RULES, HEAVY_MID_LAYERS } from './config.js';
 
 /**
  * Get maximum allowed CLO for mid-layers based on outer layer
@@ -97,20 +97,24 @@ export function hasRequiredCompanions(allCoreItems) {
  * Check if items are in correct positions
  */
 export function hasCorrectPositions(coreItems) {
-    const positionRules = ORDERING_RULES.positions || [];
+    const positionRules = ORDERING_RULES.positionConstraints || [];
 
     for (const rule of positionRules) {
-        const itemIndex = coreItems.findIndex(item => item.key === rule.item);
-        if (itemIndex === -1) continue;
+        // Filter to only items in the same category as the rule
+        const categoryItems = coreItems.filter(item => item.category === rule.category);
+        const itemIndex = categoryItems.findIndex(item => item.key === rule.item);
 
-        if (rule.mustBeLast && itemIndex !== coreItems.length - 1) {
+        if (itemIndex === -1) continue; // Item not present in this category
+
+        // Use 'mustBe' property from config (values: 'first', 'last')
+        if (rule.mustBe === 'last' && itemIndex !== categoryItems.length - 1) {
             return {
                 valid: false,
                 reason: `${rule.item} must be last in ${rule.category}`
             };
         }
 
-        if (rule.mustBeFirst && itemIndex !== 0) {
+        if (rule.mustBe === 'first' && itemIndex !== 0) {
             return {
                 valid: false,
                 reason: `${rule.item} must be first in ${rule.category}`
@@ -160,17 +164,100 @@ export function hasValidBaseLayers(baseItems, maxBaseLayers, temp) {
 
 /**
  * Check for too many heavy mid-layers
+ * Uses HEAVY_MID_LAYERS constant from config for maintainability
  */
 export function hasTooManyHeavyMidLayers(midItems) {
-    const heavyItems = midItems.filter(item =>
-        item.key === 'fleece' || item.key === 'thick-jumper'
-    );
+    const heavyItems = midItems.filter(item => HEAVY_MID_LAYERS.includes(item.key));
 
     if (heavyItems.length > 1) {
+        const heavyItemNames = heavyItems.map(i => i.name).join(', ');
         return {
             valid: false,
-            reason: 'Too many heavy mid-layers (fleece/thick jumper)'
+            reason: `Too many heavy mid-layers (${heavyItemNames})`
         };
+    }
+
+    return { valid: true };
+}
+
+/**
+ * Check if accessories are coherent with the rest of the combination
+ * Prevents counter-intuitive combinations (e.g., scarf or hat worn with
+ * nothing but bare base layers) using ONE general, data-driven rule rather
+ * than a hand-picked temperature cutoff per item.
+ *
+ * General rule (applies to every head/neck accessory): an accessory signals
+ * "dressing for cold exposure", so it's only coherent if EITHER
+ *   (a) the core actually has a mid or outer layer (real substance), OR
+ *   (b) it's genuinely cold enough for THIS person that the zone's own
+ *       computed requirement (already age/gender-adjusted, from the same
+ *       requirements object driving the rest of the recommendation) says
+ *       the zone needs more than zero insulation.
+ * This means an elderly person's threshold is automatically different from
+ * an adult's without anyone hand-coding a separate number per item.
+ *
+ * hands/feet accessories are exempt - cold hands/feet are an independent
+ * physiological concern (people reasonably wear gloves with just a t-shirt),
+ * not tied to how substantial the core layering looks.
+ *
+ * ORDERING_RULES.accessoryPrerequisites is kept only for items that need to
+ * be STRICTER than this general default (e.g. balaclava, an extreme item
+ * that shouldn't follow the same bar as an ordinary hat or scarf).
+ */
+export function hasAccessoryPrerequisites(allItems, temp, requirements = null) {
+    const hasOuter = allItems.some(item => item.category === 'outer');
+    const hasMid = allItems.some(item => item.category === 'mid');
+    const hasSubstantialCore = hasOuter || hasMid;
+
+    const coherenceGatedZones = ['head', 'neck'];
+    const accessories = allItems.filter(item => item.zone && coherenceGatedZones.includes(item.zone));
+    const overrides = ORDERING_RULES.accessoryPrerequisites || [];
+
+    for (const accessory of accessories) {
+        const override = overrides.find(o => o.item === accessory.key);
+
+        if (override) {
+            const overrideResult = checkOverridePrerequisite(override, hasOuter, hasMid, temp);
+            if (!overrideResult.valid) return overrideResult;
+            continue; // Override fully replaces the general rule for this item
+        }
+
+        if (hasSubstantialCore) continue;
+
+        const zoneRequirement = requirements?.[accessory.zone];
+        const zoneGenuinelyNeeded = zoneRequirement ? zoneRequirement.min > 0 : false;
+        if (zoneGenuinelyNeeded) continue;
+
+        return {
+            valid: false,
+            reason: `${accessory.name} paired with only bare base layers reads as inconsistent - either add a layer or it isn't cold enough (for this profile) to need one`
+        };
+    }
+
+    return { valid: true };
+}
+
+/**
+ * Evaluates a stricter, item-specific override from ORDERING_RULES.accessoryPrerequisites
+ */
+function checkOverridePrerequisite(override, hasOuter, hasMid, temp) {
+    const { requires, reason } = override;
+
+    if (requires.anyOf) {
+        const satisfied = requires.anyOf.some(condition => {
+            if (condition.hasOuter === true && hasOuter) return true;
+            if (condition.hasMid === true && hasMid) return true;
+            if (condition.temp) {
+                const { min, max } = condition.temp;
+                return (min === undefined || temp >= min) && (max === undefined || temp <= max);
+            }
+            return false;
+        });
+        if (!satisfied) return { valid: false, reason };
+    }
+
+    if (requires.hasOuter === true && !hasOuter) {
+        return { valid: false, reason };
     }
 
     return { valid: true };

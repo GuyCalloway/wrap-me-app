@@ -47,6 +47,8 @@ android/local.properties
 android/key.properties
 android/*.keystore
 android/*.jks
+*.keystore
+*.jks
 android/app/release/
 android/app/debug/
 android/.idea/

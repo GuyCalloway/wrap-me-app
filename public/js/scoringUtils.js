@@ -52,10 +52,11 @@ function calculateLayeringGapPenalty(combination) {
         }
     }
 
-    // Penalty for no base layer (foundation requirement)
-    if (categories.base === 0 && combination.core.length > 0) {
-        penalty += PRACTICALITY_WEIGHTS.noBaseLayer;
-    }
+    // NOTE: "no base layer" used to be a soft penalty here, but a combination
+    // reaching this function has already passed isValidCombination() in
+    // engine.js, which now hard-rejects any mid/outer item with no base layer
+    // underneath - so categories.base === 0 can no longer happen for a combo
+    // that gets this far. Removed rather than left as dead code.
 
     return penalty;
 }
@@ -234,12 +235,13 @@ export function normalizePracticalityScore(rawScore) {
  * Normalize weather score to 0-100 range
  *
  * Mathematical basis:
- * - Raw weather scores range from 0-150 points
+ * - Raw weather scores range from 0-170 points
  *   - No protection: 0 points (perfect)
- *   - Light rain, no resistance: +30 points
- *   - Heavy rain, no waterproofing: +100 points
+ *   - Light rain, no water resistance: +30 points
+ *   - Moderate rain, no waterproofing: +80 points
+ *   - Heavy rain, no waterproofing: +120 points
  *   - Wind, no wind protection: +50 points
- * - MAX_PENALTY: 150 (worst case: heavy rain + wind, no protection)
+ * - MAX_PENALTY: 170 (worst case: heavy rain + wind, no protection)
  *
  * Rationale: Weather appropriateness is critical for safety but should
  * not completely override practicality. Normalization ensures balanced
@@ -249,7 +251,7 @@ export function normalizePracticalityScore(rawScore) {
  * @returns {number} Normalized score (0-100, lower is better)
  */
 export function normalizeWeatherScore(rawScore) {
-    const MAX_PENALTY = 150;
+    const MAX_PENALTY = 170;
 
     // Clamp to max
     const clampedScore = Math.min(rawScore, MAX_PENALTY);
