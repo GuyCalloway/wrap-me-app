@@ -26,6 +26,7 @@ import {
     AGE_CATEGORY_LABELS,
     GENDER_DISPLAY_LABELS,
     INDOOR_MODE_CONSTANTS,
+    INDOOR_FEEL_HINTS,
     INDOOR_SAFETY_TIPS,
     INDOOR_SAFETY_WARNING,
     RAIN_LEVELS
@@ -165,6 +166,7 @@ function initializeApp() {
             state.temperature = parseFloat(e.target.value);
             tempValue.textContent = state.temperature;
             tempSlider.setAttribute('aria-valuetext', `${state.temperature} degrees Celsius`);
+            if (state.context === 'indoor') highlightIndoorFeelRow(state.temperature);
         });
     }
 
@@ -344,6 +346,36 @@ function changeTemperature() {
 }
 
 /**
+ * Builds the static indoor "feels like" reference table once. All bands stay
+ * visible together (rather than a single line whose text changes under the
+ * user) so people without a thermometer can place their slider value against
+ * the full scale, not just whatever one description happens to be showing.
+ */
+function buildIndoorFeelTable() {
+    const tbody = document.getElementById('indoorFeelTableBody');
+    if (!tbody || tbody.childElementCount) return; // already built
+    tbody.innerHTML = INDOOR_FEEL_HINTS.map(band => `
+        <tr class="indoor-feel-row" data-min="${band.min}">
+            <td class="indoor-feel-range">${band.range}</td>
+            <td class="indoor-feel-desc">${band.text}</td>
+        </tr>
+    `).join('');
+}
+
+/**
+ * Highlights whichever row of the indoor feel table matches the current
+ * slider value, as a convenience on top of the always-visible table.
+ */
+function highlightIndoorFeelRow(temp) {
+    const tbody = document.getElementById('indoorFeelTableBody');
+    if (!tbody) return;
+    const band = INDOOR_FEEL_HINTS.find(b => temp >= b.min);
+    tbody.querySelectorAll('.indoor-feel-row').forEach(row => {
+        row.classList.toggle('active', band && parseFloat(row.dataset.min) === band.min);
+    });
+}
+
+/**
  * Switches between outdoor-weather mode and indoor "no heating / power cut" mode.
  * Indoor mode hides the address/weather lookup (irrelevant for an indoor reading),
  * re-ranges the manual slider to realistic indoor temperatures, and tells the
@@ -394,6 +426,11 @@ function setIndoorMode(isIndoor) {
     const maxLabel = document.getElementById('tempSliderMaxLabel');
     if (minLabel) minLabel.textContent = `${isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MIN : TEMP_SLIDER_MIN}°C`;
     if (maxLabel) maxLabel.textContent = `${isIndoor ? INDOOR_MODE_CONSTANTS.SLIDER_MAX : TEMP_SLIDER_MAX}°C`;
+
+    const feelTable = document.getElementById('indoorFeelTable');
+    if (isIndoor) buildIndoorFeelTable();
+    feelTable?.classList.toggle('hidden', !isIndoor);
+    if (isIndoor) highlightIndoorFeelRow(state.temperature);
 
     // Rain is irrelevant indoors - hide the picker (engine also force-skips
     // weather scoring in indoor mode regardless, this just matches the UI)

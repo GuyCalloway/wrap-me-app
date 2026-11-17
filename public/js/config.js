@@ -1189,6 +1189,22 @@ export const INDOOR_MODE_CONSTANTS = {
 };
 
 /**
+ * Relatable reference points for the indoor slider, since most people have
+ * no thermometer and can't translate "13°C" into a felt sensation on their
+ * own. Rendered as a static table (not a single line that changes under the
+ * user) so every band stays visible at once; `min` is also used to highlight
+ * whichever row matches the current slider value. Ordered highest-first.
+ */
+export const INDOOR_FEEL_HINTS = [
+    { min: 18, range: '18°C+', text: 'Feels normal - a comfortably heated room' },
+    { min: 15, range: '15-17°C', text: 'Feels mild - cardigan weather, heating just switched off' },
+    { min: 11, range: '11-14°C', text: 'Feels chilly - a room with no heating on a cold day' },
+    { min: 7, range: '7-10°C', text: 'Feels cold - an unheated spare room in winter' },
+    { min: 3, range: '3-6°C', text: 'Feels very cold - a cold garage or porch' },
+    { min: -Infinity, range: 'Below 3°C', text: 'Feels freezing - as cold as a fridge' }
+];
+
+/**
  * Non-clothing safety guidance for indoor mode, keyed by the same alert
  * severity the engine already produces (green/yellow/amber/red)
  */

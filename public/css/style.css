@@ -783,6 +783,55 @@ input[type="range"]::-moz-range-thumb {
     opacity: 0.6;
 }
 
+/* Relatable "feels like" reference table shown above the indoor slider, so
+   people without a thermometer can place their value on a real-world scale.
+   Kept fully visible (all bands at once) rather than a single line of text
+   that changes under the user as they drag. */
+.indoor-feel-table {
+    width: 100%;
+    max-width: 420px;
+    margin: 0.75rem auto 1.25rem;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.indoor-feel-row td {
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.4;
+}
+
+.indoor-feel-row:first-child td {
+    border-top: none;
+}
+
+.indoor-feel-range {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-primary);
+    width: 1%;
+}
+
+.indoor-feel-desc {
+    color: var(--text-secondary);
+}
+
+.indoor-feel-row.active {
+    background: #fed7aa;
+}
+
+.indoor-feel-row.active td {
+    color: #7c2d12;
+}
+
+.indoor-feel-row.active .indoor-feel-range {
+    color: #7c2d12;
+}
+
 .indoor-safety-panel {
     background: var(--bg-secondary);
     border: 1.5px solid var(--border);
@@ -848,6 +897,15 @@ input[type="range"]::-moz-range-thumb {
 
     .indoor-mode-banner {
         background: #7c2d12;
+        color: #fed7aa;
+    }
+
+    .indoor-feel-row.active {
+        background: #7c2d12;
+    }
+
+    .indoor-feel-row.active td,
+    .indoor-feel-row.active .indoor-feel-range {
         color: #fed7aa;
     }
 
