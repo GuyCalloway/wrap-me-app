@@ -2,6 +2,8 @@
 set -e
 set -x
 
+brew install node
+
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
 npm install
