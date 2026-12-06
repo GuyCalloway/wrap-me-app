@@ -54,7 +54,12 @@ export const CLOTHING_ITEMS = {
             file: 'base/thermal-leggings.png',
             category: 'base',
             zone: 'core',
-            tempRestriction: { max: 15 }  // Too warm above 15°C
+            tempRestriction: { max: 15 },  // Too warm above 15°C
+            bodyPart: 'legs'  // Doesn't cover the torso - see hasValidBaseLayers'
+                              // torso-base-layer check, which stops this alone
+                              // being treated as "a base layer" for a mid/outer
+                              // item (e.g. "Thermal leggings + Coat" would
+                              // otherwise mean a bare chest under the coat)
         },
         'pyjama-bottoms': {
             clo: 0.3,
@@ -62,7 +67,8 @@ export const CLOTHING_ITEMS = {
             file: 'base/pyjama-bottoms.png',
             category: 'base',
             zone: 'core',
-            tempRestriction: { max: 0 }  // Only suggest below 0°C
+            tempRestriction: { max: 0 },  // Only suggest below 0°C
+            bodyPart: 'legs'  // Same rationale as thermal-leggings above
         }
     },
 
@@ -177,7 +183,10 @@ export const CLOTHING_ITEMS = {
             zone: 'core',
             tempRestriction: { min: 0, max: 25 },  // Rain gear, not cold-weather gear
             waterproof: true,  // Full waterproof protection without winter-coat's bulk/warmth
-            windproof: true
+            windproof: true,
+            rainGear: true  // Exists specifically for rain - deprioritized vs. a general
+                             // jacket/coat of similar warmth when it isn't actually raining
+                             // (see DRY_WEATHER_RAIN_GEAR_PENALTY)
         },
         'light-raincoat': {
             clo: 0.05,  // Realistic for a thin packable shell/poncho - it's
@@ -194,7 +203,8 @@ export const CLOTHING_ITEMS = {
                                             // no waterproof option at all; this is the thin,
                                             // packable alternative for that range
             waterproof: true,
-            windproof: false  // A thin packable shell/poncho doesn't block wind the way a proper raincoat does
+            windproof: false,  // A thin packable shell/poncho doesn't block wind the way a proper raincoat does
+            rainGear: true  // Same rain-only rationale as 'raincoat' above
         },
         'tweed-jacket': {
             clo: 0.35,
@@ -203,7 +213,11 @@ export const CLOTHING_ITEMS = {
             category: 'outer',
             zone: 'core',
             tempRestriction: { min: 5, max: 18 },  // Mild weather jacket
-            // Rare item for any age/gender - deprioritized via ITEM_FREQUENCY, not age/gender-gated
+            // Most people don't own one - the ITEM_FREQUENCY penalty alone wasn't
+            // enough to stop it winning on CLO-fit alone (same issue as tank-top).
+            // Gated to the 80+ age bracket for men, where it's a more plausible
+            // item to actually own and wear.
+            ageRestriction: { min: 80, gender: 'male' },
             windproof: true
         }
     },
@@ -216,7 +230,17 @@ export const CLOTHING_ITEMS = {
             file: 'accessories/cap.svg',
             category: 'accessory',
             zone: 'head',
-            generationRestriction: { min: 15 }  // Only generate as primary suggestion above 15°C
+            generationRestriction: { min: 15 },  // Only offered above 15°C
+            // The head zone's CLO requirement is exactly 0 for the whole 15°C+
+            // range (no insulation is needed once it's warm), so without this,
+            // cap could never actually be generated: "recommend nothing" always
+            // ties-or-beats "recommend 0.04 CLO of cap" on pure CLO-fit, and
+            // generateZoneCombinations short-circuits to an empty-only result
+            // whenever a zone's max requirement is 0. This flag makes it offer
+            // itself as an alternative anyway (surfaced via diverse-combination
+            // selection) since its purpose - sun/light coverage - isn't about
+            // warmth at all and was never going to win a warmth contest.
+            offersWhenNoRequirement: true
             // Available as substitution at all temperatures
         },
         'hat': {
@@ -309,7 +333,10 @@ export const CLOTHING_ITEMS = {
             file: 'accessories/thick-socks.png',
             category: 'accessory',
             zone: 'feet',
-            tempRestriction: { max: 3 }  // Only suggest at 3°C and below
+            tempRestriction: { max: 9 }  // feet CLO requirement is nonzero up to ~10°C
+                                          // (interpolated from TEMP_REQUIREMENTS); a max of
+                                          // 3 left a 4-9°C gap where feet "wanted" a little
+                                          // warmth but no sock item was ever eligible
         },
         'thermal-socks': {
             clo: 0.06,
@@ -317,7 +344,7 @@ export const CLOTHING_ITEMS = {
             file: 'accessories/thermal-socks.png',
             category: 'accessory',
             zone: 'feet',
-            tempRestriction: { max: 3 }  // Only suggest at 3°C and below
+            tempRestriction: { max: 9 }  // See thick-socks above
         },
         'double-socks': {
             clo: 0.05,
@@ -325,7 +352,7 @@ export const CLOTHING_ITEMS = {
             file: 'accessories/thick-socks.png',
             category: 'accessory',
             zone: 'feet',
-            tempRestriction: { max: 3 }  // Only suggest at 3°C and below
+            tempRestriction: { max: 9 }  // See thick-socks above
         }
     }
 };
@@ -478,7 +505,7 @@ export const ITEM_FREQUENCY = {
     'heavy-winter-coat': 0.4,
     'raincoat': 0.6,
     'light-raincoat': 0.4,
-    'tweed-jacket': 0.2,         // Rare item for any age/gender
+    'tweed-jacket': 0.2,         // Rare item - now also gated to 80+ men via ageRestriction
     'tank-top': 0.2,             // Rare item for any age/gender
     'cap': 0.9,
     'hat': 0.8,
@@ -545,6 +572,22 @@ export const ORDERING_RULES = {
             category: 'base',
             mustHaveOtherInCategory: true,
             reason: 'Vest cannot be worn alone'
+        }
+    ],
+
+    // Items that require a specific companion in ANOTHER category (unlike
+    // requiresCompanion above, which only checks for "any other item in the
+    // same category"). Added for tank-top: a sleeveless mid-layer worn over
+    // a short-sleeve t-shirt leaves the arms bare either way, so it needs a
+    // long-sleeved base layer underneath to actually add coverage - matching
+    // how a tank top/sweater vest is normally worn over a long-sleeve shirt.
+    crossCategoryCompanion: [
+        {
+            item: 'tank-top',
+            itemCategory: 'mid',
+            requiresCategory: 'base',
+            anyOf: ['shirt', 'thermal-top'],
+            reason: 'Tank top needs a long-sleeved base layer (long-sleeve shirt or thermal top) underneath - pairing it with just a t-shirt leaves the arms uncovered either way'
         }
     ],
 
@@ -1030,6 +1073,23 @@ export const ENGINE_CONSTANTS = {
      * hypothermia risk by 60% in cold, windy conditions.
      */
     COLD_WEATHER_OUTER_LAYER_BONUS: -50,
+
+    /**
+     * DRY_WEATHER_RAIN_GEAR_PENALTY: 20 points
+     * Mathematical basis:
+     * - Typical CLO deviation difference between two outer options of similar
+     *   warmth (e.g. raincoat 0.22 CLO vs. light jacket 0.27 CLO) is only
+     *   ~0.05 points, so without this penalty the two are near-ties and a
+     *   coin-flip of CLO fit decides the winner.
+     * - Applied when an item flagged `rainGear` (raincoat, light-raincoat) is
+     *   selected but it isn't actually raining - large enough to lose that
+     *   near-tie to any general-purpose jacket/coat of similar warmth.
+     *
+     * Rationale: rain gear should only be recommended because it's raining.
+     * When it's dry, a plain jacket/coat is the more sensible recommendation
+     * even if a raincoat would technically fit the CLO target just as well.
+     */
+    DRY_WEATHER_RAIN_GEAR_PENALTY: 20,
 
     // Substitution
     SUBSTITUTE_ITEMS_LIMIT: 5

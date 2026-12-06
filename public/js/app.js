@@ -103,7 +103,8 @@ function isRunningStandalone() {
  */
 function initPwaInstall() {
     const installBtn = document.getElementById('installAppBtn');
-    if (!installBtn || isRunningStandalone()) return;
+    const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (!installBtn || isRunningStandalone() || isNative) return;
 
     if (isIOSDevice()) {
         installBtn.classList.remove('hidden');
@@ -714,7 +715,7 @@ async function useCurrentLocation() {
             btn.style.opacity = '1';
             addressInput.placeholder = originalPlaceholder;
 
-            const isNative = !!(window.Capacitor && window.Capacitor.isNative);
+            const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
             let message = 'Unable to get your location. ';
             switch (error.code) {
             case error.PERMISSION_DENIED:

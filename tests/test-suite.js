@@ -179,12 +179,16 @@ for (const temp of subZeroTemps) {
     );
 }
 
-// Test sock restrictions (≤3°C only)
+// Test sock restrictions (≤9°C, matching the feet-zone CLO window - see
+// thick-socks/thermal-socks/double-socks comments in config.js. The old ≤3°C
+// cutoff left a 4-9°C gap where the feet zone's interpolated CLO requirement
+// was still nonzero but no sock item was eligible to fill it.)
 console.log('\nTest 2.5: Sock accessory temperature restrictions\n');
 
 const sockTypes = ['thick-socks', 'thermal-socks'];
-const warmTemps = [10, 5, 4];
-const coldTemps = [2, 0, -5]; // Skip 3°C edge case
+const warmTemps = [15, 10];
+const formerGapTemps = [5, 4]; // Previously excluded by the ≤3°C cutoff - now eligible
+const coldTemps = [2, 0, -5];
 
 for (const temp of warmTemps) {
     const recs = getRecommendations(temp, 'adult', 'male', 0);
@@ -199,8 +203,26 @@ for (const temp of warmTemps) {
     }
 
     test(
-        `${temp}°C: No socks above 3°C`,
+        `${temp}°C: No socks above 9°C`,
         !hasSocks
+    );
+}
+
+for (const temp of formerGapTemps) {
+    const recs = getRecommendations(temp, 'adult', 'male', 0);
+    let hasSocks = false;
+
+    for (const rec of recs.slice(0, 10)) {
+        const feetKeys = rec.feet.map(item => item.key);
+        if (sockTypes.some(sock => feetKeys.includes(sock))) {
+            hasSocks = true;
+            break;
+        }
+    }
+
+    test(
+        `${temp}°C: Socks now available (closes the old 4-9°C gap)`,
+        hasSocks
     );
 }
 
@@ -773,11 +795,12 @@ for (const age of ['infant', 'child', 'elderly', 'very-elderly']) {
     );
 }
 
-console.log('\nTest 13.4: Rare items (tweed-jacket, tank-top) are frequency-deprioritized, not age/gender hard-restricted\n');
+console.log('\nTest 13.4: Rare items (tweed-jacket, tank-top) are deprioritized/restricted so they don\'t dominate on CLO-fit alone\n');
 
 test(
-    'tweed-jacket has no ageRestriction',
-    CLOTHING_ITEMS.outer['tweed-jacket']?.ageRestriction === undefined
+    'tweed-jacket is restricted to 80+ men (frequency penalty alone wasn\'t enough to stop it winning on CLO-fit)',
+    CLOTHING_ITEMS.outer['tweed-jacket']?.ageRestriction?.min === 80 &&
+    CLOTHING_ITEMS.outer['tweed-jacket']?.ageRestriction?.gender === 'male'
 );
 test(
     'tank-top has no ageRestriction',

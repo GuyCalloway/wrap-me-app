@@ -94,6 +94,29 @@ export function hasRequiredCompanions(allCoreItems) {
 }
 
 /**
+ * Check items requiring a companion in a DIFFERENT category (e.g. tank-top,
+ * a mid-layer, requiring a long-sleeved base layer underneath)
+ */
+export function hasRequiredCrossCategoryCompanions(allCoreItems) {
+    const rules = ORDERING_RULES.crossCategoryCompanion || [];
+
+    for (const rule of rules) {
+        const hasItem = allCoreItems.some(item => item.category === rule.itemCategory && item.key === rule.item);
+        if (!hasItem) continue;
+
+        const hasCompanion = allCoreItems.some(item => item.category === rule.requiresCategory && rule.anyOf.includes(item.key));
+        if (!hasCompanion) {
+            return {
+                valid: false,
+                reason: rule.reason || `${rule.item} requires a specific companion item`
+            };
+        }
+    }
+
+    return { valid: true };
+}
+
+/**
  * Check if items are in correct positions
  */
 export function hasCorrectPositions(coreItems) {

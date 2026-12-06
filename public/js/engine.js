@@ -38,6 +38,7 @@ import {
     hasInappropriateOuterForTemp,
     hasConflictingItems,
     hasRequiredCompanions,
+    hasRequiredCrossCategoryCompanions,
     hasCorrectPositions,
     hasExcludedItemsInGeneration,
     hasValidBaseLayers,
@@ -230,9 +231,20 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
     // Determine max base layers based on temperature and age
     const maxBaseLayers = getMaxBaseLayers(temp, ageCategory);
 
-    // If no requirement (min = max = 0), return empty combination
+    // If no requirement (min = max = 0), return the empty combination - plus
+    // any items explicitly flagged to offer themselves regardless of CLO need
+    // (e.g. 'cap', which exists for sun/light coverage, not insulation - it
+    // would never win a CLO-fit contest against "nothing" since adding any
+    // CLO at all can only be a worse fit than an optimal of exactly 0). These
+    // bypass the zone's normal CLO-driven generation entirely: they're offered
+    // as alternatives for diverse-combination selection to surface, not as a
+    // forced addition to every recommendation.
     if (max === 0) {
-        return [{ items: [], clo: 0 }];
+        const bypassItems = items.filter(item => item.offersWhenNoRequirement);
+        return [
+            { items: [], clo: 0 },
+            ...bypassItems.map(item => ({ items: [item], clo: item.clo }))
+        ];
     }
 
     // Group items by category for core zone
@@ -343,6 +355,12 @@ function generateZoneCombinations(items, requirement, temp = TEMP_CONSTANTS.DEFA
                         } else {
                             if (hasWaterResistant) rainBonus = -20;
                         }
+                    } else if (currentItems.some(i => i.rainGear)) {
+                        // Not raining - rain-specific gear (raincoat, light-raincoat) offers
+                        // no benefit here, so it should lose to a general jacket/coat of
+                        // similar warmth rather than get recommended just because its CLO
+                        // happens to fit (see DRY_WEATHER_RAIN_GEAR_PENALTY)
+                        rainBonus = ENGINE_CONSTANTS.DRY_WEATHER_RAIN_GEAR_PENALTY;
                     }
                 }
 
@@ -443,8 +461,14 @@ export function isValidCombination(combination, debug = false, temp = TEMP_CONST
     // soft practicality-score penalty (noBaseLayer), which meant it could
     // still win on score, or get surfaced by diversity selection, exactly
     // like the empty-core case before that was hardened.
-    if (baseItems.length === 0) {
-        return reject('Must have a base layer underneath any mid/outer item - cannot recommend a coat or jumper with nothing underneath');
+    //
+    // This must specifically be a TORSO base layer, not just any base-category
+    // item: thermal-leggings/pyjama-bottoms are leg-only (bodyPart: 'legs'),
+    // so "Thermal leggings + Coat" or even "Thermal leggings" alone used to
+    // pass this check while leaving the torso completely bare underneath.
+    const torsoBaseItems = baseItems.filter(item => item.bodyPart !== 'legs');
+    if (torsoBaseItems.length === 0) {
+        return reject('Must have a torso base layer (e.g. a t-shirt) - leg-only base layers like thermal leggings leave the torso bare underneath');
     }
 
     // Calculate CLO values
@@ -482,6 +506,10 @@ export function isValidCombination(combination, debug = false, temp = TEMP_CONST
     // Check required companions (e.g., vest needs companion base layer)
     const companionCheck = hasRequiredCompanions(combination.core);
     if (!companionCheck.valid) return reject(companionCheck.reason);
+
+    // Check cross-category companions (e.g., tank-top needs a long-sleeved base layer)
+    const crossCategoryCompanionCheck = hasRequiredCrossCategoryCompanions(combination.core);
+    if (!crossCategoryCompanionCheck.valid) return reject(crossCategoryCompanionCheck.reason);
 
     // Check for conflicting items (e.g., jumper + thick-jumper)
     const conflictCheck = hasConflictingItems(combination.core);
@@ -578,6 +606,11 @@ function calculateWeatherScore(combo, weatherConditions) {
                 warnings.push('Light rain - a water-resistant layer will help.');
             }
         }
+    } else if (combo.core.some(item => item.rainGear)) {
+        // Not raining - rain-specific gear (raincoat, light-raincoat) isn't doing
+        // anything useful here, so nudge the ranking toward a general jacket/coat
+        // of similar warmth instead (no warning - this isn't a safety issue)
+        score += ENGINE_CONSTANTS.DRY_WEATHER_RAIN_GEAR_PENALTY;
     }
 
     // Check wind protection

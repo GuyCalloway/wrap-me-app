@@ -1,5 +1,5 @@
 {
-  "appId": "com.wrapme.app",
+  "appId": "com.guycalloway.wrap-me-app",
   "appName": "WrapMe",
   "webDir": "public",
   "bundledWebRuntime": false,
